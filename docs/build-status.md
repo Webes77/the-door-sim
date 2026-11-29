@@ -72,7 +72,23 @@ Updated at the end of every session.
    - Review pack for Hayden or Joelinda: `docs/review/first-shift-review-pack.md` and `.docx`, 60 items, tick column, changes column, sign-off block. Built by `scripts/review_pack.py`.
    - Tests: 16 new engine and pack tests (50 in all). One fails the build if the right line stands out by length. Headless playthroughs at 390x844 and 820x1180: a clean shift, a missed DNC, a weak shift.
 
+13. 29 November 2026, James asked for a small Rebuild Relief mockup to show Rhys, the owner: onboarding and sales technique, not the door. Done on branch `claude/rebuild-day-one`:
+   - "Week one": a Rebuild-branded home screen with five days. Day one is built. Days two to five are shown and locked.
+   - Day one teaches The Three Pillars (Field Manual A1) in three steps: see it (the manual's words), spot it (three reps, pick the pillar, with the manual's line shown after each pick), use it (three situations from a new rep's first week), then a debrief that quotes the manual for every answer.
+   - A trainer view: who has finished day one and where each person slipped. Example data, plus the learner's own result.
+   - Rebuild's look from the brand details James supplied, and the supplied logo.
+   - A small pure lesson engine (`src/engine/lesson/`). Content in `src/content/clients/rebuild-relief/`, all marked `review: pending`.
+   - Tests: 6 new (56 in all). Headless playthrough at phone and tablet size (`npm run e2e:rebuild`, on a build made with `VITE_PACK=rebuild-relief`).
+
 ## Known issues
+
+Rebuild Relief concept:
+
+- The situations and replies are drafts written from Field Manual A1. Nobody at Rebuild has seen them.
+- There was no document called "Rebuild Ready" in Drive. Day one uses the Field Manual. The week's five days are picked from the manual's sections and are a suggestion.
+- The trainer view is a static example. Nothing is stored.
+- Private preview only.
+
 
 First shift:
 

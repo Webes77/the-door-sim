@@ -1,0 +1,37 @@
+[
+  {
+    "day": 1,
+    "section": "A1",
+    "title": "The Three Pillars",
+    "line": "Pitch, Pace, Attitude. Find the pillar, fix the pillar.",
+    "open": true
+  },
+  {
+    "day": 2,
+    "section": "A6",
+    "title": "Authority and Comfort",
+    "line": "The two questions every customer is asking.",
+    "open": false
+  },
+  {
+    "day": 3,
+    "section": "B1",
+    "title": "The Intro Formula",
+    "line": "Who, what, why.",
+    "open": false
+  },
+  {
+    "day": 4,
+    "section": "A16",
+    "title": "The Objection Handling Sequence",
+    "line": "What to do when they push back.",
+    "open": false
+  },
+  {
+    "day": 5,
+    "section": "A19",
+    "title": "The Close",
+    "line": "Asking for the next step.",
+    "open": false
+  }
+]
