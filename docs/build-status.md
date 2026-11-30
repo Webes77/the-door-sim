@@ -139,6 +139,8 @@ Updated at the end of every session.
     - The default rep name is now Sam, so it no longer shares an initial with Rep A.
     - 68 tests and six headless runs pass, including the content edit.
 
+22. 30 November 2026, James said the Content page made no sense: a rep would never edit the script, and the wording was unclear. Fixed: the page is now "Update training", shown in Owner view only, with plain copy ("When a script line changes, change it here once"). The deck's slide 8 uses the new screenshot and wording. Six headless runs pass, including a check that a rep cannot see the page.
+
 ## Known issues
 
 Rebuild Relief concept:

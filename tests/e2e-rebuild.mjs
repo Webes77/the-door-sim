@@ -46,11 +46,14 @@ async function run(w, h, scen, lines, want, shots) {
   await shot("manual"); await wide("field manual");
   if (await page.getByText("Belfort").count()) fail("an author is named on the Field Manual page");
   // The owner can change the manual's wording and the training shows the new words.
-  await page.getByRole("button", { name: "Content", exact: true }).click();
+  if (await page.getByRole("button", { name: "Update training", exact: true }).count()) fail("a rep can see the page that edits the training");
+  await page.getByRole("radio", { name: "Owner view" }).click();
+  await page.getByRole("button", { name: "Update training", exact: true }).click();
   await page.locator('[data-round="partner"]').fill(`${one[0]} Either works for the inspector.`);
-  await page.getByRole("button", { name: "Publish to reps" }).first().click();
+  await page.getByRole("button", { name: "Publish", exact: true }).first().click();
   await page.getByText("Updated today by Sam").waitFor({ timeout: 5000 });
   await shot("content"); await wide("content");
+  await page.getByRole("radio", { name: "Rep view" }).click();
   await page.getByRole("button", { name: "Dashboard", exact: true }).first().click();
   await page.locator(`[data-scen="${scen}"]`).click();
   await shot("brief");

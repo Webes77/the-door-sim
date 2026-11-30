@@ -56,9 +56,10 @@
   },
   "demoRep": "Sam",
   "content": {
-    "title": "Manual content",
-    "lead": "The training runs on the manual's wording. Change a response here and every rep sees the new words in the help, the sign-off and the teaching.",
-    "note": "In this mockup an edit lasts for the session and matching still follows the original wording. In the full build the edit is saved and the AI works from the new words.",
-    "saved": "Updated today by"
+    "title": "Update the training",
+    "lead": "When a script line changes, change it here once. Reps get the new line the next time they practise.",
+    "note": "In this mockup a change lasts until you log out, and the role play still listens for the original line. In the full build the change is saved and the role play listens for the new line.",
+    "saved": "Updated today by",
+    "field": "What the rep should say"
   }
 }

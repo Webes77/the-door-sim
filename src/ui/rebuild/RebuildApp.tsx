@@ -8,7 +8,7 @@ import "./rebuild.css";
 
 type Role = "rep" | "owner";
 type View = "land" | "login" | "home" | "modules" | "rules" | "manual" | "content" | "brief" | "door" | "signoff";
-const NAV: [View, string][] = [["home", "Dashboard"], ["modules", "Modules"], ["rules", "Compliance"], ["manual", "Field Manual"], ["content", "Content"]];
+const NAV: [View, string][] = [["home", "Dashboard"], ["modules", "Modules"], ["rules", "Compliance"], ["manual", "Field Manual"], ["content", "Update training"]];
 type Results = Record<string, RpState>;
 type Signed = { name: string; on: string } | null;
 const TODAY = 4; // the day this mockup opens on
@@ -66,7 +66,7 @@ export function RebuildApp() {
         <div className="rr-wrap">
           <button className="rr-tab" onClick={home} aria-label="Dashboard"><Logo /></button>
           <nav className="rr-nav" aria-label="Sections">
-            {NAV.map(([v, label]) => <button key={v} className={view === v || (v === "home" && !NAV.some(([x]) => x === view)) ? "on" : ""} onClick={() => { if (v !== "manual") setFm(""); setView(v); }}>{label}</button>)}
+            {NAV.filter(([v]) => v !== "content" || user.role === "owner").map(([v, label]) => <button key={v} className={view === v || (v === "home" && !NAV.some(([x]) => x === view)) ? "on" : ""} onClick={() => { if (v !== "manual") setFm(""); setView(v); }}>{label}</button>)}
           </nav>
           <div className="rr-switch" role="radiogroup" aria-label="View">
             {(["rep", "owner"] as Role[]).map((r) => (
@@ -80,7 +80,7 @@ export function RebuildApp() {
       {view === "modules" ? <Modules results={results} onOpen={open} onFm={openFm} />
         : view === "rules" ? <Rules name={user.name} declared={declared} onSign={setDeclared} result={signedIn(results)[scenIndex(pack.compliance.drill)]} onDrill={() => open(pack.compliance.drill)} />
         : view === "manual" ? <Manual focus={fm} />
-        : view === "content" ? <Content name={user.name} edits={edits} onSave={setEdits} />
+        : view === "content" && user.role === "owner" ? <Content name={user.name} edits={edits} onSave={setEdits} />
         : user.role === "rep" ? <RepHome name={user.name} results={results} declared={declared} onOpen={open} onGo={setView} />
         : <OwnerHome name={user.name} results={results} declared={declared} />}
     </main>
@@ -373,7 +373,7 @@ function Content({ name, edits, onSave }: { name: string; edits: Edits; onSave: 
       <section className="rr-band">
         <div className="rr-wrap">
           <p className="rr-kicker">{pack.client.source} · {Object.keys(edits).length} updated</p>
-          <h1>{c.title.split(" ")[0]} <em>{c.title.split(" ").slice(1).join(" ")}</em></h1>
+          <h1>{c.title.split(" ").slice(0, -1).join(" ")} <em>{c.title.split(" ").at(-1)}</em></h1>
           <p className="rr-lead">{c.lead}</p>
         </div>
       </section>
@@ -387,11 +387,12 @@ function Content({ name, edits, onSave }: { name: string; edits: Edits; onSave: 
                 <article key={r.id} className={`rr-edit ${edits[r.id] ? "on" : ""}`}>
                   <div>
                     <p className="rr-label">{r.kind} · module {r.source}{edits[r.id] && <span className="rr-tag good">{c.saved} {name}</span>}</p>
-                    <p className="rr-her">Homeowner: {r.objection}</p>
+                    <p className="rr-her">The homeowner says: {r.objection}</p>
+                    <p className="rr-label" style={{ marginTop: 8 }}>{c.field}</p>
                   </div>
                   <textarea data-round={r.id} aria-label={`The response to: ${r.kind}`} rows={3} value={value} onChange={(e) => setDraft({ ...draft, [r.id]: e.target.value })} />
                   <div className="rr-edit-foot">
-                    <button className="rr-btn small" disabled={!dirty} onClick={() => { onSave({ ...edits, [r.id]: value.trim() }); setDraft(({ [r.id]: _, ...rest }) => rest); }}>Publish to reps</button>
+                    <button className="rr-btn small" disabled={!dirty} onClick={() => { onSave({ ...edits, [r.id]: value.trim() }); setDraft(({ [r.id]: _, ...rest }) => rest); }}>Publish</button>
                     {edits[r.id] && <button className="rr-link dark" onClick={() => { onSave(Object.fromEntries(Object.entries(edits).filter(([k]) => k !== r.id))); setDraft(({ [r.id]: _, ...rest }) => rest); }}>Back to the manual's wording</button>}
                   </div>
                 </article>
