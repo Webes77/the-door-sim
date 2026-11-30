@@ -359,3 +359,12 @@ html:has(.rr), body:has(.rr) { background: #FAF9F6; margin: 0; }
 .rr-tries u.done { background: var(--teal); border-color: var(--teal); }
 .rr-tries u.open { background: var(--navy); border-color: var(--navy); }
 .rr-tries b { text-align: right; font-weight: 800; color: var(--navy); }
+
+/* Content page: edit the manual's wording */
+.rr-edit { background: #FFFFFF; border: 1px solid var(--line); border-left: 4px solid var(--line); padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+.rr-edit.on { border-left-color: var(--teal); }
+.rr-edit > div:first-child { display: flex; flex-direction: column; gap: 4px; }
+.rr-edit textarea { font: inherit; font-size: 16px; font-weight: 600; line-height: 1.45; color: var(--navy); padding: 12px 14px; border: 1px solid #AEB8C1; background: var(--paper); resize: vertical; width: 100%; }
+.rr-edit textarea:focus { border-color: var(--navy); background: #FFFFFF; }
+.rr-edit-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.rr-anat .rr-label .rr-tag { margin-left: 4px; }

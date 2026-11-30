@@ -35,7 +35,9 @@ function Stage({ base, pose }: { base: string; pose: string }) {
   );
 }
 
-export function Brief({ rp, onBack, onGo }: { rp: Scenario; onBack: () => void; onGo: () => void }) {
+export type Edits = Record<string, string>;
+
+export function Brief({ rp, edits, onBack, onGo }: { rp: Scenario; edits: Edits; onBack: () => void; onGo: () => void }) {
   useEffect(() => { setVoiceDir(rp.voice); void warm(); }, [rp]);
   return (
     <main className="rr">
@@ -57,7 +59,7 @@ export function Brief({ rp, onBack, onGo }: { rp: Scenario; onBack: () => void; 
                   <article key={r.id} className="rr-card num">
                     <span className="rr-num" aria-hidden="true">{i + 1}</span>
                     <h3>{r.kind}</h3>
-                    <Anatomy r={r} />
+                    <Anatomy r={r} edited={edits[r.id]} />
                   </article>
                 ))}
               </>
@@ -102,7 +104,7 @@ export function Brief({ rp, onBack, onGo }: { rp: Scenario; onBack: () => void; 
   );
 }
 
-export function Door({ rp, state, setState, onDone, onQuit }: { rp: Scenario; state: RpState; setState: (s: RpState) => void; onDone: (s: RpState) => void; onQuit: () => void }) {
+export function Door({ rp, edits, state, setState, onDone, onQuit }: { rp: Scenario; edits: Edits; state: RpState; setState: (s: RpState) => void; onDone: (s: RpState) => void; onQuit: () => void }) {
   const [text, setText] = useState("");
   const [listening, setListening] = useState(false);
   const [note, setNote] = useState("");
@@ -185,7 +187,7 @@ export function Door({ rp, state, setState, onDone, onQuit }: { rp: Scenario; st
         {help && (
           <div className="rr-help">
             <p className="rr-label">The manual's words, module {round.source}</p>
-            {round.parts?.length
+            {edits[round.id] ? <p>{edits[round.id]}</p> : round.parts?.length
               ? <ol className="rr-parts">{round.parts.map((p, i) => <li key={i}><b>{p.step}</b><span>{p.text}</span></li>)}</ol>
               : <p>{round.manual}</p>}
             <p className="rr-src">{rp.alts.note}</p>
@@ -214,13 +216,13 @@ export function Door({ rp, state, setState, onDone, onQuit }: { rp: Scenario; st
 }
 
 /** The teaching layer for one objection: what is really going on, the manual's response part by part, and why it works. */
-function Anatomy({ r }: { r: Round }) {
+function Anatomy({ r, edited }: { r: Round; edited?: string }) {
   return (
     <div className="rr-anat">
       {r.real && <div><p className="rr-label">What is really going on</p><p>{clean(r.real.quote)}</p><p className="rr-src">{r.real.src}</p></div>}
       <div>
-        <p className="rr-label">The manual's response{r.parts?.length ? ", part by part" : ""}</p>
-        {r.parts?.length
+        <p className="rr-label">The manual's response{edited ? <span className="rr-tag good">Updated wording</span> : r.parts?.length ? ", part by part" : ""}</p>
+        {edited ? <p>{edited}</p> : r.parts?.length
           ? <ol className="rr-parts">{r.parts.map((p, i) => <li key={i}><b>{p.step}</b><span>{p.text}</span></li>)}</ol>
           : <p>{r.manual}</p>}
         <p className="rr-src">{pack.client.source}, module {r.source}</p>
@@ -232,7 +234,7 @@ function Anatomy({ r }: { r: Round }) {
 
 const TAG = { shown: ["good", "Shown"], not_yet: ["miss", "Not yet"], not_tested: ["wait", "Not tested"] } as const;
 
-export function SignOff({ rp, state, onAgain, onRetry, onHome }: { rp: Scenario; state: RpState; onAgain: () => void; onRetry: (round: number) => void; onHome: () => void }) {
+export function SignOff({ rp, edits, state, onAgain, onRetry, onHome }: { rp: Scenario; edits: Edits; state: RpState; onAgain: () => void; onRetry: (round: number) => void; onHome: () => void }) {
   const s = useMemo(() => signoff(state, rp), [state, rp]);
   const coach = useMemo(() => coachNote(state, rp), [state, rp]);
   const label = (id: string) => rp.actions.find((a) => a.id === id)?.label ?? rp.avoid.find((a) => a.id === id)?.label ?? id;
@@ -301,7 +303,7 @@ export function SignOff({ rp, state, onAgain, onRetry, onHome }: { rp: Scenario;
                     <p className="rr-her">{rp.they}: {l.reply}</p>
                   </div>
                 ))}
-                <Anatomy r={r} />
+                <Anatomy r={r} edited={edits[r.id]} />
                 {!state.rounds[i].won && state.rounds[i].turns > 0 && <button className="rr-btn small ghost" onClick={() => onRetry(i)}>Say it again</button>}
               </article>
             ))}

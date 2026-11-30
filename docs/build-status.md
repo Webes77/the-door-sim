@@ -133,6 +133,12 @@ Updated at the end of every session.
     - A ten-slide deck in the Magnum AI design system, with screenshots of the prototype: https://claude.ai/artifact/U4kqmBjuvempm9UiLpRcmr. It is not in the repo. It covers what the prototype is, the six steps, the route through the demo, and what is real and what is not. No prices or scope.
     - Nothing was added to the prototype in this round.
 
+21. 30 November 2026, James said the deck has to sell: Rhys did not ask for this, so lead with the problem, and write it for someone with ADHD. He also asked again for a push on the prototype. Done:
+    - Deck rebuilt (same link): the problem first, then one idea per slide with one sentence and one screenshot, then the demo route and "If you like it, I quote it". No prices.
+    - Prototype: a Content page. Each objection's response from the manual sits in an editable box with "Publish to reps". An edit shows straight away in the door help, the sign-off teaching and the brief, tagged "Updated wording". It lasts for the session and matching still follows the original wording; the page says so.
+    - The default rep name is now Sam, so it no longer shares an initial with Rep A.
+    - 68 tests and six headless runs pass, including the content edit.
+
 ## Known issues
 
 Rebuild Relief concept:

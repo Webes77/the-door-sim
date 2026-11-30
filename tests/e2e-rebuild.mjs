@@ -45,6 +45,12 @@ async function run(w, h, scen, lines, want, shots) {
   if (!(await page.locator("#ask cite").first().textContent()).includes("module 4.2")) fail("the manual answer has no module");
   await shot("manual"); await wide("field manual");
   if (await page.getByText("Belfort").count()) fail("an author is named on the Field Manual page");
+  // The owner can change the manual's wording and the training shows the new words.
+  await page.getByRole("button", { name: "Content", exact: true }).click();
+  await page.locator('[data-round="partner"]').fill(`${one[0]} Either works for the inspector.`);
+  await page.getByRole("button", { name: "Publish to reps" }).first().click();
+  await page.getByText("Updated today by Sam").waitFor({ timeout: 5000 });
+  await shot("content"); await wide("content");
   await page.getByRole("button", { name: "Dashboard", exact: true }).first().click();
   await page.locator(`[data-scen="${scen}"]`).click();
   await shot("brief");
@@ -59,6 +65,7 @@ async function run(w, h, scen, lines, want, shots) {
   const title = (await page.locator("h1").textContent()).trim();
   if (title !== want) fail(`${w} ${scen} ended with "${title}", wanted "${want}"`);
   if (!(await page.getByText("You said:").count())) fail("the sign-off shows none of the rep's words");
+  if (scen === "first-no" && !(await page.getByText("Updated wording").count())) fail("the edited wording does not show on the sign-off");
   await shot(`signoff-${scen}`); await wide("sign-off");
   if (want === "Not yet") {
     // Say the lost moment again, then check the result changed.

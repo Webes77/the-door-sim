@@ -3,12 +3,12 @@ import { rebuild as pack } from "../../content/rebuildPack";
 import { asset, clean } from "../../content/text";
 import { retry, signoff, start, type RpState } from "../../engine/roleplay/engine";
 import { hush, unlock } from "../sound";
-import { Brief, Door, SignOff } from "./Roleplay";
+import { Brief, Door, SignOff, type Edits } from "./Roleplay";
 import "./rebuild.css";
 
 type Role = "rep" | "owner";
-type View = "land" | "login" | "home" | "modules" | "rules" | "manual" | "brief" | "door" | "signoff";
-const NAV: [View, string][] = [["home", "Dashboard"], ["modules", "Modules"], ["rules", "Compliance"], ["manual", "Field Manual"]];
+type View = "land" | "login" | "home" | "modules" | "rules" | "manual" | "content" | "brief" | "door" | "signoff";
+const NAV: [View, string][] = [["home", "Dashboard"], ["modules", "Modules"], ["rules", "Compliance"], ["manual", "Field Manual"], ["content", "Content"]];
 type Results = Record<string, RpState>;
 type Signed = { name: string; on: string } | null;
 const TODAY = 4; // the day this mockup opens on
@@ -26,6 +26,7 @@ export function RebuildApp() {
   const [results, setResults] = useState<Results>({});
   const [declared, setDeclared] = useState<Signed>(null);
   const [run, setRun] = useState(0); // one door visit: a fresh mount each time
+  const [edits, setEdits] = useState<Edits>({}); // manual wording changed on the Content page
   const [fm, setFm] = useState(""); // the Field Manual section a module link opened
   const rp = pack.scenarios[scen];
   const popping = useRef(false);
@@ -52,10 +53,10 @@ export function RebuildApp() {
 
   if (view === "land") return <Landing onLogin={() => setView(user ? "home" : "login")} />;
   if (view === "login" || !user) return <Login onBack={() => setView("land")} onIn={(u) => { setUser(u); setView("home"); }} />;
-  if (view === "brief") return <Brief rp={rp} onBack={home} onGo={begin} />;
-  if (view === "door" && !state.over) return <Door key={run} rp={rp} state={state} setState={setState} onDone={finish} onQuit={home} />;
+  if (view === "brief") return <Brief rp={rp} edits={edits} onBack={home} onGo={begin} />;
+  if (view === "door" && !state.over) return <Door key={run} rp={rp} edits={edits} state={state} setState={setState} onDone={finish} onQuit={home} />;
   if (view === "signoff" && results[rp.id]) {
-    return <SignOff rp={rp} state={results[rp.id]} onAgain={() => { unlock(); begin(); }} onHome={home}
+    return <SignOff rp={rp} edits={edits} state={results[rp.id]} onAgain={() => { unlock(); begin(); }} onHome={home}
       onRetry={(round) => { unlock(); setState(retry(results[rp.id], round, rp)); setRun((n) => n + 1); setView("door"); }} />;
   }
 
@@ -79,6 +80,7 @@ export function RebuildApp() {
       {view === "modules" ? <Modules results={results} onOpen={open} onFm={openFm} />
         : view === "rules" ? <Rules name={user.name} declared={declared} onSign={setDeclared} result={signedIn(results)[scenIndex(pack.compliance.drill)]} onDrill={() => open(pack.compliance.drill)} />
         : view === "manual" ? <Manual focus={fm} />
+        : view === "content" ? <Content name={user.name} edits={edits} onSave={setEdits} />
         : user.role === "rep" ? <RepHome name={user.name} results={results} declared={declared} onOpen={open} onGo={setView} />
         : <OwnerHome name={user.name} results={results} declared={declared} />}
     </main>
@@ -356,6 +358,48 @@ function Rules({ name, declared, onSign, result, onDrill }: { name: string; decl
           </div>
         </div>
         <p className="rr-foot">{c.gap}</p>
+        <p className="rr-foot">{pack.client.footer}</p>
+      </div>
+    </>
+  );
+}
+
+function Content({ name, edits, onSave }: { name: string; edits: Edits; onSave: (e: Edits) => void }) {
+  const c = pack.client.content;
+  const [draft, setDraft] = useState<Edits>({});
+  const rounds = pack.scenarios.flatMap((sc) => sc.rounds.filter((r) => r.parts.length > 0).map((r) => ({ sc, r })));
+  return (
+    <>
+      <section className="rr-band">
+        <div className="rr-wrap">
+          <p className="rr-kicker">{pack.client.source} · {Object.keys(edits).length} updated</p>
+          <h1>{c.title.split(" ")[0]} <em>{c.title.split(" ").slice(1).join(" ")}</em></h1>
+          <p className="rr-lead">{c.lead}</p>
+        </div>
+      </section>
+      <div className="rr-wrap rr-body">
+        {pack.scenarios.map((sc) => (
+          <div key={sc.id} className="rr-col">
+            <div className="rr-h"><h2>{sc.name}</h2><span>{sc.group === "compliance" ? "Compliance" : `Day ${sc.day}`}</span></div>
+            {rounds.filter((x) => x.sc === sc).map(({ r }) => {
+              const value = draft[r.id] ?? edits[r.id] ?? r.manual, dirty = value.trim() !== (edits[r.id] ?? r.manual) && value.trim() !== "";
+              return (
+                <article key={r.id} className={`rr-edit ${edits[r.id] ? "on" : ""}`}>
+                  <div>
+                    <p className="rr-label">{r.kind} · module {r.source}{edits[r.id] && <span className="rr-tag good">{c.saved} {name}</span>}</p>
+                    <p className="rr-her">Homeowner: {r.objection}</p>
+                  </div>
+                  <textarea data-round={r.id} aria-label={`The response to: ${r.kind}`} rows={3} value={value} onChange={(e) => setDraft({ ...draft, [r.id]: e.target.value })} />
+                  <div className="rr-edit-foot">
+                    <button className="rr-btn small" disabled={!dirty} onClick={() => { onSave({ ...edits, [r.id]: value.trim() }); setDraft(({ [r.id]: _, ...rest }) => rest); }}>Publish to reps</button>
+                    {edits[r.id] && <button className="rr-link dark" onClick={() => { onSave(Object.fromEntries(Object.entries(edits).filter(([k]) => k !== r.id))); setDraft(({ [r.id]: _, ...rest }) => rest); }}>Back to the manual's wording</button>}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        ))}
+        <p className="rr-foot">{c.note}</p>
         <p className="rr-foot">{pack.client.footer}</p>
       </div>
     </>
