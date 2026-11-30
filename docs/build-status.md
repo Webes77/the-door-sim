@@ -129,6 +129,10 @@ Updated at the end of every session.
     - Chart colours are Rebuild's teal, navy and grey with a legend and number labels. The dataviz colour check passes on separation and flags navy as a dark neutral, which is accepted because the palette is the client's.
     - 68 tests and six headless runs pass.
 
+20. 30 November 2026, James asked for a walkthrough deck to show Rhys alongside the prototype. Done:
+    - A ten-slide deck in the Magnum AI design system, with screenshots of the prototype: https://claude.ai/artifact/U4kqmBjuvempm9UiLpRcmr. It is not in the repo. It covers what the prototype is, the six steps, the route through the demo, and what is real and what is not. No prices or scope.
+    - Nothing was added to the prototype in this round.
+
 ## Known issues
 
 Rebuild Relief concept:
