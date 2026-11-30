@@ -30,10 +30,10 @@ async function run(w, h, scen, lines, want, shots) {
   await page.goto(BASE);
   await page.locator(".rr-hero").waitFor({ timeout: 15000 });
   await shot("land"); await wide("landing");
-  await page.getByRole("button", { name: "Log in" }).click();
+  await page.getByRole("button", { name: "Log in", exact: true }).click();
   await page.fill("#name", "Sam");
   await shot("login", false);
-  await page.getByRole("button", { name: "Log in" }).click();
+  await page.getByRole("button", { name: "Log in", exact: true }).click();
   await shot("home"); await wide("rep home");
   // Modules link into the Field Manual, and the manual answers with a module.
   await page.getByRole("button", { name: "Modules", exact: true }).click();

@@ -28,5 +28,30 @@
   ],
   "loginNote": "Mockup: any name works. There is no password.",
   "loginArt": "Our inspector chalks every dent so nothing is missed, photographs it, and writes a report covering every fixture on the roof.",
-  "loginArtSource": "3.1"
+  "loginArtSource": "3.1",
+  "inside": {
+    "title": "What is inside",
+    "items": [
+      {
+        "h": "Spoken role plays",
+        "p": "A homeowner who answers back and reacts. Three are built for day four.",
+        "art": "art/rebuild/homeowner2/sceptical.jpg"
+      },
+      {
+        "h": "Sign-off with evidence",
+        "p": "The day's checklist, each item backed by the rep's own words, with the psychology behind each response.",
+        "art": "art/rebuild/day5.jpg"
+      },
+      {
+        "h": "Onboarding compliance",
+        "p": "Ten rules, a signed declaration and a spoken check on the questions a rep must not answer.",
+        "art": "art/rebuild/line.jpg"
+      },
+      {
+        "h": "The owner's view",
+        "p": "Who is signed off, where the intake slips, and a compliance register.",
+        "art": "art/rebuild/roof.jpg"
+      }
+    ]
+  }
 }

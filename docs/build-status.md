@@ -116,6 +116,13 @@ Updated at the end of every session.
     - Compliance rules show "Never say" and "Say" where the manual gives the words.
     - 68 tests pass, six headless runs pass.
 
+18. 30 November 2026, James said the design round looked great, said to push it, and asked for the design overhaul to carry on. Done on `claude/rebuild-day-one`:
+    - Pushed item 17 (James approved pushing the Field Manual index to the private repo).
+    - Login picture is now a roof inspector seen from behind, chalking hail dents above a storm-hit suburb (`public/art/rebuild/roof.jpg`). No face on the front of the product.
+    - Landing page has a "What is inside" section: role plays, sign-off with evidence, onboarding compliance, the owner's view.
+    - Phone top bar fits on one row above the navigation.
+    - Six headless runs pass.
+
 ## Known issues
 
 Rebuild Relief concept:

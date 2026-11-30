@@ -109,7 +109,18 @@ function Landing({ onLogin }: { onLogin: () => void }) {
           </article>
         ))}
       </div>
-      <div className="rr-wrap"><p className="rr-foot" style={{ paddingBottom: 28 }}>{c.footer}</p></div>
+      <section className="rr-inside">
+        <div className="rr-wrap">
+          <div className="rr-h"><h2>{c.inside.title}</h2></div>
+          <div className="rr-tiles">
+            {c.inside.items.map((it) => (
+              <article key={it.h}><div><img src={asset(it.art)} alt="" /></div><h3>{it.h}</h3><p>{it.p}</p></article>
+            ))}
+          </div>
+          <button className="rr-btn" onClick={onLogin}>Log in to the demo</button>
+        </div>
+      </section>
+      <div className="rr-wrap"><p className="rr-foot" style={{ padding: "28px 0" }}>{c.footer}</p></div>
     </main>
   );
 }
@@ -139,7 +150,7 @@ function Login({ onIn, onBack }: { onIn: (u: { name: string; role: Role }) => vo
         <p className="rr-foot">{pack.client.loginNote}</p>
       </form>
       <div className="rr-login-art" aria-hidden="true">
-        <img src={asset("art/rebuild/day3.jpg")} alt="" />
+        <img src={asset("art/rebuild/roof.jpg")} alt="" />
         <blockquote>{pack.client.loginArt}<cite>{pack.client.source}, module {pack.client.loginArtSource}</cite></blockquote>
       </div>
     </main>

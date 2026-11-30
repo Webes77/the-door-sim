@@ -300,3 +300,25 @@ html:has(.rr), body:has(.rr) { background: #FAF9F6; margin: 0; }
 .rr-help summary { cursor: pointer; font-weight: 700; color: var(--teal-deep); padding: 4px 0; }
 .rr-help details p { margin-top: 4px; }
 .rr-day-body li .rr-mock { grid-column: 2 / -1; justify-self: start; }
+
+/* Design pass three */
+.rr-login-art blockquote { font-style: normal; }
+.rr-login-art img { object-position: 50% 40%; }
+.rr-inside { background: #FFFFFF; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 48px 0 52px; }
+.rr-inside .rr-wrap { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+.rr-inside .rr-h { align-self: stretch; margin-top: 0; }
+.rr-tiles { align-self: stretch; display: grid; gap: 24px; grid-template-columns: 1fr; }
+@media (min-width: 620px) { .rr-tiles { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .rr-tiles { grid-template-columns: repeat(4, 1fr); } }
+.rr-tiles article { display: flex; flex-direction: column; gap: 8px; }
+.rr-tiles article div { position: relative; height: 180px; overflow: hidden; background: var(--navy-deep); border-bottom: 4px solid var(--teal); margin-bottom: 6px; }
+.rr-tiles img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.rr-tiles p { font-size: 15px; color: var(--muted); }
+@media (max-width: 860px) {
+  .rr-bar > div { padding-right: 10px; align-items: center; }
+  .rr-bar button.rr-tab { padding: 10px 10px; }
+  .rr-bar .rr-logo { height: 26px; }
+  .rr-bar .rr-switch button { padding: 4px 8px; font-size: 12px; min-height: 32px; }
+  .rr-bar .rr-out { padding: 4px 8px; font-size: 12px; min-height: 32px; }
+  .rr-nav button { min-height: 44px; }
+}
