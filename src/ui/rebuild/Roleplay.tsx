@@ -47,6 +47,7 @@ export function Brief({ rp, edits, onBack, onGo }: { rp: Scenario; edits: Edits;
           <p className="rr-kicker">Role play · {rp.who}</p>
           <h1>{rp.name}</h1>
           <p className="rr-lead">{rp.group === "compliance" ? rp.blurb : clean(rp.pull)}</p>
+          <button className="rr-btn teal rr-go" onClick={() => { unlock(); onGo(); }}>Go to the door <span aria-hidden="true">→</span></button>
         </div>
       </section>
       <div className="rr-wrap rr-body">
@@ -95,7 +96,7 @@ export function Brief({ rp, edits, onBack, onGo }: { rp: Scenario; edits: Edits;
               <p className="rr-label">Where you are</p>
               <p>{rp.scene}</p>
             </div>
-            <button className="rr-btn" onClick={() => { unlock(); onGo(); }}>Go to the door</button>
+            <button className="rr-btn teal rr-go wide" onClick={() => { unlock(); onGo(); }}>Go to the door <span aria-hidden="true">→</span></button>
             <p className="rr-foot">{pack.client.source}, module {rp.module}.</p>
           </div>
         </div>

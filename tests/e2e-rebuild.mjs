@@ -57,7 +57,7 @@ async function run(w, h, scen, lines, want, shots) {
   await page.getByRole("button", { name: "Dashboard", exact: true }).first().click();
   await page.locator(`[data-scen="${scen}"]`).click();
   await shot("brief");
-  await page.getByRole("button", { name: "Go to the door" }).click();
+  await page.getByRole("button", { name: "Go to the door" }).first().click();
   for (const [i, line] of lines.entries()) {
     await page.locator("#say:not([disabled])").waitFor({ timeout: 25000 });
     if (i === 1) await shot("door", false);
