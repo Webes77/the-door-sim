@@ -6,7 +6,8 @@ import type { ActionDef, Reaction } from "../types";
 // homeowner says back and which checklist items the rep has shown, with the rep's own words as the evidence.
 
 export interface Word { id: string; label: string; keywords: string[]; source?: string; review: string }
-export interface Round { id: string; kind: string; objection: string; repeat: string; win: string; need: string[]; manual: string; source: string; genuine?: boolean }
+export interface Cite { quote: string; src: string }
+export interface Round { id: string; kind: string; objection: string; repeat: string; win: string; need: string[]; manual: string; source: string; genuine?: boolean; real?: Cite; parts?: { step: string; text: string }[]; why?: Cite }
 export interface Check { id: string; text: string; test: string }
 export interface Roleplay {
   firstClose: string; maxTurns: number;

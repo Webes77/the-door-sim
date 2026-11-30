@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { rebuild as pack } from "../../content/rebuildPack";
-import { asset } from "../../content/text";
+import { asset, clean } from "../../content/text";
 import { retry, signoff, start, type RpState } from "../../engine/roleplay/engine";
 import { hush, unlock } from "../sound";
-import { Brief, Door, SignOff, Top } from "./Roleplay";
+import { Brief, Door, SignOff } from "./Roleplay";
 import "./rebuild.css";
 
 type Role = "rep" | "owner";
-type View = "land" | "login" | "home" | "rules" | "brief" | "door" | "signoff";
+type View = "land" | "login" | "home" | "modules" | "rules" | "manual" | "brief" | "door" | "signoff";
+const NAV: [View, string][] = [["home", "Dashboard"], ["modules", "Modules"], ["rules", "Compliance"], ["manual", "Field Manual"]];
 type Results = Record<string, RpState>;
 type Signed = { name: string; on: string } | null;
 const TODAY = 4; // the day this mockup opens on
@@ -25,6 +26,7 @@ export function RebuildApp() {
   const [results, setResults] = useState<Results>({});
   const [declared, setDeclared] = useState<Signed>(null);
   const [run, setRun] = useState(0); // one door visit: a fresh mount each time
+  const [fm, setFm] = useState(""); // the Field Manual section a module link opened
   const rp = pack.scenarios[scen];
   const popping = useRef(false);
 
@@ -44,6 +46,7 @@ export function RebuildApp() {
 
   const home = () => { hush(); setView("home"); };
   const open = (id: string) => { const i = scenIndex(id); if (i >= 0) { setScen(i); setView("brief"); } };
+  const openFm = (id: string) => { setFm(id); setView("manual"); };
   const begin = () => { setState(start(rp)); setRun((n) => n + 1); setView("door"); };
   const finish = (s: RpState) => { setResults((r) => ({ ...r, [rp.id]: s })); setView("signoff"); };
 
@@ -55,25 +58,28 @@ export function RebuildApp() {
     return <SignOff rp={rp} state={results[rp.id]} onAgain={() => { unlock(); begin(); }} onHome={home}
       onRetry={(round) => { unlock(); setState(retry(results[rp.id], round, rp)); setRun((n) => n + 1); setView("door"); }} />;
   }
-  if (view === "rules") return <Rules name={user.name} declared={declared} onSign={setDeclared} result={signedIn(results)[scenIndex(pack.compliance.drill)]} onDrill={() => open(pack.compliance.drill)} onBack={home} />;
 
   return (
     <main className="rr">
       <header className="rr-bar">
         <div className="rr-wrap">
           <button className="rr-tab" onClick={home} aria-label="Dashboard"><Logo /></button>
-          <strong>{pack.client.programme}</strong>
+          <nav className="rr-nav" aria-label="Sections">
+            {NAV.map(([v, label]) => <button key={v} className={view === v || (v === "home" && !NAV.some(([x]) => x === view)) ? "on" : ""} onClick={() => { if (v !== "manual") setFm(""); setView(v); }}>{label}</button>)}
+          </nav>
           <div className="rr-switch" role="radiogroup" aria-label="View">
             {(["rep", "owner"] as Role[]).map((r) => (
-              <button key={r} role="radio" aria-checked={user.role === r} className={user.role === r ? "on" : ""} onClick={() => setUser({ ...user, role: r })}>{r === "rep" ? "Rep view" : "Owner view"}</button>
+              <button key={r} role="radio" aria-checked={user.role === r} className={user.role === r ? "on" : ""} onClick={() => { setUser({ ...user, role: r }); setView("home"); }}>{r === "rep" ? "Rep view" : "Owner view"}</button>
             ))}
           </div>
           <span>{user.name}</span>
           <button className="rr-out" onClick={() => { setUser(null); setView("land"); }}>Log out</button>
         </div>
       </header>
-      {user.role === "rep"
-        ? <RepHome name={user.name} results={results} declared={declared} onOpen={open} onRules={() => setView("rules")} />
+      {view === "modules" ? <Modules results={results} onOpen={open} onFm={openFm} />
+        : view === "rules" ? <Rules name={user.name} declared={declared} onSign={setDeclared} result={signedIn(results)[scenIndex(pack.compliance.drill)]} onDrill={() => open(pack.compliance.drill)} />
+        : view === "manual" ? <Manual focus={fm} />
+        : user.role === "rep" ? <RepHome name={user.name} results={results} declared={declared} onOpen={open} onGo={setView} />
         : <OwnerHome results={results} declared={declared} />}
     </main>
   );
@@ -133,149 +139,165 @@ function Login({ onIn, onBack }: { onIn: (u: { name: string; role: Role }) => vo
         <p className="rr-foot">{pack.client.loginNote}</p>
       </form>
       <div className="rr-login-art" aria-hidden="true">
-        <img src={asset(`${pack.scenarios[0].art}/sceptical.jpg`)} alt="" />
-        <p>{pack.client.loginArt}</p>
+        <img src={asset("art/rebuild/day3.jpg")} alt="" />
+        <blockquote>{pack.client.loginArt}<cite>{pack.client.source}, module {pack.client.loginArtSource}</cite></blockquote>
       </div>
     </main>
   );
 }
 
-function RepHome({ name, results, declared, onOpen, onRules }: { name: string; results: Results; declared: Signed; onOpen: (id: string) => void; onRules: () => void }) {
+function useProgress(results: Results) {
   const done = signedIn(results);
-  const [mock, setMock] = useState("");
-  const today = pack.week.find((d) => d.day === TODAY)!;
-  const nn = pack.nonnegotiables, sample = pack.sample.rep, mods = pack.modules;
+  const nn = pack.nonnegotiables, sample = pack.sample.rep, mods = pack.modules.modules;
   const day4 = pack.scenarios.map((s, i) => ({ s, d: done[i] })).filter((x) => x.s.signs === NN_TODAY);
   const allSigned = day4.every((x) => x.d?.signed), tried = day4.some((x) => x.d);
-  const drill = done[scenIndex(pack.compliance.drill)];
   // Stage 0 is none, 1 taught, 2 understood, 3 applied. Earlier days are sample data. Today's item is live.
   const stage = (n: number) => (n === NN_TODAY ? (allSigned ? 3 : tried ? 2 : 1) : sample.applied.includes(n) ? 3 : (sample.understood as number[]).includes(n) ? 2 : sample.taught.includes(n) ? 1 : 0);
-  const applied = nn.items.filter((it) => stage(it.n) === 3).length;
-  const modDone = (m: (typeof mods.modules)[number]) => (m.day < TODAY ? true : m.play ? !!done[scenIndex(m.play)]?.signed : false);
-  const modsDone = mods.modules.filter(modDone).length;
-  const next = day4.find((x) => !x.d?.signed)?.s ?? (drill?.signed ? null : pack.scenarios[scenIndex(pack.compliance.drill)]);
-  const pct = Math.round((modsDone / mods.modules.length) * 100);
+  const modDone = (m: (typeof mods)[number]) => (m.day < TODAY ? true : m.play ? !!done[scenIndex(m.play)]?.signed : false);
+  const modsDone = mods.filter(modDone).length;
+  return { done, day4, stage, modDone, modsDone, applied: nn.items.filter((it) => stage(it.n) === 3).length, pct: Math.round((modsDone / mods.length) * 100), drill: done[scenIndex(pack.compliance.drill)] };
+}
 
+function RepHome({ name, results, declared, onOpen, onGo }: { name: string; results: Results; declared: Signed; onOpen: (id: string) => void; onGo: (v: View) => void }) {
+  const p = useProgress(results);
+  const today = pack.week.find((d) => d.day === TODAY)!;
+  const next = p.day4.find((x) => !x.d?.signed)?.s ?? (p.drill?.signed ? null : pack.scenarios[scenIndex(pack.compliance.drill)]);
   return (
     <>
       <section className="rr-band rr-dash">
         <div className="rr-wrap">
           <div className="rr-dash-text">
             <p className="rr-kicker">Day {TODAY} of {pack.week.length} · {today.title}</p>
-            <h1>{name}, <em>day four</em></h1>
+            <h1>Welcome back, <em>{name}</em></h1>
             <p className="rr-lead">{today.line}</p>
             {next
               ? <button className="rr-btn teal" data-next onClick={() => { unlock(); onOpen(next.id); }}>Continue: {next.name}</button>
               : <p className="rr-tag good">Everything open today is signed off</p>}
           </div>
-          <img className="rr-dash-art" src={asset(`${pack.scenarios[0].art}/sceptical.jpg`)} alt="" />
+          <aside className="rr-prog" aria-label="Where you are at">
+            <p className="rr-kicker">Where you are at</p>
+            <div className="rr-prog-top"><b>{p.pct}%</b><span>of the field week signed off</span></div>
+            <i className="rr-meter"><i style={{ width: `${p.pct}%` }} /></i>
+            <dl>
+              <dt>Modules signed off</dt><dd>{p.modsDone} of {pack.modules.modules.length}</dd>
+              <dt>Non-negotiables applied</dt><dd>{p.applied} of {pack.nonnegotiables.items.length}</dd>
+              <dt>Onboarding compliance</dt><dd>{declared && p.drill?.signed ? "Complete" : declared || p.drill ? "In progress" : "Not started"}</dd>
+            </dl>
+          </aside>
         </div>
-        <ol className="rr-track rr-wrap" aria-label="Field week">
-          {pack.week.map((d) => (
-            <li key={d.day} className={d.day < TODAY ? "done" : d.day === TODAY ? "now" : ""}>
-              <b>{d.day}</b><span>{d.title}</span><i>{d.day < TODAY ? "Done" : d.day === TODAY ? "Today" : "To come"}</i>
-            </li>
-          ))}
-        </ol>
       </section>
 
       <div className="rr-wrap rr-body">
-        <p className="rr-label">Where you are at</p>
-        <div className="rr-stat">
-          <div><b>{pct}<small>%</small></b><span>Of the field week signed off</span><i className="rr-meter"><i style={{ width: `${pct}%` }} /></i></div>
-          <div><b>{modsDone}<small> of {mods.modules.length}</small></b><span>Modules signed off</span></div>
-          <div><b>{applied}<small> of {nn.items.length}</small></b><span>Non-negotiables applied</span></div>
-          <div><b>{declared && drill?.signed ? "Done" : declared || drill ? "Part" : "Open"}</b><span>Onboarding compliance</span></div>
-        </div>
+        <ol className="rr-track" aria-label="Field week">
+          {pack.week.map((d) => (
+            <li key={d.day} className={d.day < TODAY ? "done" : d.day === TODAY ? "now" : ""}>
+              <b>Day {d.day}</b><span>{d.title}</span><i>{d.day < TODAY ? "Signed off" : d.day === TODAY ? "Today" : "To come"}</i>
+            </li>
+          ))}
+        </ol>
 
-        <p className="rr-label">Open today</p>
+        <div className="rr-h"><h2>Open today</h2><span>Spoken role plays. You talk, the homeowner answers.</span></div>
         <div className="rr-plays">
           {pack.scenarios.map((s, i) => (
             <article key={s.id} className="rr-play">
               <div className="rr-play-art"><img src={asset(`${s.art}/${s.group === "compliance" ? "hesitate" : "open"}.jpg`)} alt="" />
                 <span className="rr-tag miss">{s.group === "compliance" ? "Compliance" : `Module ${pack.modules.modules.find((m) => m.play === s.id)?.id ?? ""}`}</span></div>
               <div className="rr-play-body">
-                <p className="rr-label">{s.who}</p>
-                <h2>{s.name}</h2>
+                <h3>{s.name}</h3>
                 <p>{s.blurb}</p>
                 <div className="rr-play-foot">
-                  <button className="rr-btn" data-scen={s.id} onClick={() => { unlock(); onOpen(s.id); }}>{done[i] ? "Do it again" : "Start"}</button>
-                  {done[i] && <span className={`rr-tag ${done[i]!.signed ? "good" : "miss"}`}>{done[i]!.signed ? "Signed off" : "Not yet"}</span>}
+                  <button className={`rr-btn small ${p.done[i]?.signed ? "ghost" : ""}`} data-scen={s.id} onClick={() => { unlock(); onOpen(s.id); }}>{p.done[i] ? "Do it again" : "Start"}</button>
+                  {p.done[i] && <span className={`rr-tag ${p.done[i]!.signed ? "good" : "miss"}`}>{p.done[i]!.signed ? "Signed off" : "Not yet"}</span>}
                 </div>
               </div>
             </article>
           ))}
         </div>
 
-        <section className="rr-comp">
-          <img src={asset("art/rebuild/line.jpg")} alt="" />
+        <section className="rr-strip">
           <div>
-            <p className="rr-kicker">{pack.compliance.title}</p>
-            <h2>The lines you <em>never</em> cross</h2>
+            <h2>{pack.compliance.title}</h2>
             <p>{pack.compliance.lead}</p>
-            <div className="rr-comp-steps">
-              <span className={`rr-tag ${declared ? "good" : "wait"}`}>1 Declaration {declared ? "signed" : "open"}</span>
-              <span className={`rr-tag ${drill?.signed ? "good" : drill ? "miss" : "wait"}`}>2 Spoken check {drill?.signed ? "passed" : drill ? "not yet" : "open"}</span>
+            <div className="rr-steps">
+              <span className={`rr-tag ${declared ? "good" : "wait"}`}>Declaration {declared ? "signed" : "open"}</span>
+              <span className={`rr-tag ${p.drill?.signed ? "good" : "wait"}`}>Spoken check {p.drill?.signed ? "passed" : p.drill ? "not yet" : "open"}</span>
             </div>
-            <button className="rr-btn teal" id="rules" onClick={onRules}>Open compliance</button>
           </div>
+          <button className="rr-btn teal" id="rules" onClick={() => onGo("rules")}>Open compliance</button>
         </section>
-
-        <p className="rr-label">Field week modules</p>
-        <div className="rr-mods">
-          {pack.week.map((d) => (
-            <section key={d.day} className={d.day === TODAY ? "now" : d.day > TODAY ? "later" : ""}>
-              <div className="rr-mod-art"><img src={asset((mods.art as Record<string, string>)[String(d.day)])} alt="" /><b>{d.day}</b></div>
-              <h3>{d.title}</h3>
-              <ul>
-                {mods.modules.filter((m) => m.day === d.day).map((m) => (
-                  <li key={m.id}>
-                    <button onClick={() => (m.play ? (unlock(), onOpen(m.play)) : setMock(m.id))} disabled={d.day > TODAY}>
-                      <span>{m.id}</span><strong>{m.title}</strong>
-                      <i className={`rr-tag ${modDone(m) ? "good" : d.day === TODAY ? "miss" : "wait"}`}>{modDone(m) ? "Signed off" : d.day === TODAY ? "Open" : "Locked"}</i>
-                    </button>
-                    {mock === m.id && <p className="rr-ev">{mods.mock}</p>}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
-
-        <div className="rr-cols even">
-          <div className="rr-col"><AskManual /></div>
-          <div className="rr-col">
-            <p className="rr-label">Non-negotiables sign-off</p>
-            <div className="rr-nn">
-              <div className="rr-nn-head"><span /><span>{nn.intro}</span>{nn.stages.map((s) => <span key={s} title={s}>{s[0]}</span>)}</div>
-              <ol>
-                {nn.items.map((it) => (
-                  <li key={it.n} className={it.n === NN_TODAY ? "now" : ""}>
-                    <span>{String(it.n).padStart(2, "0")}</span>
-                    <span>{it.title}</span>
-                    {nn.stages.map((s, k) => <i key={s} className={`rr-pip ${stage(it.n) > k ? "on" : ""}`} role="img" aria-label={`${s}: ${stage(it.n) > k ? "yes" : "no"}`} />)}
-                  </li>
-                ))}
-              </ol>
-            </div>
-            <p className="rr-foot">T taught, U understood, A applied. Day four is live from your role plays. Days one to three are sample data.</p>
-          </div>
-        </div>
         <p className="rr-foot">{pack.client.footer}</p>
       </div>
     </>
   );
 }
 
-function Rules({ name, declared, onSign, result, onDrill, onBack }: { name: string; declared: Signed; onSign: (s: Signed) => void; result: ReturnType<typeof signedIn>[number]; onDrill: () => void; onBack: () => void }) {
+function Modules({ results, onOpen, onFm }: { results: Results; onOpen: (id: string) => void; onFm: (id: string) => void }) {
+  const p = useProgress(results);
+  const [mock, setMock] = useState("");
+  const nn = pack.nonnegotiables, mods = pack.modules;
+  const fmTitle = (id: string) => pack.fieldmanual.sections.find((x) => x.id === id)?.title ?? id;
+  return (
+    <>
+      <section className="rr-band">
+        <div className="rr-wrap">
+          <p className="rr-kicker">{pack.client.programme} · {p.modsDone} of {mods.modules.length} signed off</p>
+          <h1>Field week <em>modules</em></h1>
+          <p className="rr-lead">Five days, eleven modules. Each one ends in a sign-off, and each links to the Field Manual sections behind it.</p>
+        </div>
+      </section>
+      <div className="rr-wrap rr-body">
+        {pack.week.map((d) => (
+          <section key={d.day} className={`rr-day ${d.day === TODAY ? "now" : d.day > TODAY ? "later" : ""}`}>
+            <div className="rr-day-art"><img src={asset((mods.art as Record<string, string>)[String(d.day)])} alt="" /><b>Day {d.day}{d.day === TODAY ? " · Today" : ""}</b></div>
+            <div className="rr-day-body">
+              <h2>{d.title}</h2>
+              <p>{d.line}</p>
+              <p className="rr-check"><strong>Before you move on:</strong> {d.check}</p>
+              <ul>
+                {mods.modules.filter((m) => m.day === d.day).map((m) => (
+                  <li key={m.id}>
+                    <span>{m.id}</span><strong>{m.title}</strong>
+                    <i className={`rr-tag ${p.modDone(m) ? "good" : d.day === TODAY ? "miss" : "wait"}`}>{p.modDone(m) ? "Signed off" : d.day === TODAY ? "Open" : "Locked"}</i>
+                    {m.fm.length > 0 && <div className="rr-fms">Field Manual {m.fm.map((id) => <button key={id} className="rr-fm" onClick={() => onFm(id)}>{id} {fmTitle(id)}</button>)}</div>}
+                    {m.play
+                      ? <button className="rr-btn small" onClick={() => { unlock(); onOpen(m.play); }}>Open the role play</button>
+                      : d.day <= TODAY && <button className="rr-mock" onClick={() => setMock(mock === m.id ? "" : m.id)}>Open module</button>}
+                    {mock === m.id && <p className="rr-ev">{mods.mock}</p>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        ))}
+
+        <div className="rr-h"><h2>Non-negotiables sign-off</h2><span>{p.applied} of {nn.items.length} applied</span></div>
+        <div className="rr-nn">
+          <div className="rr-nn-head"><span /><span>{nn.intro}</span>{nn.stages.map((s) => <span key={s} title={s}>{s[0]}</span>)}</div>
+          <ol>
+            {nn.items.map((it) => (
+              <li key={it.n} className={it.n === NN_TODAY ? "now" : ""}>
+                <span>{String(it.n).padStart(2, "0")}</span>
+                <span>{it.title}</span>
+                {nn.stages.map((s, k) => <i key={s} className={`rr-pip ${p.stage(it.n) > k ? "on" : ""}`} role="img" aria-label={`${s}: ${p.stage(it.n) > k ? "yes" : "no"}`} />)}
+              </li>
+            ))}
+          </ol>
+        </div>
+        <p className="rr-foot">T taught, U understood, A applied. Day four is live from your role plays. Days one to three are sample data.</p>
+        <p className="rr-foot">{pack.client.footer}</p>
+      </div>
+    </>
+  );
+}
+
+function Rules({ name, declared, onSign, result, onDrill }: { name: string; declared: Signed; onSign: (s: Signed) => void; result: ReturnType<typeof signedIn>[number]; onDrill: () => void }) {
   const c = pack.compliance;
   const [read, setRead] = useState<string[]>(declared ? c.rules.map((r) => r.id) : []);
   const [typed, setTyped] = useState("");
   const all = read.length === c.rules.length;
   const toggle = (id: string) => setRead((r) => (r.includes(id) ? r.filter((x) => x !== id) : [...r, id]));
   return (
-    <main className="rr">
-      <Top onBack={onBack} label={c.title} />
+    <>
       <section className="rr-band">
         <div className="rr-wrap">
           <p className="rr-kicker">{c.title} · {read.length} of {c.rules.length} read</p>
@@ -286,13 +308,15 @@ function Rules({ name, declared, onSign, result, onDrill, onBack }: { name: stri
       <div className="rr-wrap rr-body">
         <div className="rr-cols">
           <div className="rr-col">
-            <p className="rr-label">1 Read each rule</p>
+            <div className="rr-h"><h2>1. Read each rule</h2><span>{read.length} of {c.rules.length}</span></div>
             {c.rules.map((r, i) => (
               <article key={r.id} className={`rr-rule ${read.includes(r.id) ? "on" : ""}`}>
                 <span className="rr-num" aria-hidden="true">{i + 1}</span>
                 <div>
                   <h3>{r.rule}</h3>
                   <blockquote className="rr-quote">{r.quote}<cite>{pack.client.source}, module {r.module}</cite></blockquote>
+                  {"never" in r && r.never && <p className="rr-never"><b>Never say</b>{r.never}</p>}
+                  {"say" in r && r.say && <p className="rr-saythis"><b>Say</b>{r.say}</p>}
                 </div>
                 <button className="rr-tick" role="checkbox" aria-checked={read.includes(r.id)} aria-label={`Read: ${r.rule}`} disabled={!!declared} onClick={() => toggle(r.id)}>{read.includes(r.id) ? "Read" : "Mark read"}</button>
               </article>
@@ -300,7 +324,7 @@ function Rules({ name, declared, onSign, result, onDrill, onBack }: { name: stri
           </div>
           <div className="rr-col rr-sticky">
             <section className="rr-card" id="declare">
-              <p className="rr-label">2 Sign the declaration</p>
+              <h2>2. Sign the declaration</h2>
               <p><strong>{c.declaration}</strong></p>
               {declared ? (
                 <p className="rr-signed">Signed by {declared.name} on {declared.on}</p>
@@ -313,15 +337,51 @@ function Rules({ name, declared, onSign, result, onDrill, onBack }: { name: stri
               <p className="rr-foot">{c.declarationNote}</p>
             </section>
             <section className="rr-card">
-              <p className="rr-label">3 Hold them out loud {result && <span className={`rr-tag ${result.signed ? "good" : "miss"}`}>{result.signed ? "Passed" : "Not yet"}</span>}</p>
+              <h2>3. Hold them out loud</h2>
+              {result && <span className={`rr-tag ${result.signed ? "good" : "miss"}`}>{result.signed ? "Passed" : "Not yet"}</span>}
               <p>A homeowner asks you three things that are not yours to answer. Show you can pass each one on.</p>
               <button className="rr-btn" id="drill" onClick={() => { unlock(); onDrill(); }}>{result ? "Do the spoken check again" : "Start the spoken check"}</button>
             </section>
           </div>
         </div>
+        <p className="rr-foot">{c.gap}</p>
         <p className="rr-foot">{pack.client.footer}</p>
       </div>
-    </main>
+    </>
+  );
+}
+
+function Manual({ focus }: { focus: string }) {
+  const f = pack.fieldmanual;
+  useEffect(() => { if (focus) document.getElementById(`fm-${focus}`)?.scrollIntoView({ block: "center" }); }, [focus]);
+  return (
+    <>
+      <section className="rr-band">
+        <div className="rr-wrap">
+          <p className="rr-kicker">{pack.client.name} · {f.sections.length} sections</p>
+          <h1>{f.title}</h1>
+          <p className="rr-lead">{f.lead}</p>
+        </div>
+      </section>
+      <div className="rr-wrap rr-body">
+        <AskManual />
+        {f.groups.map((g) => (
+          <div key={g.id} className="rr-col">
+            <div className="rr-h"><h2>Section {g.id}: {g.title}</h2><span>{f.sections.filter((x) => x.id.startsWith(g.id)).length} sections</span></div>
+            <div className="rr-lib">
+              {f.sections.filter((x) => x.id.startsWith(g.id)).map((x) => (
+                <article key={x.id} id={`fm-${x.id}`} className={x.id === focus ? "hit" : ""}>
+                  <b>{x.id}</b><h3>{clean(x.title)}</h3>
+                  {x.summary && <p>{clean(x.summary)}</p>}
+                </article>
+              ))}
+            </div>
+          </div>
+        ))}
+        <p className="rr-foot">{f.note}</p>
+        <p className="rr-foot">{pack.client.footer}</p>
+      </div>
+    </>
   );
 }
 
@@ -348,7 +408,7 @@ function AskManual() {
   const hits = useMemo(() => (asked ? searchManual(asked) : []), [asked]);
   return (
     <section className="rr-card" id="ask">
-      <p className="rr-label">Ask the manual</p>
+      <h2>Ask the field week manual</h2>
       <form className="rr-ask" onSubmit={(e) => { e.preventDefault(); setAsked(q); }}>
         <input id="askq" value={q} onChange={(e) => setQ(e.target.value)} placeholder="What did the homeowner say?" autoComplete="off" />
         <button className="rr-btn small" type="submit" disabled={!q.trim()}>Ask</button>
@@ -393,7 +453,7 @@ function OwnerHome({ results, declared }: { results: Results; declared: Signed }
 
         {(mine.length > 0 || declared) && (
           <>
-            <p className="rr-label">Live from this session</p>
+            <div className="rr-h"><h2>Live from this session</h2></div>
             {declared && <div className="rr-callout"><p><strong>Compliance declaration signed</strong> by {declared.name} on {declared.on}.</p></div>}
             {mine.map(({ d, sc, st }) => (
               <article key={sc.id} className="rr-card">
@@ -415,7 +475,7 @@ function OwnerHome({ results, declared }: { results: Results; declared: Signed }
 
         <div className="rr-cols">
           <div className="rr-col">
-            <p className="rr-label">The intake</p>
+            <div className="rr-h"><h2>The intake</h2></div>
             <div className="rr-scroll">
               <table className="rr-grid">
                 <thead><tr><th>Rep</th><th>Day</th><th>Applied</th><th>Day four</th><th>Tries</th></tr></thead>
@@ -427,7 +487,7 @@ function OwnerHome({ results, declared }: { results: Results; declared: Signed }
                 </tbody>
               </table>
             </div>
-            <p className="rr-label">Compliance register</p>
+            <div className="rr-h"><h2>Compliance register</h2></div>
             <div className="rr-scroll">
               <table className="rr-grid" id="register">
                 <thead><tr><th>Rep</th><th>Declaration</th><th>Spoken check</th><th>Caught in practice</th></tr></thead>
@@ -448,14 +508,14 @@ function OwnerHome({ results, declared }: { results: Results; declared: Signed }
             </div>
           </div>
           <div className="rr-col">
-            <p className="rr-label">Where the intake slips on day four</p>
+            <div className="rr-h"><h2>Where the intake slips on day four</h2></div>
             <div className="rr-bars">
               {s.slips.map((x) => (
                 <div key={x.check}><span>{check(x.check)}</span><b>{x.count}</b><i style={{ width: `${(x.count / max) * 100}%` }} /></div>
               ))}
             </div>
             <p className="rr-foot">Count of role plays where the item was not yet shown.</p>
-            <p className="rr-label">Wording caught in practice</p>
+            <div className="rr-h"><h2>Wording caught in practice</h2></div>
             {s.caught.map((c) => {
               const a = avoid(c.avoid);
               return (

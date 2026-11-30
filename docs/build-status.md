@@ -107,6 +107,15 @@ Updated at the end of every session.
     - Four more illustrations (`day2.jpg`, `day3.jpg`, `day5.jpg`, `line.jpg`) and nine more recorded lines for homeowner one.
     - 68 tests pass. `npm run e2e:rebuild` now makes six runs, including the compliance pages and the back button.
 
+17. 30 November 2026, James asked for a design round: he did not like the font, did not want a woman at a door as the front cover of a claims management business, found the dashboard busy, wanted a link to the Rebuild Relief Field Manual, and wanted more teaching depth (the psychology behind each response, and responses as several moves, not one block). Done on `claude/rebuild-day-one`:
+    - Type: one family, Plus Jakarta Sans (Rebuild's own body font), sentence case. The condensed uppercase display font is gone. Lighter borders, more space.
+    - Front imagery is the storm street and the roof inspector. The homeowners appear only on the role play cards and at the door.
+    - Navigation: Dashboard, Modules, Compliance, Field Manual. The dashboard is now a welcome, one progress panel, the week track, what is open today and a compliance strip. Modules and the non-negotiables sheet moved to the Modules page.
+    - Field Manual page (`fieldmanual.json`): all 61 section ids, titles and opening lines from `RebuildRelief_FieldManual.md`, with author names removed from titles. Modules link to their sections (from the "Field Manual:" lines in Rebuild Ready). Section bodies are not in the mockup, because several contain lines held back in `docs/plan.md`.
+    - Teaching layer: each role play brief has "Understand it first" (five Field Manual quotes). Each objection on the sign-off shows what is really going on, the manual's response part by part, and why it works, each with its source. The help at the door shows the response part by part with the manual's other wordings.
+    - Compliance rules show "Never say" and "Say" where the manual gives the words.
+    - 68 tests pass, six headless runs pass.
+
 ## Known issues
 
 Rebuild Relief concept:
@@ -115,6 +124,8 @@ Rebuild Relief concept:
 - The microphone does not work inside the private preview page. Typing does. It needs a real site to demo speaking.
 - Only day four is built. Days one to three show as done and day five as to come: that is make-believe.
 - The owner dashboard is sample data, labelled on screen. The coach note is scripted from engine facts, not written by AI yet.
+- The part labels on each response (for example "Take the decision away", "Hand it on") are drafts written for the mockup. The words inside each part are the manual's.
+- The manual has nothing on legal conduct rules such as unconscionable conduct. The compliance page says so. It needs Rebuild's own compliance material.
 - The compliance declaration wording is a draft written for the mockup, labelled on screen. The ten rules are the manual's. Rebuild has no separate compliance document in what James supplied.
 - The day five tile shows a paper form and a phone call. The manual says a web form. Redraw before a real build.
 - James has not heard the second homeowner's voice ("Callan"). It may not sound Australian enough.

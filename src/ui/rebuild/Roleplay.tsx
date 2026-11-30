@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { rebuild as pack, type Scenario } from "../../content/rebuildPack";
 import { asset, clean } from "../../content/text";
-import { classify, coachNote, reduce, signoff, type RpState } from "../../engine/roleplay/engine";
+import { classify, coachNote, reduce, signoff, type Round, type RpState } from "../../engine/roleplay/engine";
 import type { Reaction } from "../../engine/types";
 import { hush, setVoiceDir, speak, unlock, warm } from "../sound";
 
@@ -52,22 +52,22 @@ export function Brief({ rp, onBack, onGo }: { rp: Scenario; onBack: () => void; 
           <div className="rr-col">
             {rp.group === "compliance" ? (
               <>
-                <p className="rr-label">What the manual gives you to say</p>
+                <div className="rr-h"><h2>What the manual gives you to say</h2></div>
                 {rp.rounds.map((r, i) => (
                   <article key={r.id} className="rr-card num">
                     <span className="rr-num" aria-hidden="true">{i + 1}</span>
-                    <h2>{r.kind}</h2>
-                    <blockquote className="rr-quote">{r.manual}<cite>{pack.client.source}, module {r.source}</cite></blockquote>
+                    <h3>{r.kind}</h3>
+                    <Anatomy r={r} />
                   </article>
                 ))}
               </>
             ) : (
               <>
-                <p className="rr-label">Four steps for every objection</p>
+                <div className="rr-h"><h2>Four steps for every objection</h2></div>
                 {rp.steps.map((s) => (
                   <article key={s.n} className="rr-card num">
                     <span className="rr-num" aria-hidden="true">{s.n}</span>
-                    <h2>{s.name}</h2>
+                    <h3>{s.name}</h3>
                     <p>{clean(s.text)}</p>
                   </article>
                 ))}
@@ -75,6 +75,15 @@ export function Brief({ rp, onBack, onGo }: { rp: Scenario; onBack: () => void; 
             )}
           </div>
           <div className="rr-col">
+            {rp.group !== "compliance" && (
+              <>
+                <div className="rr-h"><h2>{rp.learn.title}</h2></div>
+                <p className="rr-ev">{rp.learn.lead}</p>
+                {rp.learn.items.map((it) => (
+                  <div key={it.h} className="rr-learn"><h3>{it.h}</h3><p>{clean(it.quote)}</p><p className="rr-src">{it.src}</p></div>
+                ))}
+              </>
+            )}
             <div className="rr-callout">
               <p className="rr-label">How this works</p>
               <p>{rp.they} gives you {rp.rounds.filter((r) => r.objection).length} {rp.group === "compliance" ? "questions" : "objections"}. Answer each one out loud, in your own words or the manual's. {rp.they} answers back and reacts.</p>
@@ -105,7 +114,7 @@ export function Door({ rp, state, setState, onDone, onQuit }: { rp: Scenario; st
   const rec = useRef<any>(null);
   const canListen = useRef(!!makeRecognition()).current;
   const at = Math.min(state.round, rp.rounds.length - 1);
-  const round = rp.rounds[at];
+  const round: Round = rp.rounds[at];
   const lastSaid = state.log.at(-1);
   const total = rp.rounds.length;
 
@@ -176,7 +185,16 @@ export function Door({ rp, state, setState, onDone, onQuit }: { rp: Scenario; st
         {help && (
           <div className="rr-help">
             <p className="rr-label">The manual's words, module {round.source}</p>
-            <p>{round.manual}</p>
+            {round.parts?.length
+              ? <ol className="rr-parts">{round.parts.map((p, i) => <li key={i}><b>{p.step}</b><span>{p.text}</span></li>)}</ol>
+              : <p>{round.manual}</p>}
+            <p className="rr-src">{rp.alts.note}</p>
+            {rp.group !== "compliance" && !round.genuine && (
+              <details>
+                <summary>{rp.alts.title}</summary>
+                {rp.alts.groups.map((g) => <p key={g.step}><b>{g.step}:</b> {g.lines.map((l) => `"${clean(l)}"`).join(" or ")}</p>)}
+              </details>
+            )}
           </div>
         )}
         <form className="rr-say" onSubmit={(e) => { e.preventDefault(); send(text); }}>
@@ -192,6 +210,23 @@ export function Door({ rp, state, setState, onDone, onQuit }: { rp: Scenario; st
         <button className="rr-link" onClick={() => setHelp(!help)}>{help ? "Hide the manual's words" : "Stuck? See the manual's words"}</button>
       </div>
     </main>
+  );
+}
+
+/** The teaching layer for one objection: what is really going on, the manual's response part by part, and why it works. */
+function Anatomy({ r }: { r: Round }) {
+  return (
+    <div className="rr-anat">
+      {r.real && <div><p className="rr-label">What is really going on</p><p>{clean(r.real.quote)}</p><p className="rr-src">{r.real.src}</p></div>}
+      <div>
+        <p className="rr-label">The manual's response{r.parts?.length ? ", part by part" : ""}</p>
+        {r.parts?.length
+          ? <ol className="rr-parts">{r.parts.map((p, i) => <li key={i}><b>{p.step}</b><span>{p.text}</span></li>)}</ol>
+          : <p>{r.manual}</p>}
+        <p className="rr-src">{pack.client.source}, module {r.source}</p>
+      </div>
+      {r.why && <div><p className="rr-label">Why it works</p><p>{clean(r.why.quote)}</p><p className="rr-src">{r.why.src}</p></div>}
+    </div>
   );
 }
 
@@ -220,7 +255,7 @@ export function SignOff({ rp, state, onAgain, onRetry, onHome }: { rp: Scenario;
               <p className="rr-foot">Written from what you said and the manual's own wording. Nothing else.</p>
             </div>
 
-            <p className="rr-label">{rp.checklistTitle}</p>
+            <div className="rr-h"><h2>{rp.checklistTitle}</h2></div>
             <div className="rr-table">
               {s.checks.map((c) => (
                 <div key={c.id} className="rr-row">
@@ -234,7 +269,7 @@ export function SignOff({ rp, state, onAgain, onRetry, onHome }: { rp: Scenario;
 
             {s.avoided.length > 0 && (
               <>
-                <p className="rr-label">What to avoid</p>
+                <div className="rr-h"><h2>What to avoid</h2></div>
                 {s.avoided.map((a, i) => (
                   <div key={i} className="rr-callout warn">
                     <p><strong>{a.label}.</strong> Module {a.source}.</p>
@@ -244,7 +279,7 @@ export function SignOff({ rp, state, onAgain, onRetry, onHome }: { rp: Scenario;
               </>
             )}
 
-            <p className="rr-label">What your trainer sees</p>
+            <div className="rr-h"><h2>What your trainer sees</h2></div>
             <div className="rr-table">
               <div className="rr-row"><strong>{rp.record}</strong><span className={`rr-tag ${s.signed ? "good" : "wait"}`}>{s.signed ? (rp.signs ? "Applied" : "Passed") : rp.signs ? "Taught" : "Not yet"}</span>
                 <p className="rr-ev">{s.signed ? "Signed off from this role play, with the words on this page as the record." : `Not yet: ${s.checks.filter((c) => c.state === "not_yet").map((c) => c.text.toLowerCase()).join("; ") || "used wording to avoid"}.`}</p>
@@ -253,7 +288,7 @@ export function SignOff({ rp, state, onAgain, onRetry, onHome }: { rp: Scenario;
           </div>
 
           <div className="rr-col">
-            <p className="rr-label">The conversation</p>
+            <div className="rr-h"><h2>The conversation</h2></div>
             {rp.rounds.map((r, i) => (
               <article key={r.id} className="rr-card num">
                 <span className="rr-num" aria-hidden="true">{i + 1}</span>
@@ -266,7 +301,7 @@ export function SignOff({ rp, state, onAgain, onRetry, onHome }: { rp: Scenario;
                     <p className="rr-her">{rp.they}: {l.reply}</p>
                   </div>
                 ))}
-                <blockquote className="rr-quote">{r.manual}<cite>{pack.client.source}, module {r.source}</cite></blockquote>
+                <Anatomy r={r} />
                 {!state.rounds[i].won && state.rounds[i].turns > 0 && <button className="rr-btn small ghost" onClick={() => onRetry(i)}>Say it again</button>}
               </article>
             ))}

@@ -22,14 +22,16 @@
       "rule": "Keep names and addresses private",
       "quote": "Keep it accurate, and keep names and addresses private.",
       "module": "2.2",
-      "review": "pending"
+      "review": "pending",
+      "say": "We've been working with several homeowners on this street since the storm."
     },
     {
       "id": "owner",
       "rule": "Confirm the owner before you present",
-      "quote": "Before I go any further, may I ask whether you're the owner of the property?",
+      "quote": "What to avoid: Presenting before ownership is confirmed.",
       "module": "2.1",
-      "review": "pending"
+      "review": "pending",
+      "say": "Before I go any further, may I ask whether you're the owner of the property?"
     },
     {
       "id": "outcome",
@@ -41,23 +43,27 @@
     {
       "id": "urgency",
       "rule": "Never create urgency that is not real",
-      "quote": "What to avoid: Creating urgency that is not real.",
+      "quote": "What to avoid: Creating urgency that is not real. Offer two options, both leading to a booking, using genuine availability.",
       "module": "3.2",
-      "review": "pending"
+      "review": "pending",
+      "say": "Would this afternoon or tomorrow morning suit you better?"
     },
     {
       "id": "insurance",
       "rule": "Never explain insurance or premiums",
-      "quote": "Fair question, and it's exactly what our case manager goes through with you. My job today is to find out if there's any damage up there.",
+      "quote": "What to avoid: Explaining insurance or premiums. Correcting the homeowner.",
       "module": "4.2",
-      "review": "pending"
+      "review": "pending",
+      "never": "That's not true. Your premiums go up every year anyway.",
+      "say": "Fair question, and it's exactly what our case manager goes through with you. My job today is to find out if there's any damage up there."
     },
     {
       "id": "fees",
       "rule": "Never explain fees, terms or the claim",
       "quote": "If the homeowner asks about fees or how the claim works, do not explain them. 'Great question. The inspector goes through all of that with you on the day.'",
       "module": "5.1",
-      "review": "pending"
+      "review": "pending",
+      "say": "Great question. The inspector goes through all of that with you on the day."
     },
     {
       "id": "no",
@@ -76,5 +82,6 @@
   ],
   "declaration": "I have read each rule. I will work to them at every door.",
   "declarationNote": "Draft wording for this mockup. Rebuild Relief supplies the real declaration.",
-  "drill": "dont-answer"
+  "drill": "dont-answer",
+  "gap": "This list covers what the field week manual rules in and out. Legal conduct rules, such as unconscionable conduct, need Rebuild Relief's own compliance material."
 }

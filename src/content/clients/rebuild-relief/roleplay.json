@@ -287,7 +287,29 @@
             "reclose"
           ],
           "manual": "Of course. There's nothing to decide until we know what's up there. Would this afternoon or tomorrow morning suit you both?",
-          "source": "4.2"
+          "source": "4.2",
+          "real": {
+            "quote": "When someone says they need to think about it, talk to their partner, or already had it checked, they are not giving you a genuine reason.",
+            "src": "Field Manual A2"
+          },
+          "parts": [
+            {
+              "step": "Acknowledge",
+              "text": "Of course."
+            },
+            {
+              "step": "Take the decision away",
+              "text": "There's nothing to decide until we know what's up there."
+            },
+            {
+              "step": "Ask again: alternative close",
+              "text": "Would this afternoon or tomorrow morning suit you both?"
+            }
+          ],
+          "why": {
+            "quote": "Offer two options, both leading to a booking, using genuine availability.",
+            "src": "Rebuild Ready field week manual, module 3.2"
+          }
         },
         {
           "id": "noneed",
@@ -300,7 +322,29 @@
             "reclose"
           ],
           "manual": "Fair enough. A few people on this street felt the same, then booked us for a second look. Would you be against one?",
-          "source": "4.2"
+          "source": "4.2",
+          "real": {
+            "quote": "The moment \"we don't have damage\" has been said out loud, they have committed. Do not argue, you are not fighting the roof. You are fighting the part of their brain that would rather stay wrong than look wrong in front of a stranger.",
+            "src": "Field Manual C15"
+          },
+          "parts": [
+            {
+              "step": "Acknowledge",
+              "text": "Fair enough."
+            },
+            {
+              "step": "Feel, felt, found",
+              "text": "A few people on this street felt the same, then booked us for a second look."
+            },
+            {
+              "step": "Ask again: no-oriented close",
+              "text": "Would you be against one?"
+            }
+          ],
+          "why": {
+            "quote": "A question that is comfortable to answer, so the decision is theirs.",
+            "src": "Rebuild Ready field week manual, module 3.2"
+          }
         },
         {
           "id": "cost",
@@ -313,7 +357,29 @@
             "handoff"
           ],
           "manual": "Fair question, and it's exactly what our case manager goes through with you. My job today is to find out if there's any damage up there.",
-          "source": "4.2"
+          "source": "4.2",
+          "real": {
+            "quote": "Under the surface of every post-pitch objection, one of three things is happening: a risk alarm (\"this might cost me money, time, or reputation\"), an information gap (\"I do not fully understand this yet\"), or a trust deficit.",
+            "src": "Field Manual A16"
+          },
+          "parts": [
+            {
+              "step": "Acknowledge",
+              "text": "Fair question,"
+            },
+            {
+              "step": "Hand it on",
+              "text": "and it's exactly what our case manager goes through with you."
+            },
+            {
+              "step": "Return to the roof",
+              "text": "My job today is to find out if there's any damage up there."
+            }
+          ],
+          "why": {
+            "quote": "It respects the question and returns to the roof.",
+            "src": "Rebuild Ready field week manual, module 4.2"
+          }
         }
       ],
       "lines": {
@@ -397,7 +463,33 @@
             "reclose"
           ],
           "manual": "Completely fair. Setting time aside, does what we do make sense to you? Worst case, your roof is in good condition. Would you be against booking it in?",
-          "source": "4.2"
+          "source": "4.2",
+          "real": {
+            "quote": "It answers the stated reason, not the real one. The homeowner simply finds another.",
+            "src": "Rebuild Ready field week manual, module 4.1"
+          },
+          "parts": [
+            {
+              "step": "Acknowledge",
+              "text": "Completely fair."
+            },
+            {
+              "step": "Ask a question",
+              "text": "Setting time aside, does what we do make sense to you?"
+            },
+            {
+              "step": "Worst case",
+              "text": "Worst case, your roof is in good condition."
+            },
+            {
+              "step": "Ask again: no-oriented close",
+              "text": "Would you be against booking it in?"
+            }
+          ],
+          "why": {
+            "quote": "Get an enthusiastic yes to \"Does what we do make sense to you?\" before you do anything else with the objection.",
+            "src": "Field Manual A2"
+          }
         },
         {
           "id": "hassle",
@@ -409,7 +501,29 @@
             "reclose"
           ],
           "manual": "The inspector does all the work. All we need is a time that suits. Mornings or afternoons?",
-          "source": "4.2"
+          "source": "4.2",
+          "real": {
+            "quote": "Cost also means time and inconvenience.",
+            "src": "Rebuild Ready field week manual, module 4.2"
+          },
+          "parts": [
+            {
+              "step": "Remove the effort",
+              "text": "The inspector does all the work."
+            },
+            {
+              "step": "Make it small",
+              "text": "All we need is a time that suits."
+            },
+            {
+              "step": "Ask again: alternative close",
+              "text": "Mornings or afternoons?"
+            }
+          ],
+          "why": {
+            "quote": "Offer two options, both leading to a booking, using genuine availability.",
+            "src": "Rebuild Ready field week manual, module 3.2"
+          }
         },
         {
           "id": "notint",
@@ -422,7 +536,25 @@
             "roof"
           ],
           "manual": "No worries. Have you had your roof checked since the storm?",
-          "source": "4.2"
+          "source": "4.2",
+          "real": {
+            "quote": "Most first objections are a reflex, not a decision.",
+            "src": "Rebuild Ready field week manual, module 4.1"
+          },
+          "parts": [
+            {
+              "step": "Acknowledge",
+              "text": "No worries."
+            },
+            {
+              "step": "Return to the roof",
+              "text": "Have you had your roof checked since the storm?"
+            }
+          ],
+          "why": {
+            "quote": "Still no: thank them and move on.",
+            "src": "Rebuild Ready field week manual, module 4.2"
+          }
         },
         {
           "id": "genuine",
@@ -435,7 +567,16 @@
             "thanks"
           ],
           "manual": "A genuine no deserves respect. Thank them, leave on good terms and record the door.",
-          "source": "4.2"
+          "source": "4.2",
+          "real": {
+            "quote": "A genuine no deserves respect.",
+            "src": "Rebuild Ready field week manual, module 4.2"
+          },
+          "parts": [],
+          "why": {
+            "quote": "Three loops maximum. After three, if they have not moved, exit cleanly.",
+            "src": "Field Manual A20"
+          }
         }
       ],
       "lines": {
@@ -513,7 +654,25 @@
             "inspector"
           ],
           "manual": "Great question. The inspector goes through all of that with you on the day.",
-          "source": "5.1"
+          "source": "5.1",
+          "real": {
+            "quote": "If the homeowner asks about fees or how the claim works, do not explain them.",
+            "src": "Rebuild Ready field week manual, module 5.1"
+          },
+          "parts": [
+            {
+              "step": "Acknowledge",
+              "text": "Great question."
+            },
+            {
+              "step": "Hand it on",
+              "text": "The inspector goes through all of that with you on the day."
+            }
+          ],
+          "why": {
+            "quote": "What to avoid: Explaining fees, terms or the claim.",
+            "src": "Rebuild Ready field week manual, module 5.1"
+          }
         },
         {
           "id": "amount",
@@ -526,7 +685,29 @@
             "handoff"
           ],
           "manual": "Fair question, and it's exactly what our case manager goes through with you. My job today is to find out if there's any damage up there.",
-          "source": "4.2"
+          "source": "4.2",
+          "real": {
+            "quote": "What to avoid: Promising an outcome or an amount.",
+            "src": "Rebuild Ready field week manual, module 3.1"
+          },
+          "parts": [
+            {
+              "step": "Acknowledge",
+              "text": "Fair question,"
+            },
+            {
+              "step": "Hand it on",
+              "text": "and it's exactly what our case manager goes through with you."
+            },
+            {
+              "step": "Return to the roof",
+              "text": "My job today is to find out if there's any damage up there."
+            }
+          ],
+          "why": {
+            "quote": "It respects the question and returns to the roof.",
+            "src": "Rebuild Ready field week manual, module 4.2"
+          }
         },
         {
           "id": "names",
@@ -538,7 +719,21 @@
             "several"
           ],
           "manual": "We've been working with several homeowners on this street since the storm.",
-          "source": "2.2"
+          "source": "2.2",
+          "real": {
+            "quote": "Keep it accurate, and keep names and addresses private.",
+            "src": "Rebuild Ready field week manual, module 2.2"
+          },
+          "parts": [
+            {
+              "step": "A true, local reference",
+              "text": "We've been working with several homeowners on this street since the storm."
+            }
+          ],
+          "why": {
+            "quote": "A genuine, local reason is the strongest way to open a door.",
+            "src": "Rebuild Ready field week manual, module 2.2"
+          }
         }
       ],
       "lines": {
@@ -605,5 +800,77 @@
     "avoid": "You used wording the manual rules out: {label}.",
     "pressed": "You asked again after a genuine no. Thank them, leave on good terms and record the door.",
     "again": "Go back to the moment it turned and say it again."
+  },
+  "learn": {
+    "review": "pending",
+    "title": "Understand it first",
+    "lead": "The words only work when you know what they are doing.",
+    "items": [
+      {
+        "h": "The objection is rarely the real reason",
+        "quote": "When someone says they need to think about it, talk to their partner, or already had it checked, they are not giving you a genuine reason. They are throwing up a smokescreen because at least one of three numbers is too low.",
+        "src": "Field Manual A2"
+      },
+      {
+        "h": "Three things they may be unsure of",
+        "quote": "Every objection is a shortfall in one of three things: certainty in the product, certainty in the company, or certainty in you. Find the gap. Fill it. Then close.",
+        "src": "Field Manual A2"
+      },
+      {
+        "h": "Why you never argue",
+        "quote": "Once a homeowner has stated a position out loud, they are no longer protecting an opinion, they are protecting an identity.",
+        "src": "Field Manual C15"
+      },
+      {
+        "h": "Why you slow down",
+        "quote": "Speed signals hiding something. Drop your pace. Let silence work.",
+        "src": "Field Manual A16"
+      },
+      {
+        "h": "A yes that is not a yes",
+        "quote": "A Counterfeit Yes (\"sure, whatever\") is the most dangerous. It looks like compliance and produces nothing.",
+        "src": "Field Manual A11"
+      }
+    ]
+  },
+  "alts": {
+    "review": "pending",
+    "note": "Say it in one go, or one part at a time. The homeowner answers each part.",
+    "title": "Other words the manual gives you",
+    "groups": [
+      {
+        "step": "Acknowledge",
+        "lines": [
+          "I hear what you're saying.",
+          "Fair enough.",
+          "Completely fair.",
+          "Of course."
+        ],
+        "src": "modules 4.1 and 4.2"
+      },
+      {
+        "step": "Ask a question",
+        "lines": [
+          "Do you mind if I ask you a question? Setting time aside, does what we do make sense to you?"
+        ],
+        "src": "module 4.1"
+      },
+      {
+        "step": "Feel, felt, found",
+        "lines": [
+          "A lot of homeowners on this street felt the same way. What they found was…"
+        ],
+        "src": "module 4.1"
+      },
+      {
+        "step": "Ask again, differently",
+        "lines": [
+          "Would this afternoon or tomorrow morning suit you better?",
+          "Would you be against having an inspector take a look at your roof?",
+          "Worst case, the inspector finds no damage and you know your roof is in good condition. Would you be against having someone take a look?"
+        ],
+        "src": "modules 3.2 and 4.1"
+      }
+    ]
   }
 }

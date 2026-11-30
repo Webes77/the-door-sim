@@ -34,10 +34,18 @@ async function run(w, h, scen, lines, want, shots) {
   await page.fill("#name", "Sam");
   await shot("login", false);
   await page.getByRole("button", { name: "Log in" }).click();
+  await shot("home"); await wide("rep home");
+  // Modules link into the Field Manual, and the manual answers with a module.
+  await page.getByRole("button", { name: "Modules", exact: true }).click();
+  await shot("modules"); await wide("modules");
+  await page.getByRole("button", { name: /A2 The Three Tens/ }).click();
+  await page.locator("#fm-A2.hit").waitFor({ timeout: 5000 });
   await page.fill("#askq", "he says his premiums will go up");
   await page.getByRole("button", { name: "Ask", exact: true }).click();
   if (!(await page.locator("#ask cite").first().textContent()).includes("module 4.2")) fail("the manual answer has no module");
-  await shot("home"); await wide("rep home");
+  await shot("manual"); await wide("field manual");
+  if (await page.getByText("Belfort").count()) fail("an author is named on the Field Manual page");
+  await page.getByRole("button", { name: "Dashboard", exact: true }).first().click();
   await page.locator(`[data-scen="${scen}"]`).click();
   await shot("brief");
   await page.getByRole("button", { name: "Go to the door" }).click();
@@ -65,7 +73,7 @@ async function run(w, h, scen, lines, want, shots) {
   await page.getByRole("button", { name: "Back to the dashboard" }).first().click();
   if (scen === "dont-answer") {
     // Read the rules, sign the declaration, then check the browser's back button returns to the dashboard.
-    await page.locator("#rules").click();
+    await page.getByRole("button", { name: "Compliance", exact: true }).click();
     for (const b of await page.locator(".rr-tick").all()) await b.click();
     await page.fill("#sign", "Sam");
     await page.getByRole("button", { name: "Sign", exact: true }).click();
