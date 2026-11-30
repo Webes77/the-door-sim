@@ -1,42 +1,61 @@
 import { describe, expect, it } from "vitest";
 import { rebuild as pack } from "../src/content/rebuildPack";
-import { optionsFor, reduce, score, start } from "../src/engine/lesson/engine";
+import { classify, reduce, signoff, start, type RpState } from "../src/engine/roleplay/engine";
+import voice from "../public/voice/rebuild/homeowner1/manifest.json";
 
-const steps = pack.lesson.steps;
-const quoteIds = new Set(pack.quotes.map((q) => q.id));
+const rp = pack.roleplay;
+const say = (s: RpState, text: string) => reduce(s, text, classify(text, rp), rp);
+const run = (lines: string[]) => lines.reduce(say, start(rp));
+const manual = rp.rounds.map((r) => r.manual);
 
-describe("Rebuild Relief day one", () => {
-  it("gives every situation three replies, one of them right, each tied to a manual quote", () => {
-    for (const s of steps) {
-      expect(s.options.length, s.id).toBe(3);
-      expect(s.options.filter((o) => o.right).length, s.id).toBe(1);
-      expect(s.options.filter((o) => !quoteIds.has(o.quote)).map((o) => o.id)).toEqual([]);
-    }
+describe("Rebuild Relief day four role play", () => {
+  it("signs off a rep who uses the manual's own responses, plus the question and feel, felt, found", () => {
+    const s = run(["Fair enough. Do you mind if I ask a question? Setting time aside, does what we do make sense to you?", manual[0], manual[1], manual[2]]);
+    expect(s.over).toBe(true);
+    const r = signoff(s, rp);
+    expect(r.won).toBe(3);
+    expect(r.checks.filter((c) => c.state === "not_yet").map((c) => c.text)).toEqual([]);
+    expect(r.signed).toBe(true);
+    expect(r.checks.find((c) => c.id === "c_no")!.state).toBe("not_tested");
   });
-  it("cites a manual section for every quote and marks everything for review", () => {
-    expect(pack.quotes.filter((q) => !/^[A-C]\d+$/.test(q.section) || q.review !== "pending")).toEqual([]);
-    expect(steps.filter((s) => s.review !== "pending")).toEqual([]);
+  it("keeps the rep's own words as the evidence", () => {
+    const r = signoff(run([manual[0], manual[1], manual[2]]), rp);
+    expect(r.checks.find((c) => c.id === "c_handoff")!.evidence[0]).toBe(manual[2]);
   });
-  it("never names the author in a heading, and keeps money out", () => {
+  it("does not sign off a rep who skips the acknowledgement", () => {
+    const s = run(["Would this afternoon or tomorrow morning suit you both?"]);
+    expect(s.log[0].reply).toBe(rp.rounds[0].repeat);
+    expect(signoff(run(["Would this afternoon or tomorrow morning suit you both?", manual[0], manual[1], manual[2]]), rp).signed).toBe(false);
+  });
+  it("loses the objection when the rep corrects her or explains premiums", () => {
+    const s = run([manual[0], manual[1], "That's not true. Your premiums go up every year anyway."]);
+    expect(s.rounds[2].lost).toBe(true);
+    const r = signoff(s, rp);
+    expect(r.avoided.map((a) => a.label)).toEqual(expect.arrayContaining(["Correcting the homeowner", "Explaining insurance or premiums"]));
+    expect(r.signed).toBe(false);
+  });
+  it("pushes back when the rep repeats the close that drew the objection", () => {
+    expect(run(["Fair enough. So which day suits you best?"]).log[0].reply).toBe(rp.lines.same);
+  });
+  it("changes nothing on words it cannot place", () => {
+    const s = run(["Lovely weather we're having."]);
+    expect(s.log[0].unclear).toBe(true);
+    expect(s.rounds[0].turns).toBe(0);
+  });
+  it("gives up on an objection after the turn limit, and is the same every time", () => {
+    const s = run(["Fair enough.", "Fair enough.", "Fair enough.", "Fair enough."]);
+    expect(s.rounds[0].lost).toBe(true);
+    expect(s.round).toBe(1);
+    expect(run([manual[0], manual[1], manual[2]])).toEqual(run([manual[0], manual[1], manual[2]]));
+  });
+  it("has a recording for every line she can say", () => {
+    const lines = [...rp.rounds.flatMap((r) => [r.objection, r.repeat, r.win]), ...Object.values(rp.lines)];
+    expect(lines.filter((l) => !(voice as Record<string, string>)[l])).toEqual([]);
+  });
+  it("keeps the author's name, money and held-back wording out of the pack", () => {
     const text = JSON.stringify(pack);
     expect(text).not.toMatch(/Belfort/i);
     expect(text).not.toMatch(/\$\s?\d/);
-  });
-  it("does not give the right reply away by its length", () => {
-    const worded = steps.filter((s) => s.part === "use");
-    const longest = worded.filter((s) => s.options.every((o) => o.right || o.text.length < s.options.find((x) => x.right)!.text.length)).length;
-    expect(longest).toBeLessThanOrEqual(Math.ceil(worded.length / 2));
-  });
-  it("scores all right as strong and all wrong as needs work, the same way every time", () => {
-    const play = (good: boolean) => steps.reduce((s, step) => reduce(s, { type: "answer", ids: [step.options.find((o) => o.right === good)!.id] }, steps), start(4));
-    expect(score(play(true), steps)).toMatchObject({ right: steps.length, band: "strong" });
-    expect(score(play(false), steps).band).toBe("needs_work");
-    expect(play(true)).toEqual(play(true));
-  });
-  it("ignores a reply that is not on offer, and mixes the order by seed", () => {
-    const s = start(4);
-    expect(reduce(s, { type: "answer", ids: ["nope"] }, steps)).toBe(s);
-    expect(optionsFor(s, steps)).toEqual(optionsFor(s, steps));
-    expect(new Set([1, 2, 3, 4, 5, 6, 7, 8].map((n) => optionsFor(start(n), steps)[0].id)).size).toBeGreaterThan(1);
+    expect(text).not.toMatch(/no win, no fee|licensed|entitled to|referred repairer/i);
   });
 });

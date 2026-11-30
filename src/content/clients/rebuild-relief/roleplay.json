@@ -1,0 +1,268 @@
+{
+  "day": 4,
+  "module": "4.1",
+  "title": "Handling the First Objection",
+  "review": "pending",
+  "pull": "Most first objections are a reflex, not a decision. Acknowledge it, ask a question, and keep the conversation open.",
+  "scene": "You have introduced yourself, qualified her and presented. You asked: \"Which day suits you best?\" That was an assumptive close.",
+  "firstClose": "assumptive",
+  "maxTurns": 4,
+  "steps": [
+    {
+      "n": 1,
+      "name": "Acknowledge",
+      "text": "Show you have heard it. 'I hear what you're saying.' or 'Fair enough.' Without this, rapport breaks."
+    },
+    {
+      "n": 2,
+      "name": "Ask a question",
+      "text": "Do you mind if I ask you a question? Setting time aside, does what we do make sense to you?"
+    },
+    {
+      "n": 3,
+      "name": "Feel, felt, found",
+      "text": "A lot of homeowners on this street felt the same way. What they found was…"
+    },
+    {
+      "n": 4,
+      "name": "Ask again, differently",
+      "text": "Use a different close from your first request."
+    }
+  ],
+  "actions": [
+    {
+      "id": "ack",
+      "label": "Acknowledged",
+      "keywords": [
+        "i hear what youre saying",
+        "i hear you",
+        "fair enough",
+        "completely fair",
+        "fair question",
+        "of course",
+        "thats fair"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "question",
+      "label": "Asked whether it makes sense",
+      "keywords": [
+        "does what we do make sense",
+        "make sense to you",
+        "makes sense to you",
+        "does that make sense"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "fff",
+      "label": "Feel, felt, found",
+      "keywords": [
+        "felt the same",
+        "what they found",
+        "a few people on this street",
+        "lot of homeowners on this street",
+        "homeowners on this street"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "close_no",
+      "label": "No-oriented close",
+      "keywords": [
+        "would you be against",
+        "be against"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "close_alt",
+      "label": "Alternative close",
+      "keywords": [
+        "this afternoon or tomorrow",
+        "afternoon or tomorrow morning",
+        "mornings or afternoons",
+        "morning or afternoon",
+        "morning or the afternoon"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "close_assume",
+      "label": "Assumptive close",
+      "keywords": [
+        "which day suits",
+        "what day suits",
+        "book you in"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "handoff",
+      "label": "Passed it to the case manager",
+      "keywords": [
+        "case manager"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "roof",
+      "label": "Returned to the roof",
+      "keywords": [
+        "damage up there",
+        "any damage",
+        "had your roof checked"
+      ],
+      "review": "pending"
+    }
+  ],
+  "avoid": [
+    {
+      "id": "correct",
+      "label": "Correcting the homeowner",
+      "keywords": [
+        "thats not true",
+        "youre wrong",
+        "thats wrong",
+        "that isnt true"
+      ],
+      "source": "4.2",
+      "review": "pending"
+    },
+    {
+      "id": "explain",
+      "label": "Explaining insurance or premiums",
+      "keywords": [
+        "premiums go up",
+        "premiums will",
+        "premiums wont",
+        "your excess",
+        "premium wont",
+        "premium will"
+      ],
+      "source": "4.2",
+      "review": "pending"
+    },
+    {
+      "id": "interested",
+      "label": "Asking \"Are you interested?\"",
+      "keywords": [
+        "are you interested",
+        "be interested",
+        "you interested"
+      ],
+      "source": "3.2",
+      "review": "pending"
+    },
+    {
+      "id": "comeback",
+      "label": "Offering a solution to the stated reason",
+      "keywords": [
+        "come back at",
+        "come back later",
+        "ill come back",
+        "pop back",
+        "call back later"
+      ],
+      "source": "4.1",
+      "review": "pending"
+    },
+    {
+      "id": "urgency",
+      "label": "Creating urgency that is not real",
+      "keywords": [
+        "today only",
+        "last chance",
+        "only here today",
+        "wont be back"
+      ],
+      "source": "3.2",
+      "review": "pending"
+    }
+  ],
+  "rounds": [
+    {
+      "id": "partner",
+      "kind": "More time",
+      "objection": "Oh, I'd need to talk to my partner first.",
+      "repeat": "Like I said, I'd need to talk to my partner.",
+      "win": "Tomorrow morning, I suppose. We're both home then.",
+      "need": [
+        "ack",
+        "reclose"
+      ],
+      "manual": "Of course. There's nothing to decide until we know what's up there. Would this afternoon or tomorrow morning suit you both?",
+      "source": "4.2"
+    },
+    {
+      "id": "noneed",
+      "kind": "No need",
+      "objection": "Mind you, I don't think we've got any damage. The storm wasn't that bad here.",
+      "repeat": "I really don't think there's any damage.",
+      "win": "Well. I suppose a second look can't hurt.",
+      "need": [
+        "ack",
+        "reclose"
+      ],
+      "manual": "Fair enough. A few people on this street felt the same, then booked us for a second look. Would you be against one?",
+      "source": "4.2"
+    },
+    {
+      "id": "cost",
+      "kind": "Cost",
+      "objection": "One thing, though. Won't my premiums go up if I claim?",
+      "repeat": "But what about my premiums?",
+      "win": "Okay. That's fair enough.",
+      "need": [
+        "ack",
+        "handoff"
+      ],
+      "manual": "Fair question, and it's exactly what our case manager goes through with you. My job today is to find out if there's any damage up there.",
+      "source": "4.2"
+    }
+  ],
+  "lines": {
+    "ack": "Mm. Okay.",
+    "question": "Yeah, it makes sense, I suppose.",
+    "fff": "Oh, did they?",
+    "same": "You just asked me that.",
+    "avoid": "Right. I think we'll leave it there, thanks.",
+    "unclear": "Sorry, what do you mean?",
+    "timeout": "Look, just leave it with me.",
+    "end": "Alright then. Book it in."
+  },
+  "checklist": [
+    {
+      "id": "c_ack",
+      "text": "Acknowledged every objection before responding",
+      "test": "ack_all"
+    },
+    {
+      "id": "c_question",
+      "text": "Asked whether what we do makes sense",
+      "test": "did:question"
+    },
+    {
+      "id": "c_fff",
+      "text": "Used feel, felt, found with a true story",
+      "test": "did:fff"
+    },
+    {
+      "id": "c_reclose",
+      "text": "Asked again with a different close",
+      "test": "reclose_different"
+    },
+    {
+      "id": "c_handoff",
+      "text": "Passed insurance questions to the case manager",
+      "test": "did:handoff"
+    },
+    {
+      "id": "c_no",
+      "text": "Left every genuine no on good terms",
+      "test": "not_tested"
+    }
+  ],
+  "remember": "Most homeowners who book do so on the second or third request, not the first. A first no is usually where the conversation starts. Learn the words, so you never have to think on your feet."
+}

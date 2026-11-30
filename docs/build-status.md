@@ -80,13 +80,25 @@ Updated at the end of every session.
    - A small pure lesson engine (`src/engine/lesson/`). Content in `src/content/clients/rebuild-relief/`, all marked `review: pending`.
    - Tests: 6 new (56 in all). Headless playthrough at phone and tablet size (`npm run e2e:rebuild`, on a build made with `VITE_PACK=rebuild-relief`).
 
+14. 30 November 2026, James said the quiz would not wow anyone and was not Rebuild's language. He supplied the Rebuild Ready field week content. Rebuilt on `claude/rebuild-day-one`:
+   - The quiz and the Three Pillars lesson are gone. The mockup is now a spoken role play from Rebuild Ready day four, "Handling the first objection" (modules 4.1 and 4.2).
+   - The rep talks to an animated homeowner at the door. She raises three objections (more time, no need, cost), answers back in a recorded Australian voice, and reacts to what was said.
+   - The engine reads the rep's words for the four steps, the three closes, the case manager hand-off and the manual's "what to avoid" wording.
+   - The sign-off is the manual's end of day four checklist: each item shown, not yet or not tested, with the rep's own words as the evidence, then what the trainer sees.
+   - The home screen is the Rebuild Ready field week: five days with each day's "Before you move on" check, in the manual's words.
+   - 17 homeowner lines recorded (about 5 Higgsfield credits). The homeowner is the existing character as a stand-in.
+   - Tests: 59 in all. Headless playthrough at phone and tablet size.
+
 ## Known issues
 
 Rebuild Relief concept:
 
-- The situations and replies are drafts written from Field Manual A1. Nobody at Rebuild has seen them.
-- There was no document called "Rebuild Ready" in Drive. Day one uses the Field Manual. The week's five days are picked from the manual's sections and are a suggestion.
-- The trainer view is a static example. Nothing is stored.
+- Speech is the phone browser's own recognition, and the rep's words are matched by keyword lists. Wording far from the manual's gets "Sorry, what do you mean?". The AI classifier needs `ANTHROPIC_API_KEY` in Netlify.
+- The microphone does not work inside the private preview page. Typing does. It needs a real site to demo speaking.
+- Only day four is built.
+
+- The homeowner's lines are drafts. The rep-side wording is Rebuild Ready's own.
+- Nothing is stored. The trainer line on the sign-off is from this one run.
 - Private preview only.
 
 

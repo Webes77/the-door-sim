@@ -57,7 +57,13 @@ export function beep(): void {
 }
 
 // Recorded donor lines, looked up by their exact text. An empty manifest means captions only.
-const DIR = "voice/gig/donor1";
+let DIR = "voice/gig/donor1";
+
+/** Point the player at another character's recordings. */
+export function setVoiceDir(dir: string): void {
+  if (dir === DIR) return;
+  DIR = dir; manifest = null; loading = null; bytes.clear();
+}
 const GAP = 0.25; // seconds between two lines in the same turn
 let manifest: Record<string, string> | null = null;
 let loading: Promise<void> | null = null;

@@ -1,10 +1,10 @@
 {
   "id": "rebuild-relief",
   "name": "Rebuild Relief",
-  "programme": "Field onboarding",
-  "title": "Week one",
+  "programme": "Rebuild Ready",
+  "title": "Field week",
+  "source": "Rebuild Ready field week manual",
   "draftLabel": "Concept mockup. Draft content.",
-  "footer": "Concept mockup for Rebuild Relief. Draft content, not yet reviewed. Every person shown is fictional.",
-  "manual": "Rebuild Relief Field Manual",
+  "footer": "Concept mockup for Rebuild Relief. Draft content, not yet reviewed. The homeowner is fictional.",
   "review": "pending"
 }

@@ -1,37 +1,37 @@
 [
   {
     "day": 1,
-    "section": "A1",
-    "title": "The Three Pillars",
-    "line": "Pitch, Pace, Attitude. Find the pillar, fix the pillar.",
-    "open": true
+    "title": "Prospecting and the Introduction",
+    "line": "Deciding where your time goes, opening the door with confidence, and recording every conversation.",
+    "check": "Deliver the introduction to your trainer naturally, without notes, and explain why not every homeowner receives the full presentation.",
+    "open": false
   },
   {
     "day": 2,
-    "section": "A6",
-    "title": "Authority and Comfort",
-    "line": "The two questions every customer is asking.",
+    "title": "Qualifying the Homeowner",
+    "line": "Finding out who you are speaking with, and delivering the training pitch through to the request for the first time.",
+    "check": "Qualify your trainer in a role play, then take the training pitch through to the request.",
     "open": false
   },
   {
     "day": 3,
-    "section": "B1",
-    "title": "The Intro Formula",
-    "line": "Who, what, why.",
+    "title": "Presenting and Closing",
+    "line": "Building the homeowner's interest in what we do, then asking for the booking with confidence.",
+    "check": "Present each feature with its benefit in a role play, and use each of the three closes.",
     "open": false
   },
   {
     "day": 4,
-    "section": "A16",
-    "title": "The Objection Handling Sequence",
-    "line": "What to do when they push back.",
-    "open": false
+    "title": "Handling Objections",
+    "line": "Responding to the first no calmly, without arguing, and keeping the conversation open.",
+    "check": "Handle each common objection in a role play, using the four steps.",
+    "open": true
   },
   {
     "day": 5,
-    "section": "A19",
-    "title": "The Close",
-    "line": "Asking for the next step.",
+    "title": "Consolidation",
+    "line": "Bringing the week together: leading every conversation independently, and understanding what makes a quality lead.",
+    "check": "Lead a full conversation from the introduction to the consolidation, with your trainer observing.",
     "open": false
   }
 ]

@@ -1,4 +1,4 @@
-// Headless playthrough of the Rebuild Relief day-one concept. Build first with VITE_PACK=rebuild-relief.
+// Headless playthrough of the Rebuild Relief day four role play. Build first with VITE_PACK=rebuild-relief.
 import { spawn } from "node:child_process";
 import { mkdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -8,8 +8,8 @@ try { ({ chromium } = require("playwright")); } catch { ({ chromium } = require(
 
 const BASE = process.env.SITE_URL ?? "http://localhost:4176";
 mkdirSync("tests/shots", { recursive: true });
-const lesson = JSON.parse(readFileSync("src/content/clients/rebuild-relief/lesson.json", "utf8"));
-const rightText = new Map(lesson.steps.map((s) => [s.id, s.options.find((o) => o.right).text]));
+const rp = JSON.parse(readFileSync("src/content/clients/rebuild-relief/roleplay.json", "utf8"));
+const manual = rp.rounds.map((r) => r.manual);
 
 let server;
 if (!process.env.SITE_URL) {
@@ -19,45 +19,36 @@ if (!process.env.SITE_URL) {
 const fail = (m) => { console.error("FAIL", m); process.exitCode = 1; };
 const browser = await chromium.launch();
 
-async function run(w, h, good, shots) {
+async function run(w, h, lines, want, shots) {
   const page = await browser.newPage({ viewport: { width: w, height: h } });
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
-  await page.goto(`${BASE}/?seed=7`);
-  await page.getByRole("button", { name: "Start day 1" }).waitFor({ timeout: 15000 });
-  await page.waitForTimeout(800);
-  if (shots) await page.screenshot({ path: `tests/shots/rebuild-home-${w}.png`, fullPage: true });
-  await page.getByRole("button", { name: "Start day 1" }).click();
-  if (shots) await page.screenshot({ path: `tests/shots/rebuild-see-${w}.png`, fullPage: true });
-  await page.getByRole("button", { name: /Got it/ }).click();
-  for (const step of lesson.steps) {
-    const want = rightText.get(step.id);
-    const all = await page.locator(".rr-opts button").allTextContents();
-    if (all.length !== 3) fail(`${step.id} offered ${all.length} replies`);
-    const pick = good ? want : all.find((t) => t !== want);
-    await page.locator(".rr-opts button", { hasText: new RegExp(`^${pick.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`) }).click();
-    if (step.part === "spot") {
-      if (shots && step.id === "spot_1") await page.screenshot({ path: `tests/shots/rebuild-spot-${w}.png`, fullPage: true });
-      await page.getByRole("button", { name: "Next", exact: true }).click();
-    } else if (shots && step.id === "use_1") await page.screenshot({ path: `tests/shots/rebuild-use-${w}.png` });
+  page.on("requestfailed", (r) => errors.push("failed " + r.url()));
+  await page.goto(BASE);
+  await page.getByRole("button", { name: "Start the role play" }).click({ timeout: 15000 });
+  if (shots) await page.screenshot({ path: `tests/shots/rebuild-brief-${w}.png`, fullPage: true });
+  await page.getByRole("button", { name: "Go to the door" }).click();
+  for (const [i, line] of lines.entries()) {
+    await page.locator("#say:not([disabled])").waitFor({ timeout: 20000 });
+    if (shots && i === 0) { await page.waitForTimeout(1500); await page.screenshot({ path: `tests/shots/rebuild-door-${w}.png` }); }
+    await page.fill("#say", line);
+    await page.getByRole("button", { name: "Say it" }).click();
   }
-  const title = await page.locator("h1").textContent();
-  if (good && title !== "Strong.") fail(`${w} all right ended with: ${title}`);
-  if (!good && title !== "Needs work.") fail(`${w} all wrong ended with: ${title}`);
-  if (!(await page.locator(".rr-quote cite").count())) fail("the debrief quotes no manual section");
-  if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail(`${w} debrief scrolls sideways`);
-  if (shots) await page.screenshot({ path: `tests/shots/rebuild-debrief-${w}.png`, fullPage: true });
-  await page.getByRole("button", { name: "See the trainer view" }).click();
-  if (!(await page.getByText("You", { exact: true }).count())) fail("the trainer view does not show the learner");
-  if (shots) await page.screenshot({ path: `tests/shots/rebuild-team-${w}.png`, fullPage: true });
+  await page.locator(".rr-table").first().waitFor({ timeout: 30000 });
+  const title = (await page.locator("h1").textContent()).trim();
+  if (title !== want) fail(`${w} ended with "${title}", wanted "${want}"`);
+  if (!(await page.getByText("You said:").count())) fail("the sign-off shows none of the rep's words");
+  if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail(`${w} sign-off scrolls sideways`);
+  if (shots) await page.screenshot({ path: `tests/shots/rebuild-signoff-${w}.png`, fullPage: true });
   if (errors.length) fail(`${w} errors: ${errors.join(" | ")}`);
-  console.log("ok", good ? "all right" : "all wrong", `${w}x${h}`);
+  console.log("ok", want, `${w}x${h}`);
   await page.close();
 }
-await run(390, 844, true, true);
-await run(820, 1180, true, false);
-await run(390, 844, false, false);
+const strong = ["Fair enough. Do you mind if I ask a question? Setting time aside, does what we do make sense to you?", manual[0], manual[1], manual[2]];
+await run(390, 844, strong, "Signed off", true);
+await run(820, 1180, strong, "Signed off", false);
+await run(390, 844, [manual[0], "No worries, I can come back at four o'clock.", "That's not true. Your premiums go up every year anyway."], "Not yet", false);
 await browser.close();
 server?.kill();
 console.log(process.exitCode ? "E2E FAILED" : "E2E PASSED");
