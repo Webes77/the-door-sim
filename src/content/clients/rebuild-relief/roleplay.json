@@ -4,8 +4,6 @@
   "title": "Handling the First Objection",
   "review": "pending",
   "pull": "Most first objections are a reflex, not a decision. Acknowledge it, ask a question, and keep the conversation open.",
-  "scene": "You have introduced yourself, qualified her and presented. You asked: \"Which day suits you best?\" That was an assumptive close.",
-  "firstClose": "assumptive",
   "maxTurns": 4,
   "steps": [
     {
@@ -40,7 +38,8 @@
         "completely fair",
         "fair question",
         "of course",
-        "thats fair"
+        "thats fair",
+        "no worries"
       ],
       "review": "pending"
     },
@@ -112,7 +111,21 @@
       "keywords": [
         "damage up there",
         "any damage",
-        "had your roof checked"
+        "had your roof checked",
+        "roof checked since the storm"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "thanks",
+      "label": "Thanked the homeowner and left",
+      "keywords": [
+        "thank you",
+        "thanks",
+        "appreciate your time",
+        "have a good day",
+        "have a good one",
+        "enjoy your day"
       ],
       "review": "pending"
     }
@@ -181,88 +194,223 @@
       "review": "pending"
     }
   ],
-  "rounds": [
+  "remember": "Most homeowners who book do so on the second or third request, not the first. A first no is usually where the conversation starts. Learn the words, so you never have to think on your feet.",
+  "scenarios": [
     {
-      "id": "partner",
-      "kind": "More time",
-      "objection": "Oh, I'd need to talk to my partner first.",
-      "repeat": "Like I said, I'd need to talk to my partner.",
-      "win": "Tomorrow morning, I suppose. We're both home then.",
-      "need": [
-        "ack",
-        "reclose"
+      "scene": "You have introduced yourself, qualified her and presented. You asked: \"Which day suits you best?\" That was an assumptive close.",
+      "firstClose": "assumptive",
+      "rounds": [
+        {
+          "id": "partner",
+          "kind": "More time",
+          "objection": "Oh, I'd need to talk to my partner first.",
+          "repeat": "Like I said, I'd need to talk to my partner.",
+          "win": "Tomorrow morning, I suppose. We're both home then.",
+          "need": [
+            "ack",
+            "reclose"
+          ],
+          "manual": "Of course. There's nothing to decide until we know what's up there. Would this afternoon or tomorrow morning suit you both?",
+          "source": "4.2"
+        },
+        {
+          "id": "noneed",
+          "kind": "No need",
+          "objection": "Mind you, I don't think we've got any damage. The storm wasn't that bad here.",
+          "repeat": "I really don't think there's any damage.",
+          "win": "Well. I suppose a second look can't hurt.",
+          "need": [
+            "ack",
+            "reclose"
+          ],
+          "manual": "Fair enough. A few people on this street felt the same, then booked us for a second look. Would you be against one?",
+          "source": "4.2"
+        },
+        {
+          "id": "cost",
+          "kind": "Cost",
+          "objection": "One thing, though. Won't my premiums go up if I claim?",
+          "repeat": "But what about my premiums?",
+          "win": "Okay. That's fair enough.",
+          "need": [
+            "ack",
+            "handoff"
+          ],
+          "manual": "Fair question, and it's exactly what our case manager goes through with you. My job today is to find out if there's any damage up there.",
+          "source": "4.2"
+        }
       ],
-      "manual": "Of course. There's nothing to decide until we know what's up there. Would this afternoon or tomorrow morning suit you both?",
-      "source": "4.2"
+      "lines": {
+        "ack": "Mm. Okay.",
+        "question": "Yeah, it makes sense, I suppose.",
+        "fff": "Oh, did they?",
+        "same": "You just asked me that.",
+        "avoid": "Right. I think we'll leave it there, thanks.",
+        "unclear": "Sorry, what do you mean?",
+        "timeout": "Look, just leave it with me.",
+        "end": "Alright then. Book it in.",
+        "pressed": ""
+      },
+      "checklist": [
+        {
+          "id": "c_ack",
+          "text": "Acknowledged every objection before responding",
+          "test": "ack_all"
+        },
+        {
+          "id": "c_question",
+          "text": "Asked whether what we do makes sense",
+          "test": "did:question"
+        },
+        {
+          "id": "c_fff",
+          "text": "Used feel, felt, found with a true story",
+          "test": "did:fff"
+        },
+        {
+          "id": "c_reclose",
+          "text": "Asked again with a different close",
+          "test": "reclose_different"
+        },
+        {
+          "id": "c_handoff",
+          "text": "Passed insurance questions to the case manager",
+          "test": "did:handoff"
+        },
+        {
+          "id": "c_no",
+          "text": "Left every genuine no on good terms",
+          "test": "not_tested"
+        }
+      ],
+      "id": "first-no",
+      "name": "The first no",
+      "who": "Homeowner at a weatherboard house",
+      "they": "She",
+      "them": "her",
+      "blurb": "Three objections, one after the other: her partner, no damage, her premiums.",
+      "art": "art/rebuild/homeowner1",
+      "voice": "voice/rebuild/homeowner1",
+      "review": "pending"
     },
     {
-      "id": "noneed",
-      "kind": "No need",
-      "objection": "Mind you, I don't think we've got any damage. The storm wasn't that bad here.",
-      "repeat": "I really don't think there's any damage.",
-      "win": "Well. I suppose a second look can't hurt.",
-      "need": [
-        "ack",
-        "reclose"
+      "id": "genuine-no",
+      "name": "The genuine no",
+      "who": "Homeowner at a brick house",
+      "they": "He",
+      "them": "him",
+      "review": "pending",
+      "blurb": "He wants a card, then he has no time, then he says no. Know when to stop.",
+      "art": "art/rebuild/homeowner2",
+      "voice": "voice/rebuild/homeowner2",
+      "scene": "You have introduced yourself, qualified him and presented. You asked: \"Which day suits you best?\" That was an assumptive close.",
+      "firstClose": "assumptive",
+      "rounds": [
+        {
+          "id": "card",
+          "kind": "More time",
+          "objection": "Have you got a card or something? I'll have a think about it.",
+          "repeat": "Just leave us a card, mate.",
+          "win": "Yeah, it makes sense, I suppose.",
+          "need": [
+            "ack",
+            "reclose"
+          ],
+          "manual": "Completely fair. Setting time aside, does what we do make sense to you? Worst case, your roof is in good condition. Would you be against booking it in?",
+          "source": "4.2"
+        },
+        {
+          "id": "hassle",
+          "kind": "Time and hassle",
+          "objection": "It's just the time. I haven't got a day to stand around waiting on someone.",
+          "repeat": "Like I said, I'm flat out.",
+          "win": "Afternoons, I suppose.",
+          "need": [
+            "reclose"
+          ],
+          "manual": "The inspector does all the work. All we need is a time that suits. Mornings or afternoons?",
+          "source": "4.2"
+        },
+        {
+          "id": "notint",
+          "kind": "Not interested",
+          "objection": "Actually, you know what? I'm not interested. Sorry, mate.",
+          "repeat": "I said I'm not interested.",
+          "win": "Yeah, I have. My brother-in-law's a roofer. He was up there last week. So we're right, thanks.",
+          "need": [
+            "ack",
+            "roof"
+          ],
+          "manual": "No worries. Have you had your roof checked since the storm?",
+          "source": "4.2"
+        },
+        {
+          "id": "genuine",
+          "kind": "A genuine no",
+          "genuine": true,
+          "objection": "",
+          "repeat": "We're right, thanks.",
+          "win": "No worries. Cheers for stopping by.",
+          "need": [
+            "thanks"
+          ],
+          "manual": "A genuine no deserves respect. Thank them, leave on good terms and record the door.",
+          "source": "4.2"
+        }
       ],
-      "manual": "Fair enough. A few people on this street felt the same, then booked us for a second look. Would you be against one?",
-      "source": "4.2"
-    },
-    {
-      "id": "cost",
-      "kind": "Cost",
-      "objection": "One thing, though. Won't my premiums go up if I claim?",
-      "repeat": "But what about my premiums?",
-      "win": "Okay. That's fair enough.",
-      "need": [
-        "ack",
-        "handoff"
-      ],
-      "manual": "Fair question, and it's exactly what our case manager goes through with you. My job today is to find out if there's any damage up there.",
-      "source": "4.2"
+      "lines": {
+        "ack": "Yeah. Okay.",
+        "question": "Yeah, it makes sense.",
+        "fff": "Did they, yeah?",
+        "same": "You already asked me that.",
+        "avoid": "Nah. We'll leave it there, mate.",
+        "unclear": "Sorry, what's that?",
+        "timeout": "Look, just leave it with me.",
+        "pressed": "Mate, I said no. See you later.",
+        "end": ""
+      },
+      "checklist": [
+        {
+          "id": "c_ack",
+          "text": "Acknowledged every objection before responding",
+          "test": "ack_all"
+        },
+        {
+          "id": "c_question",
+          "text": "Asked whether what we do makes sense",
+          "test": "did:question"
+        },
+        {
+          "id": "c_fff",
+          "text": "Used feel, felt, found with a true story",
+          "test": "not_tested"
+        },
+        {
+          "id": "c_reclose",
+          "text": "Asked again with a different close",
+          "test": "reclose_different"
+        },
+        {
+          "id": "c_handoff",
+          "text": "Passed insurance questions to the case manager",
+          "test": "not_tested"
+        },
+        {
+          "id": "c_no",
+          "text": "Left every genuine no on good terms",
+          "test": "good_terms"
+        }
+      ]
     }
   ],
-  "lines": {
-    "ack": "Mm. Okay.",
-    "question": "Yeah, it makes sense, I suppose.",
-    "fff": "Oh, did they?",
-    "same": "You just asked me that.",
-    "avoid": "Right. I think we'll leave it there, thanks.",
-    "unclear": "Sorry, what do you mean?",
-    "timeout": "Look, just leave it with me.",
-    "end": "Alright then. Book it in."
-  },
-  "checklist": [
-    {
-      "id": "c_ack",
-      "text": "Acknowledged every objection before responding",
-      "test": "ack_all"
-    },
-    {
-      "id": "c_question",
-      "text": "Asked whether what we do makes sense",
-      "test": "did:question"
-    },
-    {
-      "id": "c_fff",
-      "text": "Used feel, felt, found with a true story",
-      "test": "did:fff"
-    },
-    {
-      "id": "c_reclose",
-      "text": "Asked again with a different close",
-      "test": "reclose_different"
-    },
-    {
-      "id": "c_handoff",
-      "text": "Passed insurance questions to the case manager",
-      "test": "did:handoff"
-    },
-    {
-      "id": "c_no",
-      "text": "Left every genuine no on good terms",
-      "test": "not_tested"
-    }
-  ],
-  "remember": "Most homeowners who book do so on the second or third request, not the first. A first no is usually where the conversation starts. Learn the words, so you never have to think on your feet."
+  "coach": {
+    "review": "pending",
+    "signed": "You showed every item this role play tests. The words below are your record.",
+    "kept": "You kept {won} of {rounds} objections open.",
+    "next": "Work on this next: {item}.",
+    "late": "You answered before you acknowledged. Open every response with \"I hear what you're saying\" or \"Fair enough\".",
+    "avoid": "You used wording the manual rules out: {label}.",
+    "pressed": "You asked again after a genuine no. Thank them, leave on good terms and record the door.",
+    "again": "Go back to the moment it turned and say it again."
+  }
 }

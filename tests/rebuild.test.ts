@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { rebuild as pack } from "../src/content/rebuildPack";
-import { classify, reduce, signoff, start, type RpState } from "../src/engine/roleplay/engine";
+import { classify, coachNote, reduce, retry, signoff, start, type RpState } from "../src/engine/roleplay/engine";
 import voice from "../public/voice/rebuild/homeowner1/manifest.json";
 
 const rp = pack.roleplay;
@@ -49,7 +49,7 @@ describe("Rebuild Relief day four role play", () => {
     expect(run([manual[0], manual[1], manual[2]])).toEqual(run([manual[0], manual[1], manual[2]]));
   });
   it("has a recording for every line she can say", () => {
-    const lines = [...rp.rounds.flatMap((r) => [r.objection, r.repeat, r.win]), ...Object.values(rp.lines)];
+    const lines = [...rp.rounds.flatMap((r) => [r.objection, r.repeat, r.win]), ...Object.values(rp.lines)].filter(Boolean);
     expect(lines.filter((l) => !(voice as Record<string, string>)[l])).toEqual([]);
   });
   it("keeps the author's name, money and held-back wording out of the pack", () => {
@@ -57,5 +57,55 @@ describe("Rebuild Relief day four role play", () => {
     expect(text).not.toMatch(/Belfort/i);
     expect(text).not.toMatch(/\$\s?\d/);
     expect(text).not.toMatch(/no win, no fee|licensed|entitled to|referred repairer/i);
+  });
+});
+
+describe("Rebuild Relief role play: the genuine no", () => {
+  const rp2 = pack.scenarios[1];
+  const say2 = (s: RpState, text: string) => reduce(s, text, classify(text, rp2), rp2);
+  const run2 = (lines: string[]) => lines.reduce(say2, start(rp2));
+  const m = rp2.rounds.map((r) => r.manual);
+  const strong = [m[0], `Fair enough. ${m[1]}`, m[2], "No worries at all. Thanks for your time, have a good day."];
+
+  it("signs off a rep who uses the manual's words and leaves the genuine no on good terms", () => {
+    const s = run2(strong);
+    expect(s.over).toBe(true);
+    const r = signoff(s, rp2);
+    expect(r.checks.filter((c) => c.state === "not_yet").map((c) => c.text)).toEqual([]);
+    expect(r.checks.find((c) => c.id === "c_no")!.state).toBe("shown");
+    expect(r.signed).toBe(true);
+    expect(coachNote(s, rp2)).toEqual([rp2.coach!.signed]);
+  });
+  it("loses the genuine no when the rep asks again", () => {
+    const s = run2([m[0], `Fair enough. ${m[1]}`, m[2], "Would you be against a second look anyway?"]);
+    expect(s.log.at(-1)!.reply).toBe(rp2.lines.pressed);
+    const r = signoff(s, rp2);
+    expect(r.checks.find((c) => c.id === "c_no")!.state).toBe("not_yet");
+    expect(coachNote(s, rp2)).toContain(rp2.coach!.pressed);
+  });
+  it("lets the rep say one moment again and keeps the rest", () => {
+    const lost = run2([m[0], `Fair enough. ${m[1]}`, m[2], "Would you be against a second look anyway?"]);
+    const again = retry(lost, 3, rp2);
+    expect(again.over).toBe(false);
+    const s = say2(again, "No worries. Thanks for your time.");
+    expect(s.over).toBe(true);
+    expect(signoff(s, rp2).signed).toBe(true);
+    expect(s.log.filter((l) => l.round === 3)).toHaveLength(1);
+  });
+  it("has a recording for every line either homeowner can say", () => {
+    const manifests = import.meta.glob("../public/voice/rebuild/*/manifest.json", { eager: true, import: "default" }) as Record<string, Record<string, string>>;
+    for (const sc of pack.scenarios) {
+      const man = manifests[`../public/${sc.voice}/manifest.json`];
+      const lines = [...sc.rounds.flatMap((r) => [r.objection, r.repeat, r.win]), ...Object.values(sc.lines)].filter(Boolean);
+      expect(lines.filter((l) => !man[l])).toEqual([]);
+    }
+  });
+  it("answers manual questions from the pack only, with a module", () => {
+    for (const e of pack.manual.entries) { expect(e.module).toMatch(/^\d\.\d$/); expect(e.text.length).toBeGreaterThan(10); }
+  });
+  it("never puts an em dash or a rep's name in the pack", () => {
+    const all = JSON.stringify([pack.client, pack.week, pack.scenarios, pack.manual, pack.sample, pack.nonnegotiables]);
+    expect(all).not.toContain("—");
+    for (const r of pack.sample.cohort) expect(r.id).toMatch(/^Rep [A-Z]$/);
   });
 });

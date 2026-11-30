@@ -1,0 +1,71 @@
+{
+  "review": "pending",
+  "intro": "Every item is signed off by the end of the field week. Your trainer initials each date.",
+  "stages": [
+    "Taught",
+    "Understood",
+    "Applied"
+  ],
+  "items": [
+    {
+      "n": 1,
+      "title": "Prospecting and the law of averages",
+      "day": 1
+    },
+    {
+      "n": 2,
+      "title": "The introduction",
+      "day": 1
+    },
+    {
+      "n": 3,
+      "title": "Professional presence at the door",
+      "day": 1
+    },
+    {
+      "n": 4,
+      "title": "Recording every door in SalesRabbit",
+      "day": 1
+    },
+    {
+      "n": 5,
+      "title": "Qualifying the homeowner",
+      "day": 2
+    },
+    {
+      "n": 6,
+      "title": "The 5-5-10 and reference points",
+      "day": 2
+    },
+    {
+      "n": 7,
+      "title": "The training pitch",
+      "day": 2
+    },
+    {
+      "n": 8,
+      "title": "Presenting features and benefits",
+      "day": 3
+    },
+    {
+      "n": 9,
+      "title": "Closing for the inspection",
+      "day": 3
+    },
+    {
+      "n": 10,
+      "title": "Handling the first objection",
+      "day": 4
+    },
+    {
+      "n": 11,
+      "title": "Consolidating the booking",
+      "day": 5
+    },
+    {
+      "n": 12,
+      "title": "Securing a quality lead",
+      "day": 5
+    }
+  ]
+}

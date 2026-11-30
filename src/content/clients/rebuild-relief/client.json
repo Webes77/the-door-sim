@@ -5,6 +5,27 @@
   "title": "Field week",
   "source": "Rebuild Ready field week manual",
   "draftLabel": "Concept mockup. Draft content.",
-  "footer": "Concept mockup for Rebuild Relief. Draft content, not yet reviewed. The homeowner is fictional.",
-  "review": "pending"
+  "footer": "Concept mockup for Rebuild Relief. Draft content, not yet reviewed. Every homeowner is fictional.",
+  "review": "pending",
+  "landing": "New reps practise every door in the Rebuild Ready field week with a homeowner who answers back. Each day ends in a sign-off, with the rep's own words as the record.",
+  "points": [
+    {
+      "h": "Say it out loud",
+      "p": "The rep speaks. The homeowner answers and reacts. No multiple choice."
+    },
+    {
+      "h": "Signed off on evidence",
+      "p": "Each checklist item is shown or not yet, with the words the rep used."
+    },
+    {
+      "h": "The manual's words only",
+      "p": "Every response and every rule comes from the Rebuild Ready field week manual."
+    }
+  ],
+  "headline": [
+    "Field week,",
+    "practised out loud"
+  ],
+  "loginNote": "Mockup: any name works. There is no password.",
+  "loginArt": "She answers back. Say it the way you would at the door."
 }

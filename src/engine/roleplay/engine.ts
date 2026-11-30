@@ -6,19 +6,30 @@ import type { ActionDef, Reaction } from "../types";
 // homeowner says back and which checklist items the rep has shown, with the rep's own words as the evidence.
 
 export interface Word { id: string; label: string; keywords: string[]; source?: string; review: string }
-export interface Round { id: string; kind: string; objection: string; repeat: string; win: string; need: string[]; manual: string; source: string }
+export interface Round { id: string; kind: string; objection: string; repeat: string; win: string; need: string[]; manual: string; source: string; genuine?: boolean }
 export interface Check { id: string; text: string; test: string }
 export interface Roleplay {
   firstClose: string; maxTurns: number;
-  actions: Word[]; avoid: Word[]; rounds: Round[]; lines: Record<string, string>; checklist: Check[];
+  actions: Word[]; avoid: Word[]; rounds: Round[]; lines: Record<string, string>; checklist: Check[]; coach?: Record<string, string>;
 }
-export interface Said { round: number; text: string; ids: string[]; avoid: string[]; reply: string; reaction: Reaction; unclear?: boolean }
+export interface Said { round: number; text: string; ids: string[]; avoid: string[]; reply: string; lines: string[]; reaction: Reaction; unclear?: boolean; pressed?: boolean }
 export interface RoundState { ack: boolean; ackFirst: boolean; done: Set<string> | string[]; won: boolean; lost: boolean; turns: number; closes: string[] }
-export interface RpState { round: number; over: boolean; lastClose: string; rounds: { ack: boolean; ackFirst: boolean; done: string[]; won: boolean; lost: boolean; turns: number; closes: string[] }[]; log: Said[] }
+export interface RpState { round: number; over: boolean; single?: boolean; lastClose: string; rounds: { ack: boolean; ackFirst: boolean; done: string[]; won: boolean; lost: boolean; turns: number; closes: string[] }[]; log: Said[] }
 
 const blank = () => ({ ack: false, ackFirst: true, done: [] as string[], won: false, lost: false, turns: 0, closes: [] as string[] });
 const asDefs = (w: Word[]): ActionDef[] => w as unknown as ActionDef[];
 const METHOD: Record<string, string> = { close_no: "no-oriented", close_alt: "alternative", close_assume: "assumptive" };
+
+/** Go back to one objection and say it again. The other objections keep their results. */
+export function retry(prev: RpState, round: number, rp: Roleplay): RpState {
+  const s: RpState = structuredClone(prev);
+  s.rounds[round] = blank();
+  s.log = s.log.filter((l) => l.round !== round);
+  // The close that drew this objection is the last one that worked before it.
+  s.lastClose = rp.firstClose;
+  for (let i = 0; i < round; i++) { const c = s.rounds[i].won ? s.rounds[i].closes.at(-1) : undefined; if (c) s.lastClose = c; }
+  return { ...s, round, over: false, single: true };
+}
 
 export function start(rp: Roleplay): RpState {
   return { round: 0, over: false, lastClose: rp.firstClose, rounds: rp.rounds.map(blank), log: [] };
@@ -33,8 +44,11 @@ export function reduce(state: RpState, text: string, heard: { ids: string[]; avo
   if (state.over) return state;
   const s: RpState = structuredClone(state);
   const def = rp.rounds[s.round], r = s.rounds[s.round];
-  const say = (reply: string, reaction: Reaction, extra: Partial<Said> = {}) => s.log.push({ round: s.round, text, ids: heard.ids, avoid: heard.avoid, reply, reaction, ...extra });
-  const next = () => { s.round += 1; if (s.round >= rp.rounds.length) s.over = true; };
+  const say = (reply: string | string[], reaction: Reaction, extra: Partial<Said> = {}) => {
+    const lines = [reply].flat().filter(Boolean);
+    s.log.push({ round: s.round, text, ids: heard.ids, avoid: heard.avoid, reply: lines.join(" "), lines, reaction, ...extra });
+  };
+  const next = () => { s.round += 1; if (s.single || s.round >= rp.rounds.length) s.over = true; };
 
   // Unclear: she asks again and nothing changes. A mishearing is never scored.
   if (!heard.ids.length && !heard.avoid.length) { say(rp.lines.unclear, "open", { unclear: true }); return s; }
@@ -42,12 +56,14 @@ export function reduce(state: RpState, text: string, heard: { ids: string[]; avo
   r.turns += 1;
   const closes = heard.ids.filter((id) => id in METHOD).map((id) => METHOD[id]);
   const acked = heard.ids.includes("ack");
-  if (!r.ack && !acked && heard.ids.length) r.ackFirst = false; // responded before acknowledging
+  if (def.need.includes("ack") && !r.ack && !acked && heard.ids.length) r.ackFirst = false; // responded before acknowledging
   if (acked) r.ack = true;
   for (const id of heard.ids) if (!r.done.includes(id)) r.done.push(id);
   r.closes.push(...closes);
 
   if (heard.avoid.length) { r.lost = true; say(rp.lines.avoid, "folded"); next(); return s; }
+  // A genuine no: asking again is pressing. The only way through is to thank them and go.
+  if (def.genuine && closes.length) { r.lost = true; say(rp.lines.pressed, "folded", { pressed: true }); next(); return s; }
 
   const different = closes.some((m) => m !== s.lastClose);
   const has = (need: string) => (need === "reclose" ? different : need === "ack" ? r.ack : r.done.includes(need));
@@ -55,7 +71,7 @@ export function reduce(state: RpState, text: string, heard: { ids: string[]; avo
     r.won = true;
     if (closes.length) s.lastClose = closes.find((m) => m !== s.lastClose) ?? s.lastClose;
     const last = s.round === rp.rounds.length - 1;
-    say(last ? `${def.win} ${rp.lines.end}` : def.win, last ? "happy" : "lean");
+    say(last ? [def.win, rp.lines.end] : def.win, last ? "happy" : "lean");
     next();
     return s;
   }
@@ -70,6 +86,21 @@ export function reduce(state: RpState, text: string, heard: { ids: string[]; avo
 }
 
 export interface CheckResult { id: string; text: string; state: "shown" | "not_yet" | "not_tested"; evidence: string[] }
+/** The coach note: short sentences built from engine facts and the pack's own wording. Nothing here is invented. */
+export function coachNote(s: RpState, rp: Roleplay): string[] {
+  const c = rp.coach ?? {}, r = signoff(s, rp), out: string[] = [];
+  const fill = (t: string | undefined, v: Record<string, string | number>) => (t ?? "").replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
+  if (r.signed) return [c.signed].filter(Boolean);
+  out.push(fill(c.kept, { won: r.won, rounds: r.rounds }));
+  for (const a of r.avoided) out.push(fill(c.avoid, { label: a.label }));
+  if (s.log.some((l) => l.pressed)) out.push(c.pressed);
+  if (s.rounds.some((x) => x.turns > 0 && (!x.ackFirst || !x.ack) && rp.rounds[s.rounds.indexOf(x)].need.includes("ack"))) out.push(c.late);
+  const miss = r.checks.find((x) => x.state === "not_yet" && x.id !== "c_ack");
+  if (miss) out.push(fill(c.next, { item: miss.text }));
+  if (s.rounds.some((x) => x.lost)) out.push(c.again);
+  return out.filter(Boolean);
+}
+
 export interface Signoff { checks: CheckResult[]; avoided: { label: string; source: string; text: string }[]; won: number; rounds: number; signed: boolean }
 
 /** The sign-off sheet. Each item is shown, not yet, or not tested, with the rep's own words as the evidence. */
@@ -79,10 +110,17 @@ export function signoff(s: RpState, rp: Roleplay): Signoff {
   const checks: CheckResult[] = rp.checklist.map((c) => {
     if (c.test === "not_tested") return { id: c.id, text: c.text, state: "not_tested", evidence: [] };
     let ok = false, evidence: string[] = [];
-    if (c.test === "ack_all") { ok = s.rounds.every((r) => r.ack && r.ackFirst); evidence = saying("ack"); }
+    if (c.test === "ack_all") {
+      // Every objection the rep answered whose response in the manual opens with an acknowledgement.
+      const met = s.rounds.filter((r, i) => r.turns > 0 && rp.rounds[i].need.includes("ack"));
+      ok = met.length > 0 && met.every((r) => r.ack && r.ackFirst); evidence = saying("ack");
+    }
     else if (c.test === "reclose_different") {
       const lines = heard.filter((l) => l.ids.some((id) => id in METHOD));
       ok = s.rounds.some((r) => r.won && r.closes.length > 0); evidence = lines.map((l) => l.text);
+    } else if (c.test === "good_terms") {
+      const no = rp.rounds.findIndex((r) => r.genuine);
+      ok = no >= 0 && s.rounds[no].won; evidence = heard.filter((l) => l.round === no && l.ids.includes("thanks")).map((l) => l.text);
     } else { const id = c.test.replace("did:", ""); evidence = saying(id); ok = evidence.length > 0; }
     return { id: c.id, text: c.text, state: ok ? "shown" : "not_yet", evidence: ok ? evidence.slice(0, 2) : [] };
   });

@@ -1,0 +1,97 @@
+{
+  "label": "Sample data for this mockup. Not real reps, not real results.",
+  "review": "pending",
+  "rep": {
+    "applied": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "understood": [],
+    "taught": [
+      10
+    ]
+  },
+  "cohort": [
+    {
+      "id": "Rep A",
+      "day": 5,
+      "applied": 11,
+      "dayFour": "Signed off",
+      "attempts": 2,
+      "caught": 0
+    },
+    {
+      "id": "Rep B",
+      "day": 4,
+      "applied": 9,
+      "dayFour": "Not yet",
+      "attempts": 3,
+      "caught": 2
+    },
+    {
+      "id": "Rep C",
+      "day": 4,
+      "applied": 9,
+      "dayFour": "Signed off",
+      "attempts": 1,
+      "caught": 0
+    },
+    {
+      "id": "Rep D",
+      "day": 4,
+      "applied": 8,
+      "dayFour": "Not yet",
+      "attempts": 1,
+      "caught": 1
+    },
+    {
+      "id": "Rep E",
+      "day": 3,
+      "applied": 7,
+      "dayFour": "Not started",
+      "attempts": 0,
+      "caught": 0
+    }
+  ],
+  "slips": [
+    {
+      "check": "c_reclose",
+      "count": 4
+    },
+    {
+      "check": "c_ack",
+      "count": 3
+    },
+    {
+      "check": "c_handoff",
+      "count": 2
+    },
+    {
+      "check": "c_question",
+      "count": 2
+    },
+    {
+      "check": "c_fff",
+      "count": 1
+    }
+  ],
+  "caught": [
+    {
+      "avoid": "explain",
+      "count": 2,
+      "said": "Your premiums won't go up for a storm claim."
+    },
+    {
+      "avoid": "comeback",
+      "count": 1,
+      "said": "No worries, I'll pop back about four."
+    }
+  ]
+}

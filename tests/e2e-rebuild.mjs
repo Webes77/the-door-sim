@@ -9,7 +9,7 @@ try { ({ chromium } = require("playwright")); } catch { ({ chromium } = require(
 const BASE = process.env.SITE_URL ?? "http://localhost:4176";
 mkdirSync("tests/shots", { recursive: true });
 const rp = JSON.parse(readFileSync("src/content/clients/rebuild-relief/roleplay.json", "utf8"));
-const manual = rp.rounds.map((r) => r.manual);
+const [one, two] = rp.scenarios.map((sc) => sc.rounds.map((r) => r.manual));
 
 let server;
 if (!process.env.SITE_URL) {
@@ -19,36 +19,66 @@ if (!process.env.SITE_URL) {
 const fail = (m) => { console.error("FAIL", m); process.exitCode = 1; };
 const browser = await chromium.launch();
 
-async function run(w, h, lines, want, shots) {
+async function run(w, h, scen, lines, want, shots) {
   const page = await browser.newPage({ viewport: { width: w, height: h } });
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   page.on("requestfailed", (r) => errors.push("failed " + r.url()));
+  const shot = async (name, full = true) => { if (shots) { await page.waitForTimeout(700); await page.screenshot({ path: `tests/shots/rebuild-${name}-${w}.png`, fullPage: full }); } };
+  const wide = async (where) => { if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail(`${w} ${where} scrolls sideways`); };
   await page.goto(BASE);
-  await page.getByRole("button", { name: "Start the role play" }).click({ timeout: 15000 });
-  if (shots) await page.screenshot({ path: `tests/shots/rebuild-brief-${w}.png`, fullPage: true });
+  await page.locator(".rr-hero").waitFor({ timeout: 15000 });
+  await shot("land"); await wide("landing");
+  await page.getByRole("button", { name: "Log in" }).click();
+  await page.fill("#name", "Sam");
+  await shot("login", false);
+  await page.getByRole("button", { name: "Log in" }).click();
+  await page.fill("#askq", "he says his premiums will go up");
+  await page.getByRole("button", { name: "Ask", exact: true }).click();
+  if (!(await page.locator("#ask cite").first().textContent()).includes("module 4.2")) fail("the manual answer has no module");
+  await shot("home"); await wide("rep home");
+  await page.locator(`[data-scen="${scen}"]`).click();
+  await shot("brief");
   await page.getByRole("button", { name: "Go to the door" }).click();
   for (const [i, line] of lines.entries()) {
-    await page.locator("#say:not([disabled])").waitFor({ timeout: 20000 });
-    if (shots && i === 0) { await page.waitForTimeout(1500); await page.screenshot({ path: `tests/shots/rebuild-door-${w}.png` }); }
+    await page.locator("#say:not([disabled])").waitFor({ timeout: 25000 });
+    if (i === 1) await shot("door", false);
     await page.fill("#say", line);
     await page.getByRole("button", { name: "Say it" }).click();
   }
-  await page.locator(".rr-table").first().waitFor({ timeout: 30000 });
+  await page.locator("#coach").waitFor({ timeout: 30000 });
   const title = (await page.locator("h1").textContent()).trim();
-  if (title !== want) fail(`${w} ended with "${title}", wanted "${want}"`);
+  if (title !== want) fail(`${w} ${scen} ended with "${title}", wanted "${want}"`);
   if (!(await page.getByText("You said:").count())) fail("the sign-off shows none of the rep's words");
-  if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail(`${w} sign-off scrolls sideways`);
-  if (shots) await page.screenshot({ path: `tests/shots/rebuild-signoff-${w}.png`, fullPage: true });
+  await shot(`signoff-${scen}`); await wide("sign-off");
+  if (want === "Not yet") {
+    // Say the lost moment again, then check the result changed.
+    await page.getByRole("button", { name: "Say it again" }).first().click();
+    await page.locator("#say:not([disabled])").waitFor({ timeout: 25000 });
+    await page.fill("#say", "No worries. Thanks for your time.");
+    await page.getByRole("button", { name: "Say it" }).click();
+    await page.locator("#coach").waitFor({ timeout: 30000 });
+    if ((await page.locator("h1").textContent()).trim() !== "Signed off") fail("saying the moment again did not sign it off");
+  }
+  // The owner sees the same session, with the rep's words.
+  await page.getByRole("button", { name: "Back to the field week" }).first().click();
+  await page.getByRole("button", { name: "Log out" }).click();
+  await page.getByRole("button", { name: "Log in" }).click();
+  await page.getByRole("radio", { name: /Owner/ }).click();
+  await page.getByRole("button", { name: "Log in" }).click();
+  await page.getByText("Live from this session").waitFor({ timeout: 10000 });
+  if (!(await page.getByText("Rep said:").count())) fail("the owner view shows none of the rep's words");
+  await shot("owner"); await wide("owner");
   if (errors.length) fail(`${w} errors: ${errors.join(" | ")}`);
-  console.log("ok", want, `${w}x${h}`);
+  console.log("ok", scen, want, `${w}x${h}`);
   await page.close();
 }
-const strong = ["Fair enough. Do you mind if I ask a question? Setting time aside, does what we do make sense to you?", manual[0], manual[1], manual[2]];
-await run(390, 844, strong, "Signed off", true);
-await run(820, 1180, strong, "Signed off", false);
-await run(390, 844, [manual[0], "No worries, I can come back at four o'clock.", "That's not true. Your premiums go up every year anyway."], "Not yet", false);
+const ask = "Fair enough. Do you mind if I ask a question? Setting time aside, does what we do make sense to you?";
+await run(390, 844, "first-no", [ask, one[0], one[1], one[2]], "Signed off", true);
+await run(1440, 900, "first-no", [ask, one[0], one[1], one[2]], "Signed off", true);
+await run(1440, 900, "genuine-no", [two[0], two[1], two[2], "Would you be against a second look anyway?"], "Not yet", true);
+await run(390, 844, "genuine-no", [two[0], two[1], two[2], "Thanks for your time. Have a good day."], "Signed off", false);
 await browser.close();
 server?.kill();
 console.log(process.exitCode ? "E2E FAILED" : "E2E PASSED");

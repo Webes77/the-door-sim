@@ -89,13 +89,26 @@ Updated at the end of every session.
    - 17 homeowner lines recorded (about 5 Higgsfield credits). The homeowner is the existing character as a stand-in.
    - Tests: 59 in all. Headless playthrough at phone and tablet size.
 
+15. 30 November 2026, James said there was no homepage, the demo had to push further and he did not like the imagery. He then rejected photo-style pictures and chose a graphic novel look (ink line, flat colour, Rebuild's navy, teal and off-white). Rebuilt on `claude/rebuild-day-one`:
+    - A full make-believe product: landing page, login (any name, Rep or Owner), rep dashboard, the role play, sign-off with a coach note, owner dashboard. Works at phone and laptop width.
+    - Imagery: two illustrated homeowners with six drawings each (open, unsure, folded arms, sceptical, leaning in, warm) in `public/art/rebuild/homeowner1/` and `homeowner2/`, and a landing picture `public/art/rebuild/hero.jpg`. Reactions are cross-faded stills, not video. The stand-in video clips are gone.
+    - A second role play, "The genuine no": a card, no time, not interested, then a real no. Asking again after the real no loses it. Thanking him and leaving shows "Left every genuine no on good terms". Male Australian voice (Higgsfield preset "Callan"), 19 lines in `public/voice/rebuild/homeowner2/`.
+    - `roleplay.json` now holds `scenarios` (one per homeowner) and `coach` (the coach note's sentences). New pack files: `manual.json` (32 short quotes with their module, for "Ask the manual"), `nonnegotiables.json` (the 12 sign-off items), `sample.json` (owner dashboard sample data, reps shown as "Rep A" to "Rep E").
+    - Engine: `retry` (say one lost moment again, the rest keeps its result), `coachNote` (built from engine facts and pack sentences only), a `genuine` round, and the acknowledgement check now covers only objections whose response in the manual opens with an acknowledgement.
+    - The sign-off shows what each line was heard as. The owner dashboard shows the logged-in session's own sign-off and words above the sample intake.
+    - "Ask the manual" answers only from `manual.json`. No match gives "The manual does not cover that. Ask your trainer."
+    - 65 tests pass. `npm run e2e:rebuild` plays both role plays at 390 and 1440 wide, the say-it-again path and the owner view.
+
 ## Known issues
 
 Rebuild Relief concept:
 
 - Speech is the phone browser's own recognition, and the rep's words are matched by keyword lists. Wording far from the manual's gets "Sorry, what do you mean?". The AI classifier needs `ANTHROPIC_API_KEY` in Netlify.
 - The microphone does not work inside the private preview page. Typing does. It needs a real site to demo speaking.
-- Only day four is built.
+- Only day four is built. Days one to three show as done and day five as to come: that is make-believe.
+- The owner dashboard is sample data, labelled on screen. The coach note is scripted from engine facts, not written by AI yet.
+- James has not heard the second homeowner's voice ("Callan"). It may not sound Australian enough.
+- The drawings do not move beyond a slow drift and a cross-fade between poses.
 
 - The homeowner's lines are drafts. The rep-side wording is Rebuild Ready's own.
 - Nothing is stored. The trainer line on the sign-off is from this one run.

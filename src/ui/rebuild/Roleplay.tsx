@@ -1,0 +1,270 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { rebuild as pack, type Scenario } from "../../content/rebuildPack";
+import { asset, clean } from "../../content/text";
+import { classify, coachNote, reduce, signoff, type RpState } from "../../engine/roleplay/engine";
+import type { Reaction } from "../../engine/types";
+import { hush, setVoiceDir, speak, unlock, warm } from "../sound";
+
+const POSES = ["open", "hesitate", "folded", "sceptical", "lean", "happy"] as const;
+const poseOf = (r: Reaction) => ((POSES as readonly string[]).includes(r) ? r : "open");
+
+function makeRecognition(): any {
+  const w = window as any;
+  const C = w.SpeechRecognition ?? w.webkitSpeechRecognition;
+  if (!C) return null;
+  try { return new C(); } catch { return null; }
+}
+
+export function Top({ onBack, label }: { onBack: () => void; label: string }) {
+  return (
+    <header className="rr-top">
+      <div className="rr-wrap">
+        <button onClick={onBack} aria-label="Back to the field week">Back</button>
+        <span>{label}</span>
+      </div>
+    </header>
+  );
+}
+
+/** The homeowner: one drawing per reaction, cross-faded. */
+function Stage({ base, pose }: { base: string; pose: string }) {
+  return (
+    <div className="rr-stage" aria-hidden="true">
+      {POSES.map((p) => <img key={p} src={`${base}/${p}.jpg`} alt="" className={p === pose ? "on" : ""} />)}
+    </div>
+  );
+}
+
+export function Brief({ rp, onBack, onGo }: { rp: Scenario; onBack: () => void; onGo: () => void }) {
+  useEffect(() => { setVoiceDir(rp.voice); void warm(); }, [rp]);
+  return (
+    <main className="rr">
+      <Top onBack={onBack} label={`Day ${rp.day} · Module ${rp.module}`} />
+      <section className="rr-band">
+        <div className="rr-wrap">
+          <p className="rr-kicker">Role play · {rp.who}</p>
+          <h1>{rp.name}</h1>
+          <p className="rr-lead">{clean(rp.pull)}</p>
+        </div>
+      </section>
+      <div className="rr-wrap rr-body">
+        <div className="rr-cols">
+          <div className="rr-col">
+            <p className="rr-label">Four steps for every objection</p>
+            {rp.steps.map((s) => (
+              <article key={s.n} className="rr-card num">
+                <span className="rr-num" aria-hidden="true">{s.n}</span>
+                <h2>{s.name}</h2>
+                <p>{clean(s.text)}</p>
+              </article>
+            ))}
+          </div>
+          <div className="rr-col">
+            <div className="rr-callout">
+              <p className="rr-label">How this works</p>
+              <p>{rp.they} gives you {rp.rounds.filter((r) => r.objection).length} objections. Answer each one out loud, in your own words or the manual's. {rp.they} answers back and reacts.</p>
+              <p>At the end you are signed off against the day four checklist, or you are not yet. Your own words are the record.</p>
+            </div>
+            <div className="rr-callout warn">
+              <p className="rr-label">Where you are</p>
+              <p>{rp.scene}</p>
+            </div>
+            <button className="rr-btn" onClick={() => { unlock(); onGo(); }}>Go to the door</button>
+            <p className="rr-foot">{pack.client.source}, module {rp.module}.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}
+
+export function Door({ rp, state, setState, onDone, onQuit }: { rp: Scenario; state: RpState; setState: (s: RpState) => void; onDone: (s: RpState) => void; onQuit: () => void }) {
+  const [text, setText] = useState("");
+  const [listening, setListening] = useState(false);
+  const [note, setNote] = useState("");
+  const [help, setHelp] = useState(false);
+  const [caption, setCaption] = useState("");
+  const [reaction, setReaction] = useState<Reaction>("open");
+  const [busy, setBusy] = useState(true);
+  const [first] = useState(state.round);
+  const rec = useRef<any>(null);
+  const canListen = useRef(!!makeRecognition()).current;
+  const at = Math.min(state.round, rp.rounds.length - 1);
+  const round = rp.rounds[at];
+  const lastSaid = state.log.at(-1);
+  const total = rp.rounds.length;
+
+  // The homeowner speaks: the caption shows and the recorded voice plays. Then the rep can answer.
+  const theySay = (lines: string[], r: Reaction, then?: () => void) => {
+    setBusy(true); setReaction(r);
+    window.setTimeout(() => {
+      setCaption(lines.join(" "));
+      void speak(lines);
+      window.setTimeout(() => { setBusy(false); then?.(); }, 900 + lines.join(" ").length * 38);
+    }, 600);
+  };
+  useEffect(() => {
+    setVoiceDir(rp.voice);
+    // An objection with no words of its own follows straight on from the line before it.
+    theySay([rp.rounds[first].objection || rp.rounds[Math.max(first - 1, 0)].win], "hesitate");
+    return hush;
+  }, []); // eslint-disable-line
+
+  const send = (line: string) => {
+    const t = line.trim();
+    if (!t || busy || state.over) return;
+    unlock(); setText(""); setHelp(false); setNote("");
+    const next = reduce(state, t, classify(t, rp), rp);
+    setState(next);
+    const said = next.log.at(-1)!;
+    if (next.over) { theySay(said.lines, said.reaction, () => window.setTimeout(() => onDone(next), 900)); return; }
+    const raise = next.round !== state.round ? rp.rounds[next.round].objection : "";
+    theySay(said.lines, said.reaction, raise ? () => theySay([raise], "hesitate") : undefined);
+  };
+
+  const toggleMic = () => {
+    if (listening) { rec.current?.stop(); return; }
+    unlock(); hush();
+    const r = makeRecognition();
+    if (!r) return;
+    rec.current = r;
+    r.lang = "en-AU"; r.interimResults = true; r.continuous = false;
+    let finalText = "";
+    r.onresult = (e: any) => {
+      let interim = "";
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        if (e.results[i].isFinal) finalText += e.results[i][0].transcript; else interim += e.results[i][0].transcript;
+      }
+      setText(finalText + interim);
+    };
+    r.onerror = (e: any) => setNote(e?.error === "not-allowed" ? "The microphone is blocked. Type instead." : "Nothing heard. Try again, or type.");
+    r.onend = () => { setListening(false); if (finalText.trim()) send(finalText); };
+    setNote(""); setListening(true);
+    try { r.start(); } catch { setListening(false); }
+  };
+
+  return (
+    <main className="rr rr-door">
+      <Stage base={asset(rp.art)} pose={poseOf(reaction)} />
+      <div className="rr-doortop">
+        <button onClick={onQuit}>Leave</button>
+        <span>{state.single ? "Again" : `Objection ${at + 1} of ${total}`} · {round.kind}</span>
+      </div>
+      <div className="rr-sheet">
+        <div className="rr-log" aria-hidden="true">
+          {state.log.slice(-4).flatMap((l, i) => [<p key={`m${i}`} className="me">You: {l.text}</p>, <p key={`t${i}`}>{rp.they}: {l.reply}</p>])}
+        </div>
+        <p className="rr-who">{rp.who}</p>
+        <p className="rr-cap" aria-live="polite">{caption || "…"}</p>
+        {lastSaid && !busy && <p className="rr-you">You: {lastSaid.text}</p>}
+        {state.log.length === 0 && <p className="rr-scene">{rp.scene}</p>}
+        {help && (
+          <div className="rr-help">
+            <p className="rr-label">The manual's words, module {round.source}</p>
+            <p>{round.manual}</p>
+          </div>
+        )}
+        <form className="rr-say" onSubmit={(e) => { e.preventDefault(); send(text); }}>
+          {canListen && (
+            <button type="button" className={`rr-mic ${listening ? "live" : ""}`} onClick={toggleMic} disabled={busy} aria-label={listening ? "Stop listening" : "Speak"}>
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12h-2Z" fill="currentColor" /></svg>
+            </button>
+          )}
+          <input id="say" value={text} onChange={(e) => setText(e.target.value)} placeholder={listening ? "Listening…" : canListen ? "Tap the mic and say it, or type" : "Type what you would say"} autoComplete="off" enterKeyHint="send" disabled={busy} />
+          <button type="submit" className="rr-send" disabled={busy || !text.trim()}>Say it</button>
+        </form>
+        {note && <p className="rr-scene">{note}</p>}
+        <button className="rr-link" onClick={() => setHelp(!help)}>{help ? "Hide the manual's words" : "Stuck? See the manual's words"}</button>
+      </div>
+    </main>
+  );
+}
+
+const TAG = { shown: ["good", "Shown"], not_yet: ["miss", "Not yet"], not_tested: ["wait", "Not tested"] } as const;
+
+export function SignOff({ rp, state, onAgain, onRetry, onHome }: { rp: Scenario; state: RpState; onAgain: () => void; onRetry: (round: number) => void; onHome: () => void }) {
+  const s = useMemo(() => signoff(state, rp), [state, rp]);
+  const coach = useMemo(() => coachNote(state, rp), [state, rp]);
+  const label = (id: string) => rp.actions.find((a) => a.id === id)?.label ?? rp.avoid.find((a) => a.id === id)?.label ?? id;
+  return (
+    <main className="rr">
+      <Top onBack={onHome} label={`Day ${rp.day} · Sign-off`} />
+      <section className="rr-band">
+        <div className="rr-wrap">
+          <p className="rr-kicker">{rp.name} · {s.won} of {s.rounds} kept open</p>
+          <h1>{s.signed ? <><em>Signed</em> off</> : <>Not <em>yet</em></>}</h1>
+          <p className="rr-lead">{s.signed ? "You showed every item this role play tests." : "You move on once you have shown your trainer every item."}</p>
+        </div>
+      </section>
+      <div className="rr-wrap rr-body">
+        <div className="rr-cols even">
+          <div className="rr-col">
+            <div className="rr-callout" id="coach">
+              <p className="rr-label">Coach note</p>
+              {coach.map((c, i) => <p key={i}>{c}</p>)}
+              <p className="rr-foot">Written from what you said and the manual's own wording. Nothing else.</p>
+            </div>
+
+            <p className="rr-label">End of day four checklist</p>
+            <div className="rr-table">
+              {s.checks.map((c) => (
+                <div key={c.id} className="rr-row">
+                  <strong>{c.text}</strong>
+                  <span className={`rr-tag ${TAG[c.state][0]}`}>{TAG[c.state][1]}</span>
+                  {c.evidence.map((e, i) => <p key={i} className="rr-ev">You said: "{e}"</p>)}
+                  {c.state === "not_tested" && <p className="rr-ev">This role play does not test it.</p>}
+                </div>
+              ))}
+            </div>
+
+            {s.avoided.length > 0 && (
+              <>
+                <p className="rr-label">What to avoid</p>
+                {s.avoided.map((a, i) => (
+                  <div key={i} className="rr-callout warn">
+                    <p><strong>{a.label}.</strong> Module {a.source}.</p>
+                    <p className="rr-ev">You said: "{a.text}"</p>
+                  </div>
+                ))}
+              </>
+            )}
+
+            <p className="rr-label">What your trainer sees</p>
+            <div className="rr-table">
+              <div className="rr-row"><strong>10 Handling the first objection</strong><span className={`rr-tag ${s.signed ? "good" : "wait"}`}>{s.signed ? "Applied" : "Taught"}</span>
+                <p className="rr-ev">{s.signed ? "Signed off from this role play, with the words on this page as the record." : `Not yet: ${s.checks.filter((c) => c.state === "not_yet").map((c) => c.text.toLowerCase()).join("; ") || "used wording to avoid"}.`}</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="rr-col">
+            <p className="rr-label">The conversation</p>
+            {rp.rounds.map((r, i) => (
+              <article key={r.id} className="rr-card num">
+                <span className="rr-num" aria-hidden="true">{i + 1}</span>
+                <p className="rr-label">{r.kind} <span className={`rr-tag ${state.rounds[i].won ? "good" : state.rounds[i].turns ? "miss" : "wait"}`}>{state.rounds[i].won ? (r.genuine ? "Left well" : "Kept open") : state.rounds[i].turns ? "Lost" : "Not reached"}</span></p>
+                {r.objection && <p className="rr-her">{rp.they} said: {r.objection}</p>}
+                {state.log.filter((l) => l.round === i).map((l, k) => (
+                  <div key={k} className="rr-turn">
+                    <p>You: {l.text}</p>
+                    {(l.ids.length > 0 || l.avoid.length > 0) && <p className="rr-heard">Heard as: {[...l.ids, ...l.avoid].map(label).join(" · ")}</p>}
+                    <p className="rr-her">{rp.they}: {l.reply}</p>
+                  </div>
+                ))}
+                <blockquote className="rr-quote">{r.manual}<cite>{pack.client.source}, module {r.source}</cite></blockquote>
+                {!state.rounds[i].won && state.rounds[i].turns > 0 && <button className="rr-btn small ghost" onClick={() => onRetry(i)}>Say it again</button>}
+              </article>
+            ))}
+            <div className="rr-callout">
+              <p className="rr-label">Remember</p>
+              <p>{rp.remember}</p>
+            </div>
+            <button className="rr-btn" onClick={onAgain}>Do the role play again</button>
+            <button className="rr-btn ghost" onClick={onHome}>Back to the field week</button>
+          </div>
+        </div>
+        <p className="rr-foot">{pack.client.footer}</p>
+      </div>
+    </main>
+  );
+}
