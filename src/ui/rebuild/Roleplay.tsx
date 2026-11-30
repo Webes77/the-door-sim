@@ -136,7 +136,7 @@ export function Door({ rp, name, edits, state, setState, onDone, onQuit }: { rp:
   useEffect(() => {
     setVoiceDir(rp.voice);
     // An objection with no words of its own follows straight on from the line before it.
-    if (beat >= 0) setReaction("open"); else raise();
+    if (beat >= 0) { setReaction((rp.leadup[0].pose as Reaction) ?? "open"); if (rp.leadup[0].they) void speak([rp.leadup[0].they]); } else raise();
     return hush;
   }, []); // eslint-disable-line
 
@@ -192,7 +192,7 @@ export function Door({ rp, name, edits, state, setState, onDone, onQuit }: { rp:
             <div className="rr-lead-foot">
               <button className="rr-btn teal" id="beat" onClick={() => {
                 unlock();
-                if (beat + 1 < rp.leadup.length) { setBeat(beat + 1); setReaction((rp.leadup[beat + 1].they ? rp.leadup[beat + 1].pose : rp.leadup[beat].pose) as Reaction); }
+                if (beat + 1 < rp.leadup.length) { const nx = rp.leadup[beat + 1]; setBeat(beat + 1); setReaction((nx.they ? nx.pose : rp.leadup[beat].pose) as Reaction); if (nx.they) void speak([nx.they]); else hush(); }
                 else { setBeat(-1); raise(); }
               }}>{beat + 1 < rp.leadup.length ? rp.leadupLabels.next : rp.leadupLabels.last} <span aria-hidden="true">→</span></button>
               <button className="rr-link" id="skip" onClick={() => { unlock(); setBeat(-1); raise(); }}>{rp.leadupLabels.skip}</button>

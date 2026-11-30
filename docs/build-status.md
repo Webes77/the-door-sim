@@ -148,6 +148,8 @@ Updated at the end of every session.
     - A "Your move" guide during each objection: the four steps light up as the rep uses them.
     - 68 tests and six headless runs pass.
 
+25. 30 November 2026, James agreed the homeowner should be heard all the way through. Recorded the seven lead-up replies (four for homeowner one, three for homeowner two) and they now play on each beat. A test checks every lead-up line has a recording.
+
 ## Known issues
 
 Rebuild Relief concept:

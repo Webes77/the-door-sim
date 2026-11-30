@@ -96,7 +96,7 @@ describe("Rebuild Relief role play: the genuine no", () => {
     const manifests = import.meta.glob("../public/voice/rebuild/*/manifest.json", { eager: true, import: "default" }) as Record<string, Record<string, string>>;
     for (const sc of pack.scenarios) {
       const man = manifests[`../public/${sc.voice}/manifest.json`];
-      const lines = [...sc.rounds.flatMap((r) => [r.objection, r.repeat, r.win]), ...Object.values(sc.lines)].filter(Boolean);
+      const lines = [...sc.rounds.flatMap((r) => [r.objection, r.repeat, r.win]), ...Object.values(sc.lines), ...sc.leadup.map((b) => b.they)].filter(Boolean);
       expect(lines.filter((l) => !man[l])).toEqual([]);
     }
   });
