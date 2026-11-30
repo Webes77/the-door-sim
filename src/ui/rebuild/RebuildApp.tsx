@@ -80,7 +80,7 @@ export function RebuildApp() {
         : view === "rules" ? <Rules name={user.name} declared={declared} onSign={setDeclared} result={signedIn(results)[scenIndex(pack.compliance.drill)]} onDrill={() => open(pack.compliance.drill)} />
         : view === "manual" ? <Manual focus={fm} />
         : user.role === "rep" ? <RepHome name={user.name} results={results} declared={declared} onOpen={open} onGo={setView} />
-        : <OwnerHome results={results} declared={declared} />}
+        : <OwnerHome name={user.name} results={results} declared={declared} />}
     </main>
   );
 }
@@ -130,13 +130,13 @@ function Login({ onIn, onBack }: { onIn: (u: { name: string; role: Role }) => vo
   const [role, setRole] = useState<Role>("rep");
   return (
     <main className="rr rr-login">
-      <form className="rr-login-form" onSubmit={(e) => { e.preventDefault(); unlock(); onIn({ name: name.trim() || (role === "rep" ? "New rep" : "Owner"), role }); }}>
+      <form className="rr-login-form" onSubmit={(e) => { e.preventDefault(); unlock(); onIn({ name: name.trim() || (role === "rep" ? pack.client.demoRep : "Owner"), role }); }}>
         <button type="button" className="rr-tab" onClick={onBack} aria-label="Back to the start"><Logo /></button>
         <p className="rr-kicker">{pack.client.programme}</p>
         <h1>Log in</h1>
         <label>
           <span className="rr-label">Your first name</span>
-          <input id="name" value={name} onChange={(e) => setName(e.target.value)} autoComplete="off" />
+          <input id="name" value={name} onChange={(e) => setName(e.target.value)} placeholder={role === "rep" ? pack.client.demoRep : ""} autoComplete="off" />
         </label>
         <div>
           <p className="rr-label" style={{ marginBottom: 6 }}>Log in as</p>
@@ -434,12 +434,22 @@ function AskManual() {
   );
 }
 
-function OwnerHome({ results, declared }: { results: Results; declared: Signed }) {
+function OwnerHome({ name, results, declared }: { name: string; results: Results; declared: Signed }) {
   const s = pack.sample, rp = pack.scenarios[0];
+  const live = useProgress(results), mods = pack.modules.modules, days = pack.week.map((w) => w.day);
+  // One row per person: each module is done, open or locked. Sample reps are worked out from their day and day four result.
+  type Seg = "done" | "open" | "locked";
+  const sampleSeg = (r: (typeof s.cohort)[number], m: (typeof mods)[number]): Seg => (m.day < r.day || (m.day === r.day && r.day === TODAY && r.dayFour === "Signed off") ? "done" : m.day === r.day ? "open" : "locked");
+  const people = [
+    ...(name !== "Owner" || Object.keys(results).length ? [{ id: name === "Owner" ? "This session" : name, me: true, day: TODAY, tries: Object.keys(results).length, signed4: live.day4.every((x) => x.d?.signed), segs: mods.map((m): Seg => (live.modDone(m) ? "done" : m.day === TODAY ? "open" : "locked")) }] : []),
+    ...s.cohort.map((r) => ({ id: r.id, me: false, day: r.day, tries: r.attempts, signed4: r.dayFour === "Signed off", segs: mods.map((m) => sampleSeg(r, m)) })),
+  ];
+  const pctOf = (segs: Seg[]) => Math.round((segs.filter((x) => x === "done").length / segs.length) * 100);
+  const byDay = days.map((dd) => people.filter((pp) => mods.every((m, i) => m.day !== dd || pp.segs[i] === "done")).length);
+  const maxTries = Math.max(1, ...people.map((pp) => pp.tries));
   const done = signedIn(results);
   const mine = done.flatMap((d, i) => (d ? [{ d, sc: pack.scenarios[i], st: results[pack.scenarios[i].id] }] : []));
   const drill = done[scenIndex(pack.compliance.drill)];
-  const signed = s.cohort.filter((r) => r.dayFour === "Signed off").length;
   const max = Math.max(...s.slips.map((x) => x.count));
   const check = (id: string) => rp.checklist.find((c) => c.id === id)?.text ?? id;
   const avoid = (id: string) => rp.avoid.find((a) => a.id === id);
@@ -456,8 +466,8 @@ function OwnerHome({ results, declared }: { results: Results; declared: Signed }
       <div className="rr-wrap rr-body">
         <p className="rr-draft">{s.label}</p>
         <div className="rr-stat">
-          <div><b>{s.cohort.length}</b><span>Reps in the field week</span></div>
-          <div><b>{signed}</b><span>Signed off on day four</span></div>
+          <div><b>{people.length}</b><span>Reps in the field week</span></div>
+          <div><b>{people.filter((pp) => pp.signed4).length}<small> of {people.length}</small></b><span>Signed off on day four</span></div>
           <div><b>{s.cohort.filter((r) => r.declaration === "Signed").length}<small> of {s.cohort.length}</small></b><span>Compliance declarations signed</span></div>
           <div><b>{s.cohort.reduce((n, r) => n + r.caught, 0)}</b><span>Ruled-out lines caught in practice</span></div>
         </div>
@@ -486,17 +496,37 @@ function OwnerHome({ results, declared }: { results: Results; declared: Signed }
 
         <div className="rr-cols">
           <div className="rr-col">
-            <div className="rr-h"><h2>The intake</h2></div>
-            <div className="rr-scroll">
-              <table className="rr-grid">
-                <thead><tr><th>Rep</th><th>Day</th><th>Applied</th><th>Day four</th><th>Tries</th></tr></thead>
-                <tbody>
-                  {s.cohort.map((r) => (
-                    <tr key={r.id}><td>{r.id}</td><td>{r.day}</td><td>{r.applied} of {pack.nonnegotiables.items.length}</td>
-                      <td><span className={`rr-tag ${tag(r.dayFour)}`}>{r.dayFour}</span></td><td>{r.attempts}</td></tr>
+            <div className="rr-h"><h2>Progress through the field week</h2><span>{mods.length} modules, day one to day five</span></div>
+            <div className="rr-people" id="people">
+              <div className="rr-people-head" aria-hidden="true"><span />{days.map((dd) => <i key={dd} style={{ gridColumn: `span ${mods.filter((m) => m.day === dd).length}` }}>Day {dd}</i>)}<span /></div>
+              {people.map((pp) => (
+                <div key={pp.id} className={`rr-person ${pp.me ? "me" : ""}`}>
+                  <span className="rr-who2"><b aria-hidden="true">{pp.id.replace("Rep ", "").slice(0, 1).toUpperCase()}</b>{pp.id}</span>
+                  {pp.segs.map((sg, i) => <i key={i} className={sg} title={`${pp.id}: ${mods[i].id} ${mods[i].title}, ${sg === "done" ? "signed off" : sg}`} />)}
+                  <strong>{pctOf(pp.segs)}%</strong>
+                </div>
+              ))}
+              <p className="rr-legend"><i className="done" /> Signed off <i className="open" /> Open now <i className="locked" /> Locked</p>
+            </div>
+            <div className="rr-cols even rr-charts">
+              <div className="rr-chart">
+                <h3>Signed off by day</h3>
+                <div className="rr-columns" role="img" aria-label={days.map((dd, i) => `Day ${dd}: ${byDay[i]} of ${people.length}`).join(", ")}>
+                  {days.map((dd, i) => <div key={dd} title={`Day ${dd}: ${byDay[i]} of ${people.length} people signed off`}><b>{byDay[i]}</b><i style={{ height: `${(byDay[i] / people.length) * 100}%` }} /><span>Day {dd}</span></div>)}
+                </div>
+                <p className="rr-foot">People with every module of the day signed off, out of {people.length}.</p>
+              </div>
+              <div className="rr-chart">
+                <h3>Role play tries on day four</h3>
+                <div className="rr-tries">
+                  {people.map((pp) => (
+                    <div key={pp.id} title={`${pp.id}: ${pp.tries} ${pp.tries === 1 ? "try" : "tries"}, ${pp.signed4 ? "signed off" : "not signed off yet"}`}>
+                      <span>{pp.id}</span><i>{Array.from({ length: maxTries }, (_, k) => <u key={k} className={k < pp.tries ? (pp.signed4 ? "done" : "open") : ""} />)}</i><b>{pp.tries}</b>
+                    </div>
                   ))}
-                </tbody>
-              </table>
+                </div>
+                <p className="rr-legend"><i className="done" /> Signed off <i className="open" /> Not yet</p>
+              </div>
             </div>
             <div className="rr-h"><h2>Compliance register</h2></div>
             <div className="rr-scroll">

@@ -123,6 +123,12 @@ Updated at the end of every session.
     - Phone top bar fits on one row above the navigation.
     - Six headless runs pass.
 
+19. 30 November 2026, James said the owner view felt sterile and asked for people progress charts, and for "Welcome back" to use a person's name. Done on `claude/rebuild-day-one`:
+    - A rep who logs in without typing a name is "Alex" (`client.json` `demoRep`), a fictional placeholder.
+    - Owner view: a progress chart with one row per person across the 11 modules (signed off, open now, locked), a column chart of people signed off by day, and a dot chart of day four role play tries. The logged-in rep is a live row. The other rows are worked out from the sample data. The intake table is replaced by the progress chart.
+    - Chart colours are Rebuild's teal, navy and grey with a legend and number labels. The dataviz colour check passes on separation and flags navy as a dark neutral, which is accepted because the palette is the client's.
+    - 68 tests and six headless runs pass.
+
 ## Known issues
 
 Rebuild Relief concept:
