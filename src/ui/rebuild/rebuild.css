@@ -372,3 +372,15 @@ html:has(.rr), body:has(.rr) { background: #FAF9F6; margin: 0; }
 .rr-go.wide { align-self: stretch; border-color: var(--navy); }
 .rr-go.wide:hover { background: var(--navy); color: #FFFFFF; }
 .rr-go span { margin-left: 8px; }
+
+/* The lead-up and the "your move" guide at the door */
+.rr-lead-up { display: flex; flex-direction: column; gap: 12px; }
+.rr-yousaid { background: var(--navy-deep); border-left: 4px solid #FFFFFF; padding: 12px 14px; font-size: 16px; line-height: 1.45; display: flex; flex-direction: column; gap: 4px; }
+.rr-yousaid b { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #C9D2DA; }
+.rr-yousaid i { font-style: normal; font-size: 12px; color: #C9D2DA; }
+.rr-lead-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 4px; }
+.rr-move { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.rr-move li { font-size: 12px; font-weight: 700; padding: 5px 9px; border: 1px solid #4A5B6C; color: #C9D2DA; }
+.rr-move li.h { border: 0; padding-left: 0; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); }
+.rr-move li.on { background: var(--teal); border-color: var(--teal); color: var(--navy-deep); }
+@media (min-width: 900px) { .rr-yousaid { font-size: 19px; max-width: 62ch; padding: 16px 18px; } .rr-move li { font-size: 13px; } }

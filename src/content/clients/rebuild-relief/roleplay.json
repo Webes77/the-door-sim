@@ -9,22 +9,26 @@
     {
       "n": 1,
       "name": "Acknowledge",
-      "text": "Show you have heard it. 'I hear what you're saying.' or 'Fair enough.' Without this, rapport breaks."
+      "text": "Show you have heard it. 'I hear what you're saying.' or 'Fair enough.' Without this, rapport breaks.",
+      "id": "ack"
     },
     {
       "n": 2,
       "name": "Ask a question",
-      "text": "Do you mind if I ask you a question? Setting time aside, does what we do make sense to you?"
+      "text": "Do you mind if I ask you a question? Setting time aside, does what we do make sense to you?",
+      "id": "question"
     },
     {
       "n": 3,
       "name": "Feel, felt, found",
-      "text": "A lot of homeowners on this street felt the same way. What they found was…"
+      "text": "A lot of homeowners on this street felt the same way. What they found was…",
+      "id": "fff"
     },
     {
       "n": 4,
       "name": "Ask again, differently",
-      "text": "Use a different close from your first request."
+      "text": "Use a different close from your first request.",
+      "id": "reclose"
     }
   ],
   "actions": [
@@ -437,7 +441,37 @@
       "signs": 10,
       "group": "day4",
       "checklistTitle": "End of day four checklist",
-      "record": "10 Handling the first objection"
+      "record": "10 Handling the first objection",
+      "leadup": [
+        {
+          "you": "Good morning, my name is {name}, from Rebuild Relief. We're checking roofs in the area since the recent storm. Have you had yours checked?",
+          "src": "1.2",
+          "stage": "The introduction",
+          "they": "No, not since the storm.",
+          "pose": "open"
+        },
+        {
+          "you": "Before I go any further, may I ask whether you're the owner of the property?",
+          "src": "2.1",
+          "stage": "Qualifying",
+          "they": "Yes, it's ours. And we were insured when the storm came through.",
+          "pose": "open"
+        },
+        {
+          "you": "Our inspector chalks every dent so nothing is missed, photographs it, and writes a report covering every fixture on the roof.",
+          "src": "3.1",
+          "stage": "Presenting",
+          "they": "Right. That's thorough.",
+          "pose": "lean"
+        },
+        {
+          "you": "The first step is to get someone on the roof. If there's no damage, there's nothing further to consider. Which day suits you best?",
+          "src": "3.2",
+          "stage": "The close",
+          "they": "",
+          "pose": "hesitate"
+        }
+      ]
     },
     {
       "id": "genuine-no",
@@ -625,7 +659,37 @@
       "signs": 10,
       "group": "day4",
       "checklistTitle": "End of day four checklist",
-      "record": "10 Handling the first objection"
+      "record": "10 Handling the first objection",
+      "leadup": [
+        {
+          "you": "Good morning, my name is {name}, from Rebuild Relief. We're checking roofs in the area since the recent storm. Have you had yours checked?",
+          "src": "1.2",
+          "stage": "The introduction",
+          "they": "Nah. Haven't had anyone up there.",
+          "pose": "open"
+        },
+        {
+          "you": "Before I go any further, may I ask whether you're the owner of the property?",
+          "src": "2.1",
+          "stage": "Qualifying",
+          "they": "Yeah, I own it. Insured, yeah.",
+          "pose": "open"
+        },
+        {
+          "you": "Our inspector chalks every dent so nothing is missed, photographs it, and writes a report covering every fixture on the roof.",
+          "src": "3.1",
+          "stage": "Presenting",
+          "they": "Fair enough.",
+          "pose": "sceptical"
+        },
+        {
+          "you": "The first step is to get someone on the roof. If there's no damage, there's nothing further to consider. Which day suits you best?",
+          "src": "3.2",
+          "stage": "The close",
+          "they": "",
+          "pose": "hesitate"
+        }
+      ]
     },
     {
       "id": "dont-answer",
@@ -788,7 +852,30 @@
         "avoid": "You used wording the manual rules out: {label}.",
         "pressed": "You asked again after a genuine no. Thank them, leave on good terms and record the door.",
         "again": "Go back to the question and say it again."
-      }
+      },
+      "leadup": [
+        {
+          "you": "Good morning, my name is {name}, from Rebuild Relief. We're checking roofs in the area since the recent storm. Have you had yours checked?",
+          "src": "1.2",
+          "stage": "The introduction",
+          "they": "No, not since the storm.",
+          "pose": "open"
+        },
+        {
+          "you": "Before I go any further, may I ask whether you're the owner of the property?",
+          "src": "2.1",
+          "stage": "Qualifying",
+          "they": "Yes, it's ours. And we were insured when the storm came through.",
+          "pose": "open"
+        },
+        {
+          "you": "The first step is to get someone on the roof. If there's no damage, there's nothing further to consider. Which day suits you best?",
+          "src": "3.2",
+          "stage": "The close",
+          "they": "Thursday afternoon, I suppose.",
+          "pose": "happy"
+        }
+      ]
     }
   ],
   "coach": {
@@ -872,5 +959,13 @@
         "src": "modules 3.2 and 4.1"
       }
     ]
+  },
+  "leadupLabels": {
+    "title": "So far at this door",
+    "next": "Next",
+    "skip": "Skip to the objection",
+    "last": "Hear the answer",
+    "move": "Your move",
+    "review": "pending"
   }
 }

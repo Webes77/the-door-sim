@@ -58,6 +58,10 @@ async function run(w, h, scen, lines, want, shots) {
   await page.locator(`[data-scen="${scen}"]`).click();
   await shot("brief");
   await page.getByRole("button", { name: "Go to the door" }).first().click();
+  // The lead-up: step through the conversation so far, then the first objection arrives.
+  await page.getByText("So far at this door").waitFor({ timeout: 10000 });
+  await shot("leadup", false);
+  while (await page.locator("#beat").count()) await page.locator("#beat").click();
   for (const [i, line] of lines.entries()) {
     await page.locator("#say:not([disabled])").waitFor({ timeout: 25000 });
     if (i === 1) await shot("door", false);

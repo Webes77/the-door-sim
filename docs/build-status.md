@@ -143,6 +143,11 @@ Updated at the end of every session.
 
 23. 30 November 2026, James said the "Go to the door" button was not obvious. It is now a large teal button at the top of every role play brief, under the heading, and full width at the bottom of the page.
 
+24. 30 November 2026, James said the role play had no context: it went straight to the objection with the homeowner looking odd, and it was thin on how to approach it. Done on `claude/rebuild-day-one`:
+    - A lead-up at the door (`leadup` in each scenario): the conversation so far, one beat at a time. The rep's lines are the manual's own (introduction 1.2, ownership 2.1, presenting 3.1, the close 3.2) with the module shown. The homeowner's short replies are drafts, text only, no recording. She starts relaxed and shifts when the objection lands. "Skip to the objection" jumps past it. A retry skips it.
+    - A "Your move" guide during each objection: the four steps light up as the rep uses them.
+    - 68 tests and six headless runs pass.
+
 ## Known issues
 
 Rebuild Relief concept:

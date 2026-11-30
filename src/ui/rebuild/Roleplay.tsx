@@ -105,7 +105,7 @@ export function Brief({ rp, edits, onBack, onGo }: { rp: Scenario; edits: Edits;
   );
 }
 
-export function Door({ rp, edits, state, setState, onDone, onQuit }: { rp: Scenario; edits: Edits; state: RpState; setState: (s: RpState) => void; onDone: (s: RpState) => void; onQuit: () => void }) {
+export function Door({ rp, name, edits, state, setState, onDone, onQuit }: { rp: Scenario; name: string; edits: Edits; state: RpState; setState: (s: RpState) => void; onDone: (s: RpState) => void; onQuit: () => void }) {
   const [text, setText] = useState("");
   const [listening, setListening] = useState(false);
   const [note, setNote] = useState("");
@@ -114,6 +114,9 @@ export function Door({ rp, edits, state, setState, onDone, onQuit }: { rp: Scena
   const [reaction, setReaction] = useState<Reaction>("open");
   const [busy, setBusy] = useState(true);
   const [first] = useState(state.round);
+  // The lead-up: the conversation so far, one beat at a time. -1 means it is over (or this is a retry).
+  const [beat, setBeat] = useState(state.single || !rp.leadup.length ? -1 : 0);
+  const raise = () => theySay([rp.rounds[first].objection || rp.rounds[Math.max(first - 1, 0)].win], "hesitate");
   const rec = useRef<any>(null);
   const canListen = useRef(!!makeRecognition()).current;
   const at = Math.min(state.round, rp.rounds.length - 1);
@@ -133,7 +136,7 @@ export function Door({ rp, edits, state, setState, onDone, onQuit }: { rp: Scena
   useEffect(() => {
     setVoiceDir(rp.voice);
     // An objection with no words of its own follows straight on from the line before it.
-    theySay([rp.rounds[first].objection || rp.rounds[Math.max(first - 1, 0)].win], "hesitate");
+    if (beat >= 0) setReaction("open"); else raise();
     return hush;
   }, []); // eslint-disable-line
 
@@ -175,12 +178,37 @@ export function Door({ rp, edits, state, setState, onDone, onQuit }: { rp: Scena
       <Stage base={asset(rp.art)} pose={poseOf(reaction)} />
       <div className="rr-doortop">
         <button onClick={onQuit}>Leave</button>
-        <span>{state.single ? "Again" : `${rp.group === "compliance" ? "Question" : "Objection"} ${at + 1} of ${total}`} · {round.kind}</span>
+        <span>{beat >= 0 ? rp.name : state.single ? "Again" : `${rp.group === "compliance" ? "Question" : "Objection"} ${at + 1} of ${total}`} · {round.kind}</span>
       </div>
       <div className="rr-sheet">
         <div className="rr-log" aria-hidden="true">
           {state.log.slice(-4).flatMap((l, i) => [<p key={`m${i}`} className="me">You: {l.text}</p>, <p key={`t${i}`}>{rp.they}: {l.reply}</p>])}
         </div>
+        {beat >= 0 ? (
+          <div className="rr-lead-up">
+            <p className="rr-who">{rp.leadupLabels.title} · {beat + 1} of {rp.leadup.length} · {rp.leadup[beat].stage}</p>
+            <p className="rr-yousaid"><b>You</b>{clean(rp.leadup[beat].you.replace("{name}", name))}<i>Module {rp.leadup[beat].src}</i></p>
+            {rp.leadup[beat].they && <p className="rr-cap">{rp.leadup[beat].they}</p>}
+            <div className="rr-lead-foot">
+              <button className="rr-btn teal" id="beat" onClick={() => {
+                unlock();
+                if (beat + 1 < rp.leadup.length) { setBeat(beat + 1); setReaction((rp.leadup[beat + 1].they ? rp.leadup[beat + 1].pose : rp.leadup[beat].pose) as Reaction); }
+                else { setBeat(-1); raise(); }
+              }}>{beat + 1 < rp.leadup.length ? rp.leadupLabels.next : rp.leadupLabels.last} <span aria-hidden="true">→</span></button>
+              <button className="rr-link" id="skip" onClick={() => { unlock(); setBeat(-1); raise(); }}>{rp.leadupLabels.skip}</button>
+            </div>
+          </div>
+        ) : (<>
+        {rp.group !== "compliance" && !round.genuine && (
+          <ol className="rr-move" aria-label={rp.leadupLabels.move}>
+            <li className="h">{rp.leadupLabels.move}</li>
+            {rp.steps.map((st) => {
+              const r = state.rounds[at];
+              const did = st.id === "reclose" ? r.closes.length > 0 : r.done.includes(st.id);
+              return <li key={st.id} className={did ? "on" : ""}>{st.n} {st.name}</li>;
+            })}
+          </ol>
+        )}
         <p className="rr-who">{rp.who}</p>
         <p className="rr-cap" aria-live="polite">{caption || "…"}</p>
         {lastSaid && !busy && <p className="rr-you">You: {lastSaid.text}</p>}
@@ -211,6 +239,7 @@ export function Door({ rp, edits, state, setState, onDone, onQuit }: { rp: Scena
         </form>
         {note && <p className="rr-scene">{note}</p>}
         <button className="rr-link" onClick={() => setHelp(!help)}>{help ? "Hide the manual's words" : "Stuck? See the manual's words"}</button>
+        </>)}
       </div>
     </main>
   );
