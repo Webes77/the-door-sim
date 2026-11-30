@@ -19,7 +19,7 @@ export function Top({ onBack, label }: { onBack: () => void; label: string }) {
   return (
     <header className="rr-top">
       <div className="rr-wrap">
-        <button onClick={onBack} aria-label="Back to the field week">Back</button>
+        <button onClick={onBack} aria-label="Back to the dashboard">Dashboard</button>
         <span>{label}</span>
       </div>
     </header>
@@ -39,31 +39,46 @@ export function Brief({ rp, onBack, onGo }: { rp: Scenario; onBack: () => void; 
   useEffect(() => { setVoiceDir(rp.voice); void warm(); }, [rp]);
   return (
     <main className="rr">
-      <Top onBack={onBack} label={`Day ${rp.day} · Module ${rp.module}`} />
+      <Top onBack={onBack} label={rp.group === "compliance" ? "Onboarding compliance" : `Day ${rp.day} · Module ${rp.module}`} />
       <section className="rr-band">
         <div className="rr-wrap">
           <p className="rr-kicker">Role play · {rp.who}</p>
           <h1>{rp.name}</h1>
-          <p className="rr-lead">{clean(rp.pull)}</p>
+          <p className="rr-lead">{rp.group === "compliance" ? rp.blurb : clean(rp.pull)}</p>
         </div>
       </section>
       <div className="rr-wrap rr-body">
         <div className="rr-cols">
           <div className="rr-col">
-            <p className="rr-label">Four steps for every objection</p>
-            {rp.steps.map((s) => (
-              <article key={s.n} className="rr-card num">
-                <span className="rr-num" aria-hidden="true">{s.n}</span>
-                <h2>{s.name}</h2>
-                <p>{clean(s.text)}</p>
-              </article>
-            ))}
+            {rp.group === "compliance" ? (
+              <>
+                <p className="rr-label">What the manual gives you to say</p>
+                {rp.rounds.map((r, i) => (
+                  <article key={r.id} className="rr-card num">
+                    <span className="rr-num" aria-hidden="true">{i + 1}</span>
+                    <h2>{r.kind}</h2>
+                    <blockquote className="rr-quote">{r.manual}<cite>{pack.client.source}, module {r.source}</cite></blockquote>
+                  </article>
+                ))}
+              </>
+            ) : (
+              <>
+                <p className="rr-label">Four steps for every objection</p>
+                {rp.steps.map((s) => (
+                  <article key={s.n} className="rr-card num">
+                    <span className="rr-num" aria-hidden="true">{s.n}</span>
+                    <h2>{s.name}</h2>
+                    <p>{clean(s.text)}</p>
+                  </article>
+                ))}
+              </>
+            )}
           </div>
           <div className="rr-col">
             <div className="rr-callout">
               <p className="rr-label">How this works</p>
-              <p>{rp.they} gives you {rp.rounds.filter((r) => r.objection).length} objections. Answer each one out loud, in your own words or the manual's. {rp.they} answers back and reacts.</p>
-              <p>At the end you are signed off against the day four checklist, or you are not yet. Your own words are the record.</p>
+              <p>{rp.they} gives you {rp.rounds.filter((r) => r.objection).length} {rp.group === "compliance" ? "questions" : "objections"}. Answer each one out loud, in your own words or the manual's. {rp.they} answers back and reacts.</p>
+              <p>At the end each item on the checklist is shown, or it is not yet. Your own words are the record.</p>
             </div>
             <div className="rr-callout warn">
               <p className="rr-label">Where you are</p>
@@ -148,7 +163,7 @@ export function Door({ rp, state, setState, onDone, onQuit }: { rp: Scenario; st
       <Stage base={asset(rp.art)} pose={poseOf(reaction)} />
       <div className="rr-doortop">
         <button onClick={onQuit}>Leave</button>
-        <span>{state.single ? "Again" : `Objection ${at + 1} of ${total}`} · {round.kind}</span>
+        <span>{state.single ? "Again" : `${rp.group === "compliance" ? "Question" : "Objection"} ${at + 1} of ${total}`} · {round.kind}</span>
       </div>
       <div className="rr-sheet">
         <div className="rr-log" aria-hidden="true">
@@ -188,10 +203,10 @@ export function SignOff({ rp, state, onAgain, onRetry, onHome }: { rp: Scenario;
   const label = (id: string) => rp.actions.find((a) => a.id === id)?.label ?? rp.avoid.find((a) => a.id === id)?.label ?? id;
   return (
     <main className="rr">
-      <Top onBack={onHome} label={`Day ${rp.day} · Sign-off`} />
+      <Top onBack={onHome} label={rp.group === "compliance" ? "Onboarding compliance · Sign-off" : `Day ${rp.day} · Sign-off`} />
       <section className="rr-band">
         <div className="rr-wrap">
-          <p className="rr-kicker">{rp.name} · {s.won} of {s.rounds} kept open</p>
+          <p className="rr-kicker">{rp.name} · {s.won} of {s.rounds} {rp.group === "compliance" ? "held" : "kept open"}</p>
           <h1>{s.signed ? <><em>Signed</em> off</> : <>Not <em>yet</em></>}</h1>
           <p className="rr-lead">{s.signed ? "You showed every item this role play tests." : "You move on once you have shown your trainer every item."}</p>
         </div>
@@ -205,7 +220,7 @@ export function SignOff({ rp, state, onAgain, onRetry, onHome }: { rp: Scenario;
               <p className="rr-foot">Written from what you said and the manual's own wording. Nothing else.</p>
             </div>
 
-            <p className="rr-label">End of day four checklist</p>
+            <p className="rr-label">{rp.checklistTitle}</p>
             <div className="rr-table">
               {s.checks.map((c) => (
                 <div key={c.id} className="rr-row">
@@ -231,7 +246,7 @@ export function SignOff({ rp, state, onAgain, onRetry, onHome }: { rp: Scenario;
 
             <p className="rr-label">What your trainer sees</p>
             <div className="rr-table">
-              <div className="rr-row"><strong>10 Handling the first objection</strong><span className={`rr-tag ${s.signed ? "good" : "wait"}`}>{s.signed ? "Applied" : "Taught"}</span>
+              <div className="rr-row"><strong>{rp.record}</strong><span className={`rr-tag ${s.signed ? "good" : "wait"}`}>{s.signed ? (rp.signs ? "Applied" : "Passed") : rp.signs ? "Taught" : "Not yet"}</span>
                 <p className="rr-ev">{s.signed ? "Signed off from this role play, with the words on this page as the record." : `Not yet: ${s.checks.filter((c) => c.state === "not_yet").map((c) => c.text.toLowerCase()).join("; ") || "used wording to avoid"}.`}</p>
               </div>
             </div>
@@ -242,7 +257,7 @@ export function SignOff({ rp, state, onAgain, onRetry, onHome }: { rp: Scenario;
             {rp.rounds.map((r, i) => (
               <article key={r.id} className="rr-card num">
                 <span className="rr-num" aria-hidden="true">{i + 1}</span>
-                <p className="rr-label">{r.kind} <span className={`rr-tag ${state.rounds[i].won ? "good" : state.rounds[i].turns ? "miss" : "wait"}`}>{state.rounds[i].won ? (r.genuine ? "Left well" : "Kept open") : state.rounds[i].turns ? "Lost" : "Not reached"}</span></p>
+                <p className="rr-label">{r.kind} <span className={`rr-tag ${state.rounds[i].won ? "good" : state.rounds[i].turns ? "miss" : "wait"}`}>{state.rounds[i].won ? ("genuine" in r && r.genuine ? "Left well" : rp.group === "compliance" ? "Held" : "Kept open") : state.rounds[i].turns ? "Lost" : "Not reached"}</span></p>
                 {r.objection && <p className="rr-her">{rp.they} said: {r.objection}</p>}
                 {state.log.filter((l) => l.round === i).map((l, k) => (
                   <div key={k} className="rr-turn">
@@ -260,7 +275,7 @@ export function SignOff({ rp, state, onAgain, onRetry, onHome }: { rp: Scenario;
               <p>{rp.remember}</p>
             </div>
             <button className="rr-btn" onClick={onAgain}>Do the role play again</button>
-            <button className="rr-btn ghost" onClick={onHome}>Back to the field week</button>
+            <button className="rr-btn ghost" onClick={onHome}>Back to the dashboard</button>
           </div>
         </div>
         <p className="rr-foot">{pack.client.footer}</p>

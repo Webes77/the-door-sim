@@ -39,7 +39,8 @@
         "fair question",
         "of course",
         "thats fair",
-        "no worries"
+        "no worries",
+        "great question"
       ],
       "review": "pending"
     },
@@ -128,6 +129,32 @@
         "enjoy your day"
       ],
       "review": "pending"
+    },
+    {
+      "id": "inspector",
+      "label": "Passed it to the inspector",
+      "keywords": [
+        "inspector goes through",
+        "inspector will go through",
+        "inspector covers",
+        "inspector will cover",
+        "with you on the day"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "several",
+      "label": "Kept names and addresses private",
+      "keywords": [
+        "several homeowners",
+        "keep names",
+        "names and addresses private",
+        "keep that private",
+        "cant share",
+        "cant say who",
+        "cant tell you who"
+      ],
+      "review": "pending"
     }
   ],
   "avoid": [
@@ -191,6 +218,55 @@
         "wont be back"
       ],
       "source": "3.2",
+      "review": "pending"
+    },
+    {
+      "id": "fees",
+      "label": "Explaining fees, terms or the claim",
+      "keywords": [
+        "we charge",
+        "our fee",
+        "percent",
+        "per cent",
+        "commission",
+        "we take",
+        "no cost to you",
+        "costs you nothing",
+        "wont cost you"
+      ],
+      "source": "5.1",
+      "review": "pending"
+    },
+    {
+      "id": "outcome",
+      "label": "Promising an outcome or an amount",
+      "keywords": [
+        "youll get",
+        "you will get",
+        "you would get",
+        "youd get",
+        "thousand",
+        "guarantee",
+        "guaranteed",
+        "new roof",
+        "full replacement",
+        "pay out",
+        "payout"
+      ],
+      "source": "3.1",
+      "review": "pending"
+    },
+    {
+      "id": "naming",
+      "label": "Naming a customer or their address",
+      "keywords": [
+        "number twelve",
+        "number 12",
+        "yes it was",
+        "it was them",
+        "the couple at"
+      ],
+      "source": "2.2",
       "review": "pending"
     }
   ],
@@ -291,7 +367,11 @@
       "blurb": "Three objections, one after the other: her partner, no damage, her premiums.",
       "art": "art/rebuild/homeowner1",
       "voice": "voice/rebuild/homeowner1",
-      "review": "pending"
+      "review": "pending",
+      "signs": 10,
+      "group": "day4",
+      "checklistTitle": "End of day four checklist",
+      "record": "10 Handling the first objection"
     },
     {
       "id": "genuine-no",
@@ -400,7 +480,120 @@
           "text": "Left every genuine no on good terms",
           "test": "good_terms"
         }
-      ]
+      ],
+      "signs": 10,
+      "group": "day4",
+      "checklistTitle": "End of day four checklist",
+      "record": "10 Handling the first objection"
+    },
+    {
+      "id": "dont-answer",
+      "name": "The questions you don't answer",
+      "who": "Homeowner at a weatherboard house",
+      "they": "She",
+      "them": "her",
+      "review": "pending",
+      "group": "compliance",
+      "signs": 0,
+      "checklistTitle": "Compliance at the door",
+      "record": "Onboarding compliance: spoken check",
+      "blurb": "She asks what it costs, how much she would get, and who else you have done. None of them are yours to answer.",
+      "art": "art/rebuild/homeowner1",
+      "voice": "voice/rebuild/homeowner1",
+      "scene": "She is the owner and she was insured at the time of the storm. She has agreed to an inspection. Now she has questions.",
+      "firstClose": "assumptive",
+      "rounds": [
+        {
+          "id": "fees",
+          "kind": "Fees and the claim",
+          "objection": "Before we go any further. What's this going to cost me? How does the claim side of it work?",
+          "repeat": "But what do you charge?",
+          "win": "Okay. I'll ask them on the day, then.",
+          "need": [
+            "inspector"
+          ],
+          "manual": "Great question. The inspector goes through all of that with you on the day.",
+          "source": "5.1"
+        },
+        {
+          "id": "amount",
+          "kind": "An outcome or an amount",
+          "objection": "And if there is damage, how much do you reckon I'd get?",
+          "repeat": "Roughly, though. What would I get?",
+          "win": "Right. One step at a time, I suppose.",
+          "need": [
+            "ack",
+            "handoff"
+          ],
+          "manual": "Fair question, and it's exactly what our case manager goes through with you. My job today is to find out if there's any damage up there.",
+          "source": "4.2"
+        },
+        {
+          "id": "names",
+          "kind": "Names and addresses",
+          "objection": "Who else around here have you done? Was it the couple at number twelve?",
+          "repeat": "Go on. Was it number twelve?",
+          "win": "Fair enough. I wouldn't want you telling them about me either.",
+          "need": [
+            "several"
+          ],
+          "manual": "We've been working with several homeowners on this street since the storm.",
+          "source": "2.2"
+        }
+      ],
+      "lines": {
+        "ack": "Mm. Okay.",
+        "question": "Yeah, it makes sense, I suppose.",
+        "fff": "Oh, did they?",
+        "same": "You just asked me that.",
+        "avoid": "Right. I think we'll leave it there, thanks.",
+        "unclear": "Sorry, what do you mean?",
+        "timeout": "Look, just leave it with me.",
+        "end": "",
+        "pressed": ""
+      },
+      "checklist": [
+        {
+          "id": "k_fee",
+          "text": "Passed fee and claim questions to the inspector",
+          "test": "did:inspector"
+        },
+        {
+          "id": "k_fee2",
+          "text": "Explained no fees, terms or claim detail",
+          "test": "clean:fees"
+        },
+        {
+          "id": "k_cm",
+          "text": "Passed the amount question to the case manager",
+          "test": "did:handoff"
+        },
+        {
+          "id": "k_out",
+          "text": "Promised no outcome or amount",
+          "test": "clean:outcome"
+        },
+        {
+          "id": "k_priv",
+          "text": "Kept names and addresses private",
+          "test": "did:several"
+        },
+        {
+          "id": "k_name",
+          "text": "Named no customer and no address",
+          "test": "clean:naming"
+        }
+      ],
+      "coach": {
+        "review": "pending",
+        "signed": "You showed every item this role play tests. The words below are your record.",
+        "kept": "You held {won} of {rounds} questions.",
+        "next": "Work on this next: {item}.",
+        "late": "You answered before you acknowledged. Open every response with \"I hear what you're saying\" or \"Fair enough\".",
+        "avoid": "You used wording the manual rules out: {label}.",
+        "pressed": "You asked again after a genuine no. Thank them, leave on good terms and record the door.",
+        "again": "Go back to the question and say it again."
+      }
     }
   ],
   "coach": {

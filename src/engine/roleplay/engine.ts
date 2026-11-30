@@ -121,6 +121,10 @@ export function signoff(s: RpState, rp: Roleplay): Signoff {
     } else if (c.test === "good_terms") {
       const no = rp.rounds.findIndex((r) => r.genuine);
       ok = no >= 0 && s.rounds[no].won; evidence = heard.filter((l) => l.round === no && l.ids.includes("thanks")).map((l) => l.text);
+    } else if (c.test.startsWith("clean:")) {
+      // Shown when the role play is finished and the ruled-out wording was never used.
+      const id = c.test.replace("clean:", "");
+      ok = s.over && !heard.some((l) => l.avoid.includes(id));
     } else { const id = c.test.replace("did:", ""); evidence = saying(id); ok = evidence.length > 0; }
     return { id: c.id, text: c.text, state: ok ? "shown" : "not_yet", evidence: ok ? evidence.slice(0, 2) : [] };
   });

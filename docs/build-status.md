@@ -99,6 +99,14 @@ Updated at the end of every session.
     - "Ask the manual" answers only from `manual.json`. No match gives "The manual does not cover that. Ask your trainer."
     - 65 tests pass. `npm run e2e:rebuild` plays both role plays at 390 and 1440 wide, the say-it-again path and the owner view.
 
+16. 30 November 2026, James said he could not get back to the dashboard, wanted the design to look a lot better with a "where you are at" dashboard and mock modules, and asked for something on onboarding compliance. Done on `claude/rebuild-day-one`:
+    - Navigation: the browser's back button now walks back through the screens. Every inner screen has a Dashboard button, the logo goes to the dashboard, the login page goes back to the start, and the top bar switches between Rep view and Owner view without logging out.
+    - Rep dashboard rebuilt: a week track across the five days, four "where you are at" figures (live for day four), three picture cards for what is open today, and all 11 field week modules grouped by day with their own illustrations. Days one to three show as signed off (sample), day four is live, day five is locked. Modules without a role play say they are mock.
+    - Onboarding compliance (`compliance.json`): ten rules, each a word-for-word quote with its module. The rep marks each one read, signs a declaration by typing their name, then does a spoken check, "The questions you don't answer": fees and the claim (pass to the inspector, 5.1), an amount (pass to the case manager, 4.2), names and addresses (2.2). New wording to avoid: explaining fees, promising an outcome or an amount, naming a customer or address.
+    - Owner dashboard: a compliance register (declaration, spoken check, wording caught) with this session's row on top of the sample rows.
+    - Four more illustrations (`day2.jpg`, `day3.jpg`, `day5.jpg`, `line.jpg`) and nine more recorded lines for homeowner one.
+    - 68 tests pass. `npm run e2e:rebuild` now makes six runs, including the compliance pages and the back button.
+
 ## Known issues
 
 Rebuild Relief concept:
@@ -107,6 +115,8 @@ Rebuild Relief concept:
 - The microphone does not work inside the private preview page. Typing does. It needs a real site to demo speaking.
 - Only day four is built. Days one to three show as done and day five as to come: that is make-believe.
 - The owner dashboard is sample data, labelled on screen. The coach note is scripted from engine facts, not written by AI yet.
+- The compliance declaration wording is a draft written for the mockup, labelled on screen. The ten rules are the manual's. Rebuild has no separate compliance document in what James supplied.
+- The day five tile shows a paper form and a phone call. The manual says a web form. Redraw before a real build.
 - James has not heard the second homeowner's voice ("Callan"). It may not sound Australian enough.
 - The drawings do not move beyond a slow drift and a cross-fade between poses.
 

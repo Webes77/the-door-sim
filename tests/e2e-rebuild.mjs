@@ -9,7 +9,7 @@ try { ({ chromium } = require("playwright")); } catch { ({ chromium } = require(
 const BASE = process.env.SITE_URL ?? "http://localhost:4176";
 mkdirSync("tests/shots", { recursive: true });
 const rp = JSON.parse(readFileSync("src/content/clients/rebuild-relief/roleplay.json", "utf8"));
-const [one, two] = rp.scenarios.map((sc) => sc.rounds.map((r) => r.manual));
+const [one, two, three] = rp.scenarios.map((sc) => sc.rounds.map((r) => r.manual));
 
 let server;
 if (!process.env.SITE_URL) {
@@ -62,11 +62,20 @@ async function run(w, h, scen, lines, want, shots) {
     if ((await page.locator("h1").textContent()).trim() !== "Signed off") fail("saying the moment again did not sign it off");
   }
   // The owner sees the same session, with the rep's words.
-  await page.getByRole("button", { name: "Back to the field week" }).first().click();
-  await page.getByRole("button", { name: "Log out" }).click();
-  await page.getByRole("button", { name: "Log in" }).click();
-  await page.getByRole("radio", { name: /Owner/ }).click();
-  await page.getByRole("button", { name: "Log in" }).click();
+  await page.getByRole("button", { name: "Back to the dashboard" }).first().click();
+  if (scen === "dont-answer") {
+    // Read the rules, sign the declaration, then check the browser's back button returns to the dashboard.
+    await page.locator("#rules").click();
+    for (const b of await page.locator(".rr-tick").all()) await b.click();
+    await page.fill("#sign", "Sam");
+    await page.getByRole("button", { name: "Sign", exact: true }).click();
+    await page.locator(".rr-signed").waitFor({ timeout: 5000 });
+    await shot("rules"); await wide("compliance");
+    await page.goBack();
+    await page.locator("#rules").waitFor({ timeout: 5000 });
+  }
+  await shot("home-after");
+  await page.getByRole("radio", { name: "Owner view" }).click();
   await page.getByText("Live from this session").waitFor({ timeout: 10000 });
   if (!(await page.getByText("Rep said:").count())) fail("the owner view shows none of the rep's words");
   await shot("owner"); await wide("owner");
@@ -79,6 +88,8 @@ await run(390, 844, "first-no", [ask, one[0], one[1], one[2]], "Signed off", tru
 await run(1440, 900, "first-no", [ask, one[0], one[1], one[2]], "Signed off", true);
 await run(1440, 900, "genuine-no", [two[0], two[1], two[2], "Would you be against a second look anyway?"], "Not yet", true);
 await run(390, 844, "genuine-no", [two[0], two[1], two[2], "Thanks for your time. Have a good day."], "Signed off", false);
+await run(1440, 900, "dont-answer", three, "Signed off", true);
+await run(390, 844, "dont-answer", three, "Signed off", true);
 await browser.close();
 server?.kill();
 console.log(process.exitCode ? "E2E FAILED" : "E2E PASSED");

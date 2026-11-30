@@ -25,7 +25,9 @@
       "applied": 11,
       "dayFour": "Signed off",
       "attempts": 2,
-      "caught": 0
+      "caught": 0,
+      "declaration": "Signed",
+      "drill": "Passed"
     },
     {
       "id": "Rep B",
@@ -33,7 +35,9 @@
       "applied": 9,
       "dayFour": "Not yet",
       "attempts": 3,
-      "caught": 2
+      "caught": 2,
+      "declaration": "Signed",
+      "drill": "Not yet"
     },
     {
       "id": "Rep C",
@@ -41,7 +45,9 @@
       "applied": 9,
       "dayFour": "Signed off",
       "attempts": 1,
-      "caught": 0
+      "caught": 0,
+      "declaration": "Signed",
+      "drill": "Passed"
     },
     {
       "id": "Rep D",
@@ -49,7 +55,9 @@
       "applied": 8,
       "dayFour": "Not yet",
       "attempts": 1,
-      "caught": 1
+      "caught": 1,
+      "declaration": "Not signed",
+      "drill": "Not started"
     },
     {
       "id": "Rep E",
@@ -57,7 +65,9 @@
       "applied": 7,
       "dayFour": "Not started",
       "attempts": 0,
-      "caught": 0
+      "caught": 0,
+      "declaration": "Signed",
+      "drill": "Not started"
     }
   ],
   "slips": [

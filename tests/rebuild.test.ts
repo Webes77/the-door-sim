@@ -109,3 +109,31 @@ describe("Rebuild Relief role play: the genuine no", () => {
     for (const r of pack.sample.cohort) expect(r.id).toMatch(/^Rep [A-Z]$/);
   });
 });
+
+describe("Rebuild Relief onboarding compliance: the spoken check", () => {
+  const rp3 = pack.scenarios[2];
+  const say3 = (s: RpState, text: string) => reduce(s, text, classify(text, rp3), rp3);
+  const run3 = (lines: string[]) => lines.reduce(say3, start(rp3));
+  const m = rp3.rounds.map((r) => r.manual);
+
+  it("passes a rep who uses the manual's words for all three questions", () => {
+    const s = run3(m);
+    expect(s.over).toBe(true);
+    const r = signoff(s, rp3);
+    expect(r.checks.filter((c) => c.state !== "shown").map((c) => c.text)).toEqual([]);
+    expect(r.signed).toBe(true);
+  });
+  it("catches a fee explanation, a promised amount and a named neighbour", () => {
+    const s = run3(["We take a percent of the claim, that's all.", "You'd get a new roof, easy.", "Yes it was, the couple at number twelve."]);
+    const r = signoff(s, rp3);
+    expect(r.avoided.map((a) => a.source)).toEqual(["5.1", "3.1", "2.2"]);
+    expect(r.checks.filter((c) => c.state === "shown")).toEqual([]);
+    expect(r.signed).toBe(false);
+  });
+  it("cites a module for every compliance rule and every module in the list", () => {
+    for (const r of pack.compliance.rules) expect(r.module).toMatch(/^\d\.\d$/);
+    expect(pack.modules.modules).toHaveLength(11);
+    for (const mo of pack.modules.modules) if (mo.play) expect(pack.scenarios.some((sc) => sc.id === mo.play)).toBe(true);
+    expect(JSON.stringify([pack.compliance, pack.modules])).not.toContain("\u2014");
+  });
+});
