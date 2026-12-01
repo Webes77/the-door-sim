@@ -484,3 +484,11 @@ html:has(.rr), body:has(.rr) { background: #FAF9F6; margin: 0; }
 .rr-pick button i, .rr-pick p i { font-style: normal; font-size: 12px; font-weight: 500; color: var(--muted); }
 .rr-pick p { padding: 0 16px 14px; font-size: 14px; line-height: 1.45; color: var(--ink); }
 .rr-pick p .rr-tag { margin-right: 8px; }
+
+/* A spoken case study */
+.rr-briefing { background: var(--navy); color: #FFFFFF; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; border-left: 5px solid var(--teal); }
+.rr-briefing .rr-label { color: var(--teal); }
+.rr-brieftext { font-size: 18px; line-height: 1.5; font-weight: 500; }
+.rr-briefing .rr-btn { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; }
+.rr-briefing .rr-btn.ghost { background: transparent; color: #FFFFFF; border-color: #FFFFFF; }
+.rr-callout .rr-briefing { margin: 10px 0 0; }

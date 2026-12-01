@@ -47,6 +47,7 @@ async function run(w, h, scen, lines, want, shots, guided = false) {
   if (await page.getByText("Belfort").count()) fail("an author is named on the Field Manual page");
   // Area prep: read the street, pick an opener, see why it fits.
   await page.getByRole("button", { name: "Area prep", exact: true }).click();
+  if (!(await page.locator("[data-briefing]").count())) fail("area prep has no spoken briefing");
   await page.locator(".rr-pick button").first().click();
   await page.locator(".rr-pick p .rr-tag").first().waitFor({ timeout: 5000 });
   await shot("prep"); await wide("area prep");

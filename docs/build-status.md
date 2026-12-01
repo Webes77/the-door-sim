@@ -198,6 +198,13 @@ Updated at the end of every session.
     - New page, "Area prep: read the street" (`src/ui/rebuild/Prep.tsx`, `areas.json`): six made-up areas, four openers each, at least one that fits and two that do not, each with a cited reason. In the nav and on the rep dashboard. Text only, no voice.
     - One more recording. 78 tests and six headless runs pass.
 
+32. 1 December 2026, James noticed the microphone was missing, asked for the call with Travis and Eric to be reviewed, and asked for each area to have a case study read out. Done on `claude/rebuild-day-one` and redeployed:
+    - The microphone and the typing box now show at every level. They had been hidden at Level 1 (Guided), which is the default. Guided reps get the answers and can also say it themselves.
+    - Each of the area prep cases opens with a spoken case study (narrator voice "Archie", nine recordings in `public/voice/rebuild/brief/`), with the words on screen. The two homeowner doors have one on the briefing page. The towns are examples and the screen says so.
+    - A seventh area from the call with Travis and Eric: a fresh storm, four or five companies through, and a community page post warning about door knockers. The fitting opener is James's own line from that call.
+    - From the call (read in full): Eric asked whether "not first on the scene" and social media negativity are covered. Travis said the tool would be very valuable in a new rep's first week in the office, before the field. Rhys is to see it on next week's call and approve the build, which James would bill in hours. James raised leaderboards and a pass that must be completed before a rep goes into the field. A new general manager starts on 14 December.
+    - 78 tests and six headless runs pass.
+
 ## Known issues
 
 Rebuild Relief concept:

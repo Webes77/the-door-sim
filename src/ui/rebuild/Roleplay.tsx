@@ -3,6 +3,7 @@ import { rebuild as pack, type Scenario } from "../../content/rebuildPack";
 import { asset, clean } from "../../content/text";
 import { classify, coachNote, optionsFor, reduce, retry, signoff, skipRound, type Round, type RpState } from "../../engine/roleplay/engine";
 import type { Reaction } from "../../engine/types";
+import { Briefing } from "./Briefing";
 import { hush, setVoiceDir, speak, unlock, warm } from "../sound";
 import { aiOn, classifyAI } from "./ai";
 
@@ -120,6 +121,7 @@ export function Brief({ rp, edits, level, setLevel, onBack, onGo, onOne }: { rp:
             <div className="rr-callout warn">
               <p className="rr-label">Where you are</p>
               <p>{rp.scene}</p>
+              {rp.intel?.brief && rp.intel.audio && <Briefing label={rp.leadupLabels.case} text={rp.intel.brief} src={rp.intel.audio} hear={rp.leadupLabels.hear} />}
               {rp.intel && <dl className="rr-intel light"><dt>{rp.intel.title}</dt>{rp.intel.items.map((it) => <dd key={it.k}><b>{it.k}</b>{it.v}</dd>)}</dl>}
             </div>
             <button className="rr-btn teal rr-go wide" onClick={() => { unlock(); onGo(); }}>Go to the door <span aria-hidden="true">→</span></button>
@@ -249,7 +251,7 @@ export function Door({ rp, name, level, edits, state, setState, onDone, onQuit }
     theySay([rp.rounds[to].objection || rp.rounds[to].repeat], "hesitate");
   };
   const endHere = () => { hush(); const next = { ...state, over: true }; setState(next); onDone(next); };
-  const typing = level > 1 || own;
+  const typing = true; // every level can say it out loud or type; guided reps get the answers as well
   const choices = !busy && !state.over && ((level === 1 && !own) || missed >= 2) ? optionsFor(state, rp) : [];
 
   // After a miss: name the next step the rep has not used yet, with words the manual gives for it.
@@ -408,7 +410,7 @@ export function Door({ rp, name, level, edits, state, setState, onDone, onQuit }
         {note && <p className="rr-scene">{note}</p>}
         <div className="rr-outs">
           {level === 2 && <button className="rr-link" onClick={() => setHelp(!help)}>{help ? "Hide the manual's words" : "Stuck? See the manual's words"}</button>}
-          {level === 1 && <button className="rr-link" onClick={() => setOwn(!own)}>{own ? "Show me the answers" : rp.levels.type}</button>}
+          {level === 1 && <button className="rr-link" onClick={() => setOwn(!own)}>{own ? "Show me the answers" : "Hide the answers"}</button>}
           <button className="rr-link" id="skipround" onClick={skip} disabled={busy}>{rp.levels.skip}</button>
           <button className="rr-link" id="endhere" onClick={endHere}>{rp.levels.end}</button>
         </div>

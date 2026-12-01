@@ -57,7 +57,10 @@ describe("Rebuild Relief day four role play", () => {
     expect(misfits("genuine-no")).toBe(2);
   });
   it("gives every practice area openers that fit and openers that do not, each with a cited reason", () => {
-    expect(pack.areas.cases).toHaveLength(6);
+    expect(pack.areas.cases).toHaveLength(7);
+    const recorded = Object.keys(import.meta.glob("../public/voice/rebuild/brief/*.mp3"));
+    for (const c of pack.areas.cases) { expect(c.brief.length, c.id).toBeGreaterThan(40); expect(recorded, c.audio).toContain(`../public/${c.audio}`); }
+    for (const sc of pack.scenarios) if (sc.intel.audio) expect(recorded, sc.id).toContain(`../public/${sc.intel.audio}`);
     for (const c of pack.areas.cases) {
       expect(c.options.filter((o) => o.fit).length, c.id).toBeGreaterThanOrEqual(1);
       expect(c.options.filter((o) => !o.fit).length, c.id).toBeGreaterThanOrEqual(2);

@@ -2,7 +2,7 @@
   "review": "pending",
   "title": "Read the street",
   "kicker": "Advanced · Area prep",
-  "lead": "The opener comes from the intel. When was the storm? Has the street been worked? Is there a job of ours nearby? Read each area, then pick every opener that fits it.",
+  "lead": "Every area is different, and the opener comes from the intel. When was the storm? Has the street been worked? Is there a job of ours nearby? Listen to each case study, then pick every opener that fits it.",
   "how": "Each area has more than one opener that fits and more than one that does not. Tap a line to see why.",
   "pick": "Which openers fit this area?",
   "fits": "Fits",
@@ -15,10 +15,10 @@
   "nav": "Area prep",
   "card": {
     "title": "Area prep: read the street",
-    "p": "Six areas, from a storm two weeks old to a street worked for six months. Pick the opener the intel calls for.",
+    "p": "Seven case studies, read out, from a storm two weeks old to a street worked for six months. Pick the opener the intel calls for.",
     "cta": "Open area prep"
   },
-  "note": "The areas are made up for practice. The lines are the manual's and Rhys's own.",
+  "note": "These are examples for practice, not real intel. The lines are the manual's, Rhys's and James's own.",
   "cases": [
     {
       "id": "new-fresh",
@@ -66,7 +66,10 @@
           "why": "This storm is fresh. The independent-check question is the one for older storms: \"If it's fresh, I'm just saying were you home at the time of the hail storm.\"",
           "whySrc": "Rhys, team call, 1 December 2026"
         }
-      ]
+      ],
+      "place": "Laidley",
+      "brief": "You've just driven into Laidley. The hail came through two weeks ago, so it's fresh in everyone's mind. Nobody has knocked on this street yet, and we have no inspection nearby today. Your job is to pick the opener that fits a fresh storm on a fresh street.",
+      "audio": "voice/rebuild/brief/new-fresh.mp3"
     },
     {
       "id": "new-near",
@@ -114,7 +117,10 @@
           "why": "\"Only use this when it is factually true. If the crew is not genuinely wrapping up the area, do not use this line.\"",
           "whySrc": "Field Manual B1"
         }
-      ]
+      ],
+      "place": "Plainland",
+      "brief": "You're in Plainland. The storm was two weeks ago. One other company started here yesterday. This morning we completed an inspection around the corner and found hail damage. Your job is to use what is true, and open with it.",
+      "audio": "voice/rebuild/brief/new-near.mp3"
     },
     {
       "id": "old-worked",
@@ -162,7 +168,10 @@
           "why": "\"If it's not fresh, I'm asking, have you had anyone professionally trained and independent to check your roof.\"",
           "whySrc": "Rhys, team call, 1 December 2026"
         }
-      ]
+      ],
+      "place": "Gatton",
+      "brief": "You've just gone to Gatton. The storm is six months old. There are lots of other providers in there right now, and three companies have been down this street this fortnight. Your job is to get past the wall before it goes up.",
+      "audio": "voice/rebuild/brief/old-worked.mp3"
     },
     {
       "id": "old-checked",
@@ -214,7 +223,10 @@
           "why": "\"If it's more than say two months old, three months old, people don't remember as much. So I wouldn't be opening with that question.\"",
           "whySrc": "Rhys, team call, 1 December 2026"
         }
-      ]
+      ],
+      "place": "Gatton",
+      "brief": "You're still in Gatton, six months on, on a heavily worked street. The homeowner opens the door and says: we've already had it checked, no damage. Your job is to open a second door without arguing.",
+      "audio": "voice/rebuild/brief/old-checked.mp3"
     },
     {
       "id": "old-quiet",
@@ -262,7 +274,10 @@
           "why": "\"If it's more than say two months old, three months old, people don't remember as much. So I wouldn't be opening with that question.\"",
           "whySrc": "Rhys, team call, 1 December 2026"
         }
-      ]
+      ],
+      "place": "Helidon",
+      "brief": "You're in Helidon. The storm was seven months ago. It's out of the way and nobody has worked it. Your job is to open for an old storm, on a street that has not heard the pitch.",
+      "audio": "voice/rebuild/brief/old-quiet.mp3"
     },
     {
       "id": "wrapping",
@@ -310,7 +325,64 @@
           "why": "\"It opens with the offer and asks nothing. The conversation is over before it starts.\"",
           "whySrc": "Module 1.2"
         }
+      ],
+      "place": "Withcott",
+      "brief": "You're in Withcott. The storm was four months ago and most of the street has been assessed. The crew finishes this area this week, and a roof was finished up the street yesterday. Your job is to say what is true about why you are here.",
+      "audio": "voice/rebuild/brief/wrapping.mp3"
+    },
+    {
+      "id": "social",
+      "name": "Fresh storm, crowded, and a post going round",
+      "place": "An hour inland",
+      "brief": "You're an hour inland. The storm is fresh, but you're the fourth or fifth company through, and there's a post on the local community page warning about door knockers. Your job is to name it before they do, and to count how many doors actually raise it before you decide to move.",
+      "audio": "voice/rebuild/brief/social.mp3",
+      "intel": [
+        {
+          "k": "The storm",
+          "v": "One week ago. Hail."
+        },
+        {
+          "k": "This street",
+          "v": "You are the fourth or fifth company through. A post on the local community page warns about door knockers."
+        },
+        {
+          "k": "Nearby",
+          "v": "No inspection of ours near here today."
+        }
+      ],
+      "options": [
+        {
+          "text": "Hey, how you doing? Listen, I understand there's a social media post going around. Trust me, I haven't put a Rebuild top on today to come around and scam people.",
+          "cite": "James, call with Travis and Eric, 1 December 2026",
+          "fit": true,
+          "why": "\"What's predictable is preventable.\" Name it before they do, with a light touch: \"You make fun of it, you work through it.\"",
+          "whySrc": "James, call with Travis and Eric, 1 December 2026"
+        },
+        {
+          "text": "Hi, I'm from Rebuild Relief. We're doing free roof inspections in the area, and if we find any damage we can...",
+          "cite": "Module 1.2, the weak example",
+          "fit": false,
+          "why": "\"It opens with the offer and asks nothing. The conversation is over before it starts.\"",
+          "whySrc": "Module 1.2"
+        },
+        {
+          "text": "Hey, how are you going? {name} here from Rebuild Relief. Look, I know you've probably had a few companies knock lately, so I'll keep it quick. I'm guessing when you had it checked after the storm they said everything looked fine?",
+          "cite": "Field Manual B6",
+          "fit": true,
+          "why": "In areas that have been heavily worked, some homeowners have assembled their response before you arrive.",
+          "whySrc": "Field Manual B7"
+        },
+        {
+          "text": "Good morning, {name} from Rebuild Relief. We've just completed an inspection around the corner and found hail damage from the recent storm, so I'm letting the neighbours know while we're here. Have you had your roof checked?",
+          "cite": "Module 1.2",
+          "fit": false,
+          "why": "\"Use this only when it is true.\" There is no inspection of ours nearby today.",
+          "whySrc": "Module 1.2"
+        }
       ]
     }
-  ]
+  ],
+  "hear": "Hear the briefing",
+  "stop": "Stop",
+  "case": "Case study"
 }

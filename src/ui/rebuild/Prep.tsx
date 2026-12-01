@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { rebuild as pack } from "../../content/rebuildPack";
 import { clean } from "../../content/text";
+import { Briefing } from "./Briefing";
 
 // Area prep: read the street intel, then pick every opener that fits it. No scoring against the rep's record.
 // The areas are made up. Every line and every reason is quoted from the pack.
 export function Prep({ name }: { name: string }) {
   const a = pack.areas;
   const [at, setAt] = useState(0);
+  const [moved, setMoved] = useState(false); // read the next briefing out once the rep has started moving through them
   const [picked, setPicked] = useState<Record<string, number[]>>({});
   const [first, setFirst] = useState<Record<string, boolean>>({}); // was the first pick in each area a fit
   const c = a.cases[at];
@@ -31,12 +33,13 @@ export function Prep({ name }: { name: string }) {
       <div className="rr-wrap rr-body" id="prep">
         <ol className="rr-areas">
           {a.cases.map((k, i) => (
-            <li key={k.id}><button className={i === at ? "on" : first[k.id] !== undefined ? "seen" : ""} onClick={() => setAt(i)}><b>{i + 1}</b>{k.name}</button></li>
+            <li key={k.id}><button className={i === at ? "on" : first[k.id] !== undefined ? "seen" : ""} onClick={() => { setMoved(true); setAt(i); }}><b>{i + 1}</b>{k.name}</button></li>
           ))}
         </ol>
         <div className="rr-cols">
           <div className="rr-col">
             <div className="rr-h"><h2>{c.name}</h2><span>{at + 1} of {a.cases.length}</span></div>
+            <Briefing label={`${a.case} · ${c.place}`} text={c.brief} src={c.audio} hear={a.hear} auto={moved} />
             <dl className="rr-intel light wide"><dt>{a.intel}</dt>{c.intel.map((it) => <dd key={it.k}><b>{it.k}</b>{it.v}</dd>)}</dl>
             <p className="rr-ev">{a.how}</p>
             <p className="rr-src">{a.note}</p>
@@ -58,7 +61,7 @@ export function Prep({ name }: { name: string }) {
               <div className="rr-callout" id="prepdone">
                 {last && <p className="rr-label">{a.done}</p>}
                 {last && <p>{a.score.replace("{n}", String(right)).replace("{t}", String(a.cases.length))}</p>}
-                <button className="rr-btn teal" id="nextarea" onClick={() => { if (last) { setPicked({}); setFirst({}); setAt(0); } else setAt(at + 1); window.scrollTo(0, 0); }}>{last ? a.again : a.next} <span aria-hidden="true">→</span></button>
+                <button className="rr-btn teal" id="nextarea" onClick={() => { if (last) { setPicked({}); setFirst({}); setAt(0); } else { setMoved(true); setAt(at + 1); } window.scrollTo(0, 0); }}>{last ? a.again : a.next} <span aria-hidden="true">→</span></button>
               </div>
             )}
           </div>
