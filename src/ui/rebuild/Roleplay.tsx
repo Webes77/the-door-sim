@@ -4,6 +4,7 @@ import { asset, clean } from "../../content/text";
 import { classify, coachNote, optionsFor, reduce, signoff, skipRound, type Round, type RpState } from "../../engine/roleplay/engine";
 import type { Reaction } from "../../engine/types";
 import { hush, setVoiceDir, speak, unlock, warm } from "../sound";
+import { aiOn, classifyAI } from "./ai";
 
 const POSES = ["open", "hesitate", "folded", "sceptical", "lean", "happy"] as const;
 const poseOf = (r: Reaction) => ((POSES as readonly string[]).includes(r) ? r : "open");
@@ -124,6 +125,7 @@ export function Door({ rp, name, level, edits, state, setState, onDone, onQuit }
   const [reaction, setReaction] = useState<Reaction>("open");
   const [busy, setBusy] = useState(true);
   const [first] = useState(state.round);
+  const [smart, setSmart] = useState(aiOn); // the AI has answered at least once on this site
   const [missed, setMissed] = useState(0); // answers in a row that were not understood
   const [own, setOwn] = useState(false); // a guided rep who chooses to say it their own way
   // The lead-up: the conversation so far, one beat at a time. -1 means it is over (or this is a retry).
@@ -152,11 +154,14 @@ export function Door({ rp, name, level, edits, state, setState, onDone, onQuit }
     return hush;
   }, []); // eslint-disable-line
 
-  const send = (line: string) => {
+  const send = async (line: string, tapped = false) => {
     const t = line.trim();
     if (!t || busy || state.over) return;
-    unlock(); setText(""); setHelp(false); setNote("");
-    const next = reduce(state, t, classify(t, rp), rp);
+    unlock(); setText(""); setHelp(false); setNote(""); setBusy(true);
+    // A tapped answer is known. Spoken or typed words go to the AI first, then to the scripted matcher if it cannot answer.
+    const heard = (tapped ? null : await classifyAI(rp.id, at, t)) ?? classify(t, rp);
+    setSmart(aiOn);
+    const next = reduce(state, t, heard, rp);
     setState(next);
     const said = next.log.at(-1)!;
     setMissed(said.unclear ? missed + 1 : 0);
@@ -204,7 +209,7 @@ export function Door({ rp, name, level, edits, state, setState, onDone, onQuit }
       setText(finalText + interim);
     };
     r.onerror = (e: any) => setNote(e?.error === "not-allowed" ? "The microphone is blocked. Type instead." : "Nothing heard. Try again, or type.");
-    r.onend = () => { setListening(false); if (finalText.trim()) send(finalText); };
+    r.onend = () => { setListening(false); if (finalText.trim()) void send(finalText); };
     setNote(""); setListening(true);
     try { r.start(); } catch { setListening(false); }
   };
@@ -214,6 +219,7 @@ export function Door({ rp, name, level, edits, state, setState, onDone, onQuit }
       <Stage base={asset(rp.art)} pose={poseOf(reaction)} />
       <div className="rr-doortop">
         <button onClick={onQuit}>Leave</button>
+        {smart && <i className="rr-ai" title="Your words are understood by AI">AI listening</i>}
         <span>{beat >= 0 ? rp.name : state.single ? "Again" : `${rp.group === "compliance" ? "Question" : "Objection"} ${at + 1} of ${total}`} · {round.kind}</span>
       </div>
       <div className="rr-sheet">
@@ -268,10 +274,10 @@ export function Door({ rp, name, level, edits, state, setState, onDone, onQuit }
         {choices.length > 0 && (
           <div className="rr-opts" id="opts">
             <p className="rr-label">{missed >= 2 ? rp.levels.stuck : rp.levels.pick}</p>
-            {choices.map((o) => <button key={o.text} onClick={() => send(o.text)}>{o.text}</button>)}
+            {choices.map((o) => <button key={o.text} onClick={() => void send(o.text, true)}>{o.text}</button>)}
           </div>
         )}
-        {typing && <form className="rr-say" onSubmit={(e) => { e.preventDefault(); send(text); }}>
+        {typing && <form className="rr-say" onSubmit={(e) => { e.preventDefault(); void send(text); }}>
           {canListen && (
             <button type="button" className={`rr-mic ${listening ? "live" : ""}`} onClick={toggleMic} disabled={busy} aria-label={listening ? "Stop listening" : "Speak"}>
               <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12h-2Z" fill="currentColor" /></svg>

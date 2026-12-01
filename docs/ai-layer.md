@@ -18,3 +18,9 @@ Status: not built yet. The app runs in scripted mode.
 2. Donor voice: done for donor 1 (see above). Each new donor gets its own folder and voice (Isla and Nora are reserved). Live wording stays a switch, off by default.
 3. Password gate (Netlify Edge Function) before any key is added.
 4. Lip movement for the donor is not planned yet. Her voice plays over the reaction clips.
+
+## Rebuild Ready mockup (built 1 December 2026)
+
+- `netlify/functions/turn.mts` serves `/api/turn` for the Rebuild pack. The browser sends the scenario id, the round and the rep's words (speech to text happens in the browser, `SpeechRecognition` at `en-AU`; no audio leaves the device). The server builds the allowed ids from the pack's `actions` and `avoid` lists, asks the model for a list of ids against a schema, and drops anything not on the list. The rep's and homeowner's words go in as tagged data, never as instructions.
+- `src/ui/rebuild/ai.ts` calls it with a 7 second limit. Any failure, or a site with no key, falls back to the engine's keyword `classify`. Tapped answers skip the call. The engine still decides everything.
+- `netlify/edge-functions/gate.ts` is the password gate. It needs `SITE_PASSWORD` and `GATE_SECRET` and answers 503 without them.

@@ -403,3 +403,4 @@ html:has(.rr), body:has(.rr) { background: #FAF9F6; margin: 0; }
 @media (max-width: 899px) { .rr-sheet { max-height: 72vh; overflow-y: auto; } .rr-opts button { font-size: 15px; padding: 10px 12px; } }
 @media (max-width: 899px) { .rr-sheet { max-height: 66vh; } .rr-sheet:has(.rr-opts) .rr-you { display: none; } .rr-sheet:has(.rr-opts) .rr-move li:not(.on):not(.h) { display: none; } }
 .rr-nudge { background: var(--tint); color: var(--navy); border-left: 4px solid var(--teal); padding: 10px 14px; font-size: 15px; font-weight: 600; max-width: 760px; }
+.rr-ai { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: var(--teal); color: var(--navy-deep); padding: 4px 8px; order: 3; margin-left: auto; }

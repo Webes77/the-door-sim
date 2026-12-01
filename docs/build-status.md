@@ -158,6 +158,14 @@ Updated at the end of every session.
     - Keyword lists widened to many natural phrasings. A test plays the first role play without the manual's exact words.
     - 73 tests and six headless runs pass.
 
+27. 1 December 2026, James asked for a hosted mockup so he can demonstrate the AI part to Rhys. Done on `claude/rebuild-day-one`:
+    - `netlify/functions/turn.mts` (`/api/turn`): the classifier. It takes the rep's words, and returns only ids the pack allows for that role play. Model from `CLAUDE_MODEL` (default `claude-haiku-5-5`), effort from `CLAUDE_EFFORT` (default `low`), 5.5 second timeout, no retries. A refusal, a cut-off reply or any error returns a failure and the app falls back to keyword matching. One `ai_usage` line is logged per call. With no key it answers 503 and the app carries on with keywords.
+    - `src/ui/rebuild/ai.ts` and `Roleplay.tsx`: spoken or typed answers go to the classifier first (7 second limit in the browser). Tapped answers never call it. An "AI listening" badge shows once a call has worked.
+    - `netlify/edge-functions/gate.ts`: password gate in front of the whole site, functions included. It answers 503 until both `SITE_PASSWORD` and `GATE_SECRET` are set, so nothing is open before then.
+    - `scripts/prune-dist.mjs` runs at the end of `npm run build` and removes every other client's art and voice from the build.
+    - Netlify project `rebuild-ready-prototype` (team `james-5pmc438`, site id `97a39cd5-4897-4e93-973f-d1e831214d9a`), `https://rebuild-ready-prototype.netlify.app`. `VITE_PACK=rebuild-relief` is set on the site. First deploy is live with one function and one edge function. Deployed by upload, not linked to the repo, so each change needs a new deploy.
+    - Not checked: the live site itself. The build sandbox cannot reach `netlify.app`, so the gate, the classifier and the microphone have not been tried on the real URL. James needs to try them once the three values below are set.
+
 ## Known issues
 
 Rebuild Relief concept:
@@ -229,6 +237,10 @@ GIG door (parked):
 5. Presenter mode and the review pack for GIG.
 
 ## Waiting on James
+
+Rebuild Ready hosted mockup:
+
+- Three values in Netlify (project `rebuild-ready-prototype`, Project configuration, Environment variables): `SITE_PASSWORD`, `GATE_SECRET`, `ANTHROPIC_API_KEY`. Never in chat or the repo. Then a redeploy, and a try of the gate, the AI and the microphone on the live URL.
 
 First shift:
 
