@@ -166,6 +166,16 @@ Updated at the end of every session.
     - Netlify project `rebuild-ready-prototype` (team `james-5pmc438`, site id `97a39cd5-4897-4e93-973f-d1e831214d9a`), `https://rebuild-ready-prototype.netlify.app`. `VITE_PACK=rebuild-relief` is set on the site. First deploy is live with one function and one edge function. Deployed by upload, not linked to the repo, so each change needs a new deploy.
     - Not checked: the live site itself. The build sandbox cannot reach `netlify.app`, so the gate, the classifier and the microphone have not been tried on the real URL. James needs to try them once the three values below are set.
 
+28. 1 December 2026, James set the three values in Netlify and tried the live site. It works behind the password with the AI on. He then asked for these, all done on `claude/rebuild-day-one` and redeployed:
+    - The door no longer starts talking at once. Each lead-up line waits a moment, types out, pauses, and then the homeowner answers. The close runs straight into the objection.
+    - Lead-up wording. James called the manual's lines poor on screen. The introduction and the presentation are now Rhys's own words from the team call on 1 December 2026 (Fireflies), with filler removed. The close is Field Manual B8. The ownership question is still module 2.1. All marked `review: pending`. The presentation uses only step one of Rhys's pitch: his steps two to four explain the claim, the referral fee and the excess, which the must-not-use list keeps out.
+    - On a computer the conversation sits at the top of the panel, not the bottom.
+    - One slip in technique no longer closes the door. The homeowner repeats the objection and a note names the slip with the manual's response. A second slip, two at once, or anything marked `hard` in the pack (fees, outcomes, names, false urgency, leaving) closes it.
+    - A closed door stops the conversation. A card shows what closed it and the manual's response, with "Try this objection again", "Next objection" and "See my sign-off". The next objection never follows on in the same breath.
+    - Objections are shown by kind (more time, no need, cost, from module 4.2): a tag beside each objection at the door, the three kinds on the briefing page, and "Practise this one" for each objection on its own.
+    - The classifier is given a plain definition of each move (`gloss` in the pack) and told to count loose wording.
+    - 74 tests and six headless runs pass.
+
 ## Known issues
 
 Rebuild Relief concept:
@@ -240,7 +250,10 @@ GIG door (parked):
 
 Rebuild Ready hosted mockup:
 
-- Three values in Netlify (project `rebuild-ready-prototype`, Project configuration, Environment variables): `SITE_PASSWORD`, `GATE_SECRET`, `ANTHROPIC_API_KEY`. Never in chat or the repo. Then a redeploy, and a try of the gate, the AI and the microphone on the live URL.
+- Check the new lead-up wording, taken from Rhys on the 1 December call. The ownership question is still the manual's.
+- Should the rep's lead-up lines be spoken aloud as well as typed? They are text only. The homeowner's replies are recorded.
+- The site password was shown in a photo in the chat. Change it in Netlify before giving the link to Rhys.
+- What turn he uses on the partner objection in the field, if it differs from module 4.2, so the role play accepts it.
 
 First shift:
 

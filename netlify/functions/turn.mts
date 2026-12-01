@@ -14,8 +14,8 @@ const MAX_CHARS = 600;
 const Heard = z.object({ ids: z.array(z.string()) });
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 
-type Word = { id: string; label: string; keywords: string[] };
-const describe = (w: Word) => `- ${w.id}: ${w.label}. For example: ${w.keywords.slice(0, 4).map((k) => `"${k}"`).join(", ")}`;
+type Word = { id: string; label: string; keywords: string[]; gloss?: string };
+const describe = (w: Word) => `- ${w.id}: ${w.label}.${w.gloss ? ` ${w.gloss}.` : ""} For example: ${w.keywords.slice(0, 4).map((k) => `"${k}"`).join(", ")}`;
 
 export default async (req: Request): Promise<Response> => {
   if (req.method !== "POST") return json({ error: "method" }, 405);
@@ -34,6 +34,7 @@ export default async (req: Request): Promise<Response> => {
     "You label what a trainee sales rep said at a homeowner's door in a role play. You do not reply to the rep and you do not judge them.",
     "Return the ids of every item below that the rep's words clearly express, in any wording. Meaning matters, not exact words.",
     "Return an empty list when the words express none of them, are off topic, or are too muddled to tell. Never guess.",
+    "People speak loosely at a door. Count a move when the meaning is there, even in casual or broken wording. Count something from the must-not-do list only when the rep plainly did it.",
     "Return only ids from these two lists.",
     "Moves the rep may make:",
     ...actions.map(describe),

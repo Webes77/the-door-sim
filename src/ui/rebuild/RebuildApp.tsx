@@ -54,7 +54,7 @@ export function RebuildApp() {
 
   if (view === "land") return <Landing onLogin={() => setView(user ? "home" : "login")} />;
   if (view === "login" || !user) return <Login onBack={() => setView("land")} onIn={(u) => { setUser(u); setView("home"); }} />;
-  if (view === "brief") return <Brief rp={rp} edits={edits} level={level} setLevel={setLevel} onBack={home} onGo={begin} />;
+  if (view === "brief") return <Brief rp={rp} edits={edits} level={level} setLevel={setLevel} onBack={home} onGo={begin} onOne={(i) => { setState(retry(start(rp), i, rp)); setRun((n) => n + 1); setView("door"); }} />;
   if (view === "door" && !state.over) return <Door key={run} rp={rp} name={user.name} level={level} edits={edits} state={state} setState={setState} onDone={finish} onQuit={home} />;
   if (view === "signoff" && results[rp.id]) {
     return <SignOff rp={rp} edits={edits} state={results[rp.id]} onAgain={() => { unlock(); begin(); }} onHome={home}

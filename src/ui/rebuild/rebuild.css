@@ -269,9 +269,10 @@ html:has(.rr), body:has(.rr) { background: #FAF9F6; margin: 0; }
   .rr-door { display: grid; grid-template-columns: minmax(360px, 56.25vh) 1fr; grid-template-rows: auto 1fr; }
   .rr-stage { position: relative; inset: auto; grid-row: 1 / -1; border-right: 5px solid var(--teal); }
   .rr-doortop { position: static; grid-column: 2; padding: 16px 40px; }
-  .rr-sheet { position: static; grid-column: 2; border-top: 0; padding: 40px; gap: 16px; justify-content: flex-end; overflow-y: auto; }
+  .rr-sheet { position: static; grid-column: 2; border-top: 0; padding: 32px 40px 40px; gap: 16px; justify-content: flex-start; overflow-y: auto; }
   .rr-cap { font-size: 32px; line-height: 1.25; max-width: 24ch; }
-  .rr-log { display: flex; flex-direction: column; gap: 10px; margin-bottom: auto; max-width: 62ch; }
+  .rr-log { display: flex; flex-direction: column; gap: 10px; max-width: 62ch; }
+  .rr-log:empty { display: none; }
   .rr-log p { font-size: 15px; color: #C9D2DA; border-left: 3px solid var(--teal-deep); padding-left: 12px; }
   .rr-log p.me { color: #FFFFFF; border-left-color: #FFFFFF; }
   .rr-you { display: none; }
@@ -404,3 +405,23 @@ html:has(.rr), body:has(.rr) { background: #FAF9F6; margin: 0; }
 @media (max-width: 899px) { .rr-sheet { max-height: 66vh; } .rr-sheet:has(.rr-opts) .rr-you { display: none; } .rr-sheet:has(.rr-opts) .rr-move li:not(.on):not(.h) { display: none; } }
 .rr-nudge { background: var(--tint); color: var(--navy); border-left: 4px solid var(--teal); padding: 10px 14px; font-size: 15px; font-weight: 600; max-width: 760px; }
 .rr-ai { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: var(--teal); color: var(--navy-deep); padding: 4px 8px; order: 3; margin-left: auto; }
+
+/* The rep's line types out. The untyped part holds its space so nothing jumps. */
+.rr-type { display: block; }
+.rr-ghost { visibility: hidden; }
+.rr-type em { display: inline-block; width: 2px; height: 1.05em; background: var(--teal); vertical-align: -0.15em; margin-left: 1px; animation: rr-blink 0.9s steps(1) infinite; }
+@keyframes rr-blink { 50% { opacity: 0; } }
+
+/* Kinds of objection, the pause after a lost objection */
+.rr-kind { display: inline-block; margin-left: 10px; padding: 3px 8px; background: var(--teal); color: var(--navy-deep); letter-spacing: 0.06em; }
+.rr-pause { display: flex; flex-direction: column; gap: 12px; max-width: 760px; }
+.rr-kinds { display: grid; gap: 10px; grid-template-columns: 1fr; margin: 10px 0 6px; }
+@media (min-width: 640px) { .rr-kinds { grid-template-columns: repeat(3, 1fr); } }
+.rr-kinds div { background: #FFFFFF; border: 1px solid var(--line); border-top: 4px solid var(--teal); padding: 12px 14px; }
+.rr-kinds h3 { font-size: 15px; margin-bottom: 6px; }
+.rr-kinds p { font-size: 14px; color: var(--muted); line-height: 1.4; }
+.rr-ones { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.rr-ones li { display: flex; align-items: center; justify-content: space-between; gap: 14px; background: #FFFFFF; border: 1px solid var(--line); padding: 10px 14px; }
+.rr-ones span { display: flex; flex-direction: column; gap: 2px; font-size: 15px; }
+.rr-ones b { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-deep); }
+.rr-ones .rr-link { flex: none; font-size: 14px; color: var(--navy); font-weight: 700; }

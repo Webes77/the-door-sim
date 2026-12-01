@@ -5,7 +5,7 @@ import type { ActionDef, Reaction } from "../types";
 // The pack names the steps, the words to avoid, each objection and the checklist. The engine decides what the
 // homeowner says back and which checklist items the rep has shown, with the rep's own words as the evidence.
 
-export interface Word { id: string; label: string; keywords: string[]; source?: string; review: string }
+export interface Word { id: string; label: string; keywords: string[]; source?: string; hard?: boolean; review: string }
 export interface Cite { quote: string; src: string }
 export interface Round { id: string; kind: string; objection: string; repeat: string; win: string; need: string[]; manual: string; source: string; genuine?: boolean; options?: { text: string; ok: boolean }[][]; real?: Cite; parts?: { step: string; text: string }[]; why?: Cite }
 export interface Check { id: string; text: string; test: string }
@@ -13,23 +13,23 @@ export interface Roleplay {
   firstClose: string; maxTurns: number;
   actions: Word[]; avoid: Word[]; rounds: Round[]; lines: Record<string, string>; checklist: Check[]; coach?: Record<string, string>;
 }
-export interface Said { round: number; text: string; ids: string[]; avoid: string[]; reply: string; lines: string[]; reaction: Reaction; unclear?: boolean; pressed?: boolean; left?: boolean }
+export interface Said { round: number; text: string; ids: string[]; avoid: string[]; reply: string; lines: string[]; reaction: Reaction; unclear?: boolean; pressed?: boolean; left?: boolean; slip?: boolean }
 export interface RoundState { ack: boolean; ackFirst: boolean; done: Set<string> | string[]; won: boolean; lost: boolean; turns: number; closes: string[] }
-export interface RpState { round: number; over: boolean; single?: boolean; lastClose: string; rounds: { ack: boolean; ackFirst: boolean; done: string[]; won: boolean; lost: boolean; turns: number; closes: string[] }[]; log: Said[] }
+export interface RpState { round: number; over: boolean; single?: boolean; lastClose: string; rounds: { ack: boolean; ackFirst: boolean; done: string[]; won: boolean; lost: boolean; turns: number; closes: string[]; slips?: number }[]; log: Said[] }
 
-const blank = () => ({ ack: false, ackFirst: true, done: [] as string[], won: false, lost: false, turns: 0, closes: [] as string[] });
+const blank = () => ({ ack: false, ackFirst: true, done: [] as string[], won: false, lost: false, turns: 0, closes: [] as string[], slips: 0 });
 const asDefs = (w: Word[]): ActionDef[] => w as unknown as ActionDef[];
 const METHOD: Record<string, string> = { close_no: "no-oriented", close_alt: "alternative", close_assume: "assumptive" };
 
 /** Go back to one objection and say it again. The other objections keep their results. */
-export function retry(prev: RpState, round: number, rp: Roleplay): RpState {
+export function retry(prev: RpState, round: number, rp: Roleplay, single = true): RpState {
   const s: RpState = structuredClone(prev);
   s.rounds[round] = blank();
   s.log = s.log.filter((l) => l.round !== round);
   // The close that drew this objection is the last one that worked before it.
   s.lastClose = rp.firstClose;
   for (let i = 0; i < round; i++) { const c = s.rounds[i].won ? s.rounds[i].closes.at(-1) : undefined; if (c) s.lastClose = c; }
-  return { ...s, round, over: false, single: true };
+  return { ...s, round, over: false, single: single || prev.single };
 }
 
 export function start(rp: Roleplay): RpState {
@@ -62,7 +62,14 @@ export function reduce(state: RpState, text: string, heard: { ids: string[]; avo
   for (const id of heard.ids) if (!r.done.includes(id)) r.done.push(id);
   r.closes.push(...closes);
 
-  if (heard.avoid.length) { r.lost = true; say(rp.lines.avoid, "folded"); next(); return s; }
+  if (heard.avoid.length) {
+    // One slip in technique cools the homeowner and the objection comes back. A second, or anything the pack marks as hard, closes the door.
+    r.slips = (r.slips ?? 0) + heard.avoid.length;
+    const hard = heard.avoid.some((id) => rp.avoid.find((a) => a.id === id)?.hard);
+    if (hard || r.slips >= 2 || r.turns >= rp.maxTurns) { r.lost = true; say(rp.lines.avoid, "folded"); next(); return s; }
+    say(def.repeat, "folded", { slip: true });
+    return s;
+  }
   // A genuine no: asking again is pressing. The only way through is to thank them and go.
   if (def.genuine && closes.length) { r.lost = true; say(rp.lines.pressed, "folded", { pressed: true }); next(); return s; }
 

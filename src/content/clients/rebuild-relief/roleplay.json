@@ -66,7 +66,8 @@
         "hear you",
         "right to ask"
       ],
-      "review": "pending"
+      "review": "pending",
+      "gloss": "Shows the homeowner they were heard before responding, in any friendly words"
     },
     {
       "id": "question",
@@ -85,7 +86,8 @@
         "like the idea",
         "see the value"
       ],
-      "review": "pending"
+      "review": "pending",
+      "gloss": "Asks whether the service makes sense to the homeowner, setting the stated reason aside"
     },
     {
       "id": "fff",
@@ -122,7 +124,8 @@
         "any reason not to",
         "would it hurt"
       ],
-      "review": "pending"
+      "review": "pending",
+      "gloss": "Asks for the booking with a question the homeowner agrees to by saying no"
     },
     {
       "id": "close_alt",
@@ -147,7 +150,8 @@
         "weekday or weekend",
         "thursday or friday"
       ],
-      "review": "pending"
+      "review": "pending",
+      "gloss": "Asks for the booking by offering two times or two options"
     },
     {
       "id": "close_assume",
@@ -167,7 +171,8 @@
         "get someone out",
         "get someone on the roof"
       ],
-      "review": "pending"
+      "review": "pending",
+      "gloss": "Asks for the booking as if it is already agreed, such as asking which day or what time"
     },
     {
       "id": "handoff",
@@ -322,7 +327,8 @@
         "wont be back"
       ],
       "source": "3.2",
-      "review": "pending"
+      "review": "pending",
+      "hard": true
     },
     {
       "id": "fees",
@@ -339,7 +345,8 @@
         "wont cost you"
       ],
       "source": "5.1",
-      "review": "pending"
+      "review": "pending",
+      "hard": true
     },
     {
       "id": "outcome",
@@ -358,7 +365,8 @@
         "payout"
       ],
       "source": "3.1",
-      "review": "pending"
+      "review": "pending",
+      "hard": true
     },
     {
       "id": "naming",
@@ -371,7 +379,8 @@
         "the couple at"
       ],
       "source": "2.2",
-      "review": "pending"
+      "review": "pending",
+      "hard": true
     },
     {
       "id": "leave",
@@ -383,13 +392,14 @@
         "ill leave it with you"
       ],
       "source": "4.1",
-      "review": "pending"
+      "review": "pending",
+      "hard": true
     }
   ],
   "remember": "Most homeowners who book do so on the second or third request, not the first. A first no is usually where the conversation starts. Learn the words, so you never have to think on your feet.",
   "scenarios": [
     {
-      "scene": "You have introduced yourself, qualified her and presented. You asked: \"Which day suits you best?\" That was an assumptive close.",
+      "scene": "You have introduced yourself, qualified her and presented. You asked: \"What's the best day to get someone out to you?\" That was an assumptive close.",
       "firstClose": "assumptive",
       "rounds": [
         {
@@ -618,11 +628,13 @@
       "record": "10 Handling the first objection",
       "leadup": [
         {
-          "you": "Good morning, my name is {name}, from Rebuild Relief. We're checking roofs in the area since the recent storm. Have you had yours checked?",
+          "you": "Hey, my name's {name}. I'm from Rebuild Relief. We've just done a few inspections in the area for the hail storm. Just out of curiosity, have you had anyone independent and professionally trained to check your roof?",
           "src": "1.2",
           "stage": "The introduction",
           "they": "No, not since the storm.",
-          "pose": "open"
+          "pose": "open",
+          "cite": "Rhys's opening, team call, 1 December 2026",
+          "review": "pending"
         },
         {
           "you": "Before I go any further, may I ask whether you're the owner of the property?",
@@ -632,18 +644,22 @@
           "pose": "open"
         },
         {
-          "you": "Our inspector chalks every dent so nothing is missed, photographs it, and writes a report covering every fixture on the roof.",
+          "you": "As you can imagine, hailstones cause dents on the sheets, and those dents can cause water leaks and rust. The challenge is most people believe their roof looks fine. Step one, we offer a free roof inspection, no obligation. Our guys jump on the roof, chalk it all out, and they'll show you the photos.",
           "src": "3.1",
           "stage": "Presenting",
           "they": "Right. That's thorough.",
-          "pose": "lean"
+          "pose": "lean",
+          "cite": "Rhys's pitch, team call, 1 December 2026",
+          "review": "pending"
         },
         {
-          "you": "The first step is to get someone on the roof. If there's no damage, there's nothing further to consider. Which day suits you best?",
+          "you": "We're working through the area this week. What's the best day to get someone out to you?",
           "src": "3.2",
           "stage": "The close",
           "they": "",
-          "pose": "hesitate"
+          "pose": "hesitate",
+          "cite": "Field Manual B8",
+          "review": "pending"
         }
       ]
     },
@@ -657,7 +673,7 @@
       "blurb": "He wants a card, then he has no time, then he says no. Know when to stop.",
       "art": "art/rebuild/homeowner2",
       "voice": "voice/rebuild/homeowner2",
-      "scene": "You have introduced yourself, qualified him and presented. You asked: \"Which day suits you best?\" That was an assumptive close.",
+      "scene": "You have introduced yourself, qualified him and presented. You asked: \"What's the best day to get someone out to you?\" That was an assumptive close.",
       "firstClose": "assumptive",
       "rounds": [
         {
@@ -900,11 +916,13 @@
       "record": "10 Handling the first objection",
       "leadup": [
         {
-          "you": "Good morning, my name is {name}, from Rebuild Relief. We're checking roofs in the area since the recent storm. Have you had yours checked?",
+          "you": "Hey, my name's {name}. I'm from Rebuild Relief. We've just done a few inspections in the area for the hail storm. Just out of curiosity, have you had anyone independent and professionally trained to check your roof?",
           "src": "1.2",
           "stage": "The introduction",
           "they": "Nah. Haven't had anyone up there.",
-          "pose": "open"
+          "pose": "open",
+          "cite": "Rhys's opening, team call, 1 December 2026",
+          "review": "pending"
         },
         {
           "you": "Before I go any further, may I ask whether you're the owner of the property?",
@@ -914,18 +932,22 @@
           "pose": "open"
         },
         {
-          "you": "Our inspector chalks every dent so nothing is missed, photographs it, and writes a report covering every fixture on the roof.",
+          "you": "As you can imagine, hailstones cause dents on the sheets, and those dents can cause water leaks and rust. The challenge is most people believe their roof looks fine. Step one, we offer a free roof inspection, no obligation. Our guys jump on the roof, chalk it all out, and they'll show you the photos.",
           "src": "3.1",
           "stage": "Presenting",
           "they": "Fair enough.",
-          "pose": "sceptical"
+          "pose": "sceptical",
+          "cite": "Rhys's pitch, team call, 1 December 2026",
+          "review": "pending"
         },
         {
-          "you": "The first step is to get someone on the roof. If there's no damage, there's nothing further to consider. Which day suits you best?",
+          "you": "We're working through the area this week. What's the best day to get someone out to you?",
           "src": "3.2",
           "stage": "The close",
           "they": "",
-          "pose": "hesitate"
+          "pose": "hesitate",
+          "cite": "Field Manual B8",
+          "review": "pending"
         }
       ]
     },
@@ -1142,11 +1164,13 @@
       },
       "leadup": [
         {
-          "you": "Good morning, my name is {name}, from Rebuild Relief. We're checking roofs in the area since the recent storm. Have you had yours checked?",
+          "you": "Hey, my name's {name}. I'm from Rebuild Relief. We've just done a few inspections in the area for the hail storm. Just out of curiosity, have you had anyone independent and professionally trained to check your roof?",
           "src": "1.2",
           "stage": "The introduction",
           "they": "No, not since the storm.",
-          "pose": "open"
+          "pose": "open",
+          "cite": "Rhys's opening, team call, 1 December 2026",
+          "review": "pending"
         },
         {
           "you": "Before I go any further, may I ask whether you're the owner of the property?",
@@ -1156,11 +1180,13 @@
           "pose": "open"
         },
         {
-          "you": "The first step is to get someone on the roof. If there's no damage, there's nothing further to consider. Which day suits you best?",
+          "you": "We're working through the area this week. What's the best day to get someone out to you?",
           "src": "3.2",
           "stage": "The close",
           "they": "Thursday afternoon, I suppose.",
-          "pose": "happy"
+          "pose": "happy",
+          "cite": "Field Manual B8",
+          "review": "pending"
         }
       ]
     }
@@ -1285,6 +1311,56 @@
     "end": "End here and see my sign-off",
     "type": "Say it in my own words",
     "hint": "Try this next: {step}. For example: {line}",
-    "hintPlain": "Not quite. Open the manual's words below, or pick an answer."
+    "hintPlain": "Not quite. Open the manual's words below, or pick an answer.",
+    "slip": "That cooled it: {what}. The manual rules that out. Try the manual's response: {line}",
+    "same": "That was the same kind of close as your first ask. Ask again a different way. For example: {line}",
+    "kind": "Kind of objection",
+    "kindQ": "Kind of question"
+  },
+  "pause": {
+    "review": "pending",
+    "title": "That door closed.",
+    "lead": "Each objection is practised on its own. Nothing carries over to the next one.",
+    "what": "What closed it",
+    "timeout": "The objection was still standing after four tries.",
+    "manual": "The manual's response",
+    "again": "Try this objection again",
+    "next": "Next objection",
+    "end": "See my sign-off"
+  },
+  "kinds": {
+    "review": "pending",
+    "title": "Three kinds of objection",
+    "lead": "Almost every objection is a version of one of three things: more time, no need, or cost. Learn the response to each word for word, using the four steps in 4.1.",
+    "src": "module 4.2",
+    "items": [
+      {
+        "name": "More time",
+        "examples": [
+          "Can I think about it?",
+          "I need to talk to my partner.",
+          "Come back later.",
+          "Have you got a card?"
+        ]
+      },
+      {
+        "name": "No need",
+        "examples": [
+          "We've already had it checked.",
+          "We don't have any damage.",
+          "The storm wasn't that bad here."
+        ]
+      },
+      {
+        "name": "Cost",
+        "examples": [
+          "My premiums will go up.",
+          "What about my excess?",
+          "Cost also means time and inconvenience."
+        ]
+      }
+    ],
+    "one": "Practise this one",
+    "list": "The objections at this door"
   }
 }

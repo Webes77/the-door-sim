@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { rebuild as pack, type Scenario } from "../../content/rebuildPack";
 import { asset, clean } from "../../content/text";
-import { classify, coachNote, optionsFor, reduce, signoff, skipRound, type Round, type RpState } from "../../engine/roleplay/engine";
+import { classify, coachNote, optionsFor, reduce, retry, signoff, skipRound, type Round, type RpState } from "../../engine/roleplay/engine";
 import type { Reaction } from "../../engine/types";
 import { hush, setVoiceDir, speak, unlock, warm } from "../sound";
 import { aiOn, classifyAI } from "./ai";
@@ -40,7 +40,7 @@ export type Edits = Record<string, string>;
 
 export type Level = 1 | 2 | 3;
 
-export function Brief({ rp, edits, level, setLevel, onBack, onGo }: { rp: Scenario; edits: Edits; level: Level; setLevel: (l: Level) => void; onBack: () => void; onGo: () => void }) {
+export function Brief({ rp, edits, level, setLevel, onBack, onGo, onOne }: { rp: Scenario; edits: Edits; level: Level; setLevel: (l: Level) => void; onBack: () => void; onGo: () => void; onOne: (round: number) => void }) {
   useEffect(() => { setVoiceDir(rp.voice); void warm(); }, [rp]);
   return (
     <main className="rr">
@@ -91,6 +91,20 @@ export function Brief({ rp, edits, level, setLevel, onBack, onGo }: { rp: Scenar
           <div className="rr-col">
             {rp.group !== "compliance" && (
               <>
+                <div className="rr-h"><h2>{rp.kinds.title}</h2></div>
+                <p className="rr-ev">{rp.kinds.lead}</p>
+                <div className="rr-kinds">
+                  {rp.kinds.items.map((k) => (
+                    <div key={k.name}><h3>{k.name}</h3>{k.examples.map((e) => <p key={e}>{clean(e)}</p>)}</div>
+                  ))}
+                </div>
+                <p className="rr-src">{pack.client.source}, {rp.kinds.src}</p>
+                <div className="rr-h"><h2>{rp.kinds.list}</h2></div>
+                <ul className="rr-ones">
+                  {rp.rounds.map((r, i) => r.objection && (
+                    <li key={r.id}><span><b>{r.kind}</b>{clean(r.objection)}</span><button className="rr-link" data-one={r.id} onClick={() => { unlock(); onOne(i); }}>{rp.kinds.one}</button></li>
+                  ))}
+                </ul>
                 <div className="rr-h"><h2>{rp.learn.title}</h2></div>
                 <p className="rr-ev">{rp.learn.lead}</p>
                 {rp.learn.items.map((it) => (
@@ -128,9 +142,40 @@ export function Door({ rp, name, level, edits, state, setState, onDone, onQuit }
   const [smart, setSmart] = useState(aiOn); // the AI has answered at least once on this site
   const [missed, setMissed] = useState(0); // answers in a row that were not understood
   const [own, setOwn] = useState(false); // a guided rep who chooses to say it their own way
+  const [pause, setPause] = useState<number | null>(null); // the objection that just closed the door, until the rep chooses what next
   // The lead-up: the conversation so far, one beat at a time. -1 means it is over (or this is a retry).
   const [beat, setBeat] = useState(state.single || !rp.leadup.length ? -1 : 0);
   const raise = () => theySay([rp.rounds[first].objection || rp.rounds[Math.max(first - 1, 0)].win], "hesitate");
+  // Each beat: a moment to take in the scene, the rep's line types out, a pause, then the homeowner answers.
+  const [typed, setTyped] = useState(0);
+  const [replied, setReplied] = useState(false);
+  const timers = useRef<number[]>([]);
+  const stopBeat = () => { timers.current.forEach((t) => { window.clearTimeout(t); window.clearInterval(t); }); timers.current = []; };
+  const youLine = beat >= 0 ? clean(rp.leadup[beat].you.replace("{name}", name)) : "";
+  const endLeadup = () => { stopBeat(); setBeat(-1); raise(); };
+  const answer = (b: number) => {
+    stopBeat();
+    const bt = rp.leadup[b];
+    setTyped(clean(bt.you.replace("{name}", name)).length); setReplied(true);
+    if (bt.they) { setReaction(bt.pose as Reaction); void speak([bt.they]); }
+    // The last line is the close. Nothing to wait for: the objection comes straight back.
+    else if (b + 1 >= rp.leadup.length) timers.current.push(window.setTimeout(endLeadup, 900));
+  };
+  useEffect(() => {
+    if (beat < 0) return;
+    const b = beat; const len = youLine.length;
+    setTyped(0); setReplied(false);
+    const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    timers.current.push(window.setTimeout(() => {
+      let n = 0;
+      const iv = window.setInterval(() => {
+        n = still ? len : n + 1; setTyped(n);
+        if (n >= len) { window.clearInterval(iv); timers.current.push(window.setTimeout(() => answer(b), 800)); }
+      }, 30);
+      timers.current.push(iv);
+    }, b === 0 ? 1400 : 500));
+    return stopBeat;
+  }, [beat]); // eslint-disable-line
   const rec = useRef<any>(null);
   const canListen = useRef(!!makeRecognition()).current;
   const at = Math.min(state.round, rp.rounds.length - 1);
@@ -150,7 +195,7 @@ export function Door({ rp, name, level, edits, state, setState, onDone, onQuit }
   useEffect(() => {
     setVoiceDir(rp.voice);
     // An objection with no words of its own follows straight on from the line before it.
-    if (beat >= 0) { setReaction((rp.leadup[0].pose as Reaction) ?? "open"); if (rp.leadup[0].they) void speak([rp.leadup[0].they]); } else raise();
+    if (beat >= 0) setReaction("open"); else raise();
     return hush;
   }, []); // eslint-disable-line
 
@@ -166,6 +211,8 @@ export function Door({ rp, name, level, edits, state, setState, onDone, onQuit }
     const said = next.log.at(-1)!;
     setMissed(said.unclear ? missed + 1 : 0);
     if (next.over) { theySay(said.lines, said.reaction, () => window.setTimeout(() => onDone(next), 900)); return; }
+    // A lost objection closes the door. The next objection is a fresh start, never the same conversation carrying on.
+    if (next.rounds[at].lost) { theySay(said.lines, said.reaction, () => setPause(at)); return; }
     const raise = next.round !== state.round ? rp.rounds[next.round].objection : "";
     theySay(said.lines, said.reaction, raise ? () => theySay([raise], "hesitate") : undefined);
   };
@@ -179,13 +226,25 @@ export function Door({ rp, name, level, edits, state, setState, onDone, onQuit }
     if (next.over) { onDone(next); return; }
     theySay([rp.rounds[next.round].objection || round.repeat], "hesitate");
   };
+  const resume = (again: boolean) => {
+    if (pause === null) return;
+    unlock(); hush(); setMissed(0); setHelp(false); setCaption("");
+    const to = again ? pause : state.round;
+    if (again) setState(retry(state, pause, rp, false));
+    setPause(null);
+    theySay([rp.rounds[to].objection || rp.rounds[to].repeat], "hesitate");
+  };
   const endHere = () => { hush(); const next = { ...state, over: true }; setState(next); onDone(next); };
   const typing = level > 1 || own;
   const choices = !busy && !state.over && ((level === 1 && !own) || missed >= 2) ? optionsFor(state, rp) : [];
 
   // After a miss: name the next step the rep has not used yet, with words the manual gives for it.
   const nudge = (() => {
-    if (missed < 1 || busy) return "";
+    if (busy) return "";
+    const labels = (lastSaid?.avoid ?? []).map((id) => rp.avoid.find((a) => a.id === id)?.label).filter(Boolean).join(", ");
+    if (lastSaid?.slip && lastSaid.round === at) return rp.levels.slip.replace("{what}", labels).replace("{line}", `"${clean(edits[round.id] ?? round.manual)}"`);
+    if (lastSaid && lastSaid.round === at && lastSaid.reply === rp.lines.same) return rp.levels.same.replace("{line}", `"${clean(rp.alts.groups.at(-1)?.lines[0] ?? round.manual)}"`);
+    if (missed < 1) return "";
     if (rp.group === "compliance" || round.genuine) return rp.levels.hintPlain;
     const r = state.rounds[at];
     const st = rp.steps.find((x) => (x.id === "reclose" ? r.closes.length === 0 : !r.done.includes(x.id)));
@@ -220,7 +279,7 @@ export function Door({ rp, name, level, edits, state, setState, onDone, onQuit }
       <div className="rr-doortop">
         <button onClick={onQuit}>Leave</button>
         {smart && <i className="rr-ai" title="Your words are understood by AI">AI listening</i>}
-        <span>{beat >= 0 ? rp.name : state.single ? "Again" : `${rp.group === "compliance" ? "Question" : "Objection"} ${at + 1} of ${total}`} · {round.kind}</span>
+        <span>{beat >= 0 ? rp.name : state.single ? "Again" : `${rp.group === "compliance" ? "Question" : "Objection"} ${(pause ?? at) + 1} of ${total}`} · {rp.rounds[pause ?? at].kind}</span>
       </div>
       <div className="rr-sheet">
         <div className="rr-log" aria-hidden="true">
@@ -229,15 +288,34 @@ export function Door({ rp, name, level, edits, state, setState, onDone, onQuit }
         {beat >= 0 ? (
           <div className="rr-lead-up">
             <p className="rr-who">{rp.leadupLabels.title} · {beat + 1} of {rp.leadup.length} · {rp.leadup[beat].stage}</p>
-            <p className="rr-yousaid"><b>You</b>{clean(rp.leadup[beat].you.replace("{name}", name))}<i>Module {rp.leadup[beat].src}</i></p>
-            {rp.leadup[beat].they && <p className="rr-cap">{rp.leadup[beat].they}</p>}
+            <p className="rr-yousaid"><b>You</b><span className="rr-type" aria-label={youLine}><span aria-hidden="true">{youLine.slice(0, typed)}</span>{typed < youLine.length && <em aria-hidden="true" />}<span className="rr-ghost" aria-hidden="true">{youLine.slice(typed)}</span></span><i>{rp.leadup[beat].cite ?? `Module ${rp.leadup[beat].src}`}</i></p>
+            <p className="rr-cap" aria-live="polite">{replied && rp.leadup[beat].they ? rp.leadup[beat].they : "\u00a0"}</p>
             <div className="rr-lead-foot">
               <button className="rr-btn teal" id="beat" onClick={() => {
                 unlock();
-                if (beat + 1 < rp.leadup.length) { const nx = rp.leadup[beat + 1]; setBeat(beat + 1); setReaction((nx.they ? nx.pose : rp.leadup[beat].pose) as Reaction); if (nx.they) void speak([nx.they]); else hush(); }
-                else { setBeat(-1); raise(); }
+                // A tap while the line is still typing finishes this beat. A tap after the answer moves on.
+                if (!replied) answer(beat);
+                else if (beat + 1 < rp.leadup.length) { hush(); setBeat(beat + 1); }
+                else endLeadup();
               }}>{beat + 1 < rp.leadup.length ? rp.leadupLabels.next : rp.leadupLabels.last} <span aria-hidden="true">→</span></button>
-              <button className="rr-link" id="skip" onClick={() => { unlock(); setBeat(-1); raise(); }}>{rp.leadupLabels.skip}</button>
+              <button className="rr-link" id="skip" onClick={() => { unlock(); hush(); endLeadup(); }}>{rp.leadupLabels.skip}</button>
+            </div>
+          </div>
+        ) : pause !== null ? (
+          <div className="rr-pause" id="pause">
+            <p className="rr-who">{rp.levels.kind} · {rp.rounds[pause].kind}</p>
+            <p className="rr-cap">{rp.pause.title}</p>
+            <p className="rr-scene">{rp.pause.lead}</p>
+            <div className="rr-help">
+              <p className="rr-label">{rp.pause.what}</p>
+              <p>{[...new Set(state.log.filter((l) => l.round === pause).flatMap((l) => l.avoid))].map((id) => rp.avoid.find((a) => a.id === id)?.label).filter(Boolean).join(". ") || rp.pause.timeout}</p>
+              <p className="rr-label">{rp.pause.manual}, module {rp.rounds[pause].source}</p>
+              <p>{clean(edits[rp.rounds[pause].id] ?? rp.rounds[pause].manual)}</p>
+            </div>
+            <div className="rr-lead-foot">
+              <button className="rr-btn teal" id="again" onClick={() => resume(true)}>{rp.pause.again}</button>
+              <button className="rr-link" id="nextobj" onClick={() => resume(false)}>{rp.pause.next}: {round.kind}</button>
+              <button className="rr-link" onClick={endHere}>{rp.pause.end}</button>
             </div>
           </div>
         ) : (<>
@@ -251,7 +329,7 @@ export function Door({ rp, name, level, edits, state, setState, onDone, onQuit }
             })}
           </ol>
         )}
-        <p className="rr-who">{rp.who}</p>
+        <p className="rr-who">{rp.who}{round.objection && <span className="rr-kind">{rp.group === "compliance" ? rp.levels.kindQ : rp.levels.kind} · {round.kind}</span>}</p>
         <p className="rr-cap" aria-live="polite">{caption || "…"}</p>
         {lastSaid && !busy && <p className="rr-you">You: {lastSaid.text}</p>}
         {state.log.length === 0 && <p className="rr-scene">{rp.scene}</p>}

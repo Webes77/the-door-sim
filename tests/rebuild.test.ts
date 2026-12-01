@@ -34,6 +34,16 @@ describe("Rebuild Relief day four role play", () => {
     expect(r.avoided.map((a) => a.label)).toEqual(expect.arrayContaining(["Correcting the homeowner", "Explaining insurance or premiums"]));
     expect(r.signed).toBe(false);
   });
+  it("lets one slip in technique go with the objection repeated, and closes the door on a second or on a hard one", () => {
+    const one = run(["No worries, I can come back at four o'clock."]);
+    expect(one.rounds[0].lost).toBe(false);
+    expect(one.round).toBe(0);
+    expect(one.log[0].slip).toBe(true);
+    expect(one.log[0].reply).toBe(rp.rounds[0].repeat);
+    expect(run(["No worries, I can come back at four o'clock.", manual[0]]).rounds[0].won).toBe(true);
+    expect(run(["No worries, I can come back at four o'clock.", "So, is that something you'd be interested in?"]).rounds[0].lost).toBe(true);
+    expect(run(["Our fee is ten percent of the claim."]).rounds[0].lost).toBe(true);
+  });
   it("pushes back when the rep repeats the close that drew the objection", () => {
     expect(run(["Fair enough. So which day suits you best?"]).log[0].reply).toBe(rp.lines.same);
   });
