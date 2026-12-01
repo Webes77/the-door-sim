@@ -183,6 +183,15 @@ Updated at the end of every session.
     - Ten new recordings (five per homeowner). 76 tests and six headless runs pass.
     - Left out on purpose: every line on the held-back list in `docs/plan.md` section 5, including the premium rebuttal, the "five to seven years" lines and the insurer comparisons.
 
+30. 1 December 2026, James said the pitch still read as style over substance: the hailstone line made no sense without the booklet, there was no rapport, "setting time aside" did not fit the partner objection, and every stage should offer a few ways to say it inside the framework. He asked for every script in the Field Manual to be read first. Read: B1 to B8, B11 to B15, B17 to B19, B23, A9, A16, A18, A20. Done on `claude/rebuild-day-one` and redeployed:
+    - The lead-up is a ten-beat door conversation in the framework's order (introduction, qualification, presentation, close), with a strip showing the stage. It opens with the introduction agreed on 3 November plus "How has your day been?", then the pre-emptive strike (B2), why you are here and the hailstone question (Rhys), two qualifying questions (B3), the problem and how we help (Rhys, B5), "would you want to know" (B6) and the close (B8).
+    - Eight of the ten beats offer two ways to say the line, each cited. The homeowner's answer is the same either way.
+    - Each beat shows why the line is there, quoted from the Field Manual, and the last two exchanges stay on screen so it reads as a conversation.
+    - Guided answers were refitted to each objection. The partner objection now uses the Field Manual's question (A20) or a label (A16). Guided reps get four answers at every step: two that work and two the manual rules out.
+    - After each answer a line names the moves the rep just made.
+    - A re-close is now compared with the first request, as module 4.1 words it, not with the close used on the objection before.
+    - Eight more recordings. 76 tests and six headless runs pass.
+
 ## Known issues
 
 Rebuild Relief concept:

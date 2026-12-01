@@ -500,7 +500,7 @@
           "options": [
             [
               {
-                "text": "Fair enough. Do you mind if I ask a question? Setting time aside, does what we do make sense to you?",
+                "text": "I hear what you're saying. Let me ask you: does what we do actually make sense to you? Do you like the idea?",
                 "ok": true
               },
               {
@@ -510,6 +510,10 @@
               {
                 "text": "So, is that something you'd be interested in?",
                 "ok": false
+              },
+              {
+                "text": "Of course. It seems like something is holding you back.",
+                "ok": true
               }
             ],
             [
@@ -526,7 +530,7 @@
                 "ok": false
               },
               {
-                "text": "I hear what you're saying. Would it be a terrible idea to at least have it checked?",
+                "text": "Would it be a terrible idea to at least have it checked?",
                 "ok": true
               }
             ]
@@ -599,7 +603,25 @@
                 "ok": false
               },
               {
-                "text": "Fair enough. Would it be unreasonable for us to do one more check? Guys are in the area anyway. What's the worst that could happen?",
+                "text": "Fair enough. Have you thought about what would happen if you don't get it checked?",
+                "ok": true
+              }
+            ],
+            [
+              {
+                "text": "Would it be unreasonable for us to do one more check? Guys are in the area anyway. What's the worst that could happen?",
+                "ok": true
+              },
+              {
+                "text": "That's not true. There's damage all over this street.",
+                "ok": false
+              },
+              {
+                "text": "No worries, I'll come back later then.",
+                "ok": false
+              },
+              {
+                "text": "Is it ridiculous to think your roof might have been affected?",
                 "ok": true
               }
             ]
@@ -658,6 +680,24 @@
             "src": "Rebuild Ready field week manual, module 4.2"
           },
           "options": [
+            [
+              {
+                "text": "Fair question, and it's exactly what our case manager goes through with you. My job today is to find out if there's any damage up there.",
+                "ok": true
+              },
+              {
+                "text": "That's not true. Your premiums go up every year anyway.",
+                "ok": false
+              },
+              {
+                "text": "Your premiums won't go up for a storm claim.",
+                "ok": false
+              },
+              {
+                "text": "I hear what you're saying. Let me ask you a question: does what we do make sense to you? Do you like the idea?",
+                "ok": true
+              }
+            ],
             [
               {
                 "text": "Fair question, and it's exactly what our case manager goes through with you. My job today is to find out if there's any damage up there.",
@@ -742,57 +782,172 @@
       "record": "10 Handling the first objection",
       "leadup": [
         {
-          "you": "Hey, my name's {name}. I'm from Rebuild Relief. We've just done a few inspections in the area for the hail storm. Just out of curiosity, have you had anyone independent and professionally trained to check your roof?",
-          "src": "1.2",
-          "cite": "Rhys's opening, team call, 1 December 2026",
           "stage": "The introduction",
-          "they": "No, not since the storm.",
+          "you": "Hi, my name is {name}. I'm here on behalf of Rebuild Relief. How has your day been?",
+          "src": "",
+          "cite": "Training introduction, agreed 3 November 2026",
+          "they": "Yeah, good thanks.",
           "pose": "open",
-          "review": "pending"
+          "why": "Four seconds. Three things. WHO, WHAT, WHY. In that order, every time.",
+          "whySrc": "Field Manual B1",
+          "review": "pending",
+          "phase": "Introduction",
+          "alt": [
+            {
+              "you": "Hey, how are you going? {name} here from Rebuild Relief.",
+              "cite": "Field Manual B6"
+            }
+          ]
         },
         {
-          "you": "Before I go any further, may I ask whether you're the owner of the property?",
-          "src": "2.1",
-          "stage": "Qualifying",
-          "they": "Yes, it's ours. And we were insured when the storm came through.",
-          "pose": "open"
+          "stage": "The pre-emptive strike",
+          "you": "Look, I know you've probably had a few companies knock lately, so I'll keep it quick.",
+          "src": "",
+          "cite": "Field Manual B2",
+          "they": "Yeah, a couple.",
+          "pose": "open",
+          "why": "Name the objection before they raise it. You take the sting out of it and signal that you have nothing to hide.",
+          "whySrc": "Field Manual B2",
+          "review": "pending",
+          "phase": "Introduction",
+          "alt": [
+            {
+              "you": "I know you've probably had a few companies come through lately. Let me tell you why I'm still here.",
+              "cite": "Field Manual B13"
+            }
+          ]
         },
         {
-          "you": "Were you home at the time of the hail storm? Were the hailstones a bit bigger than that?",
-          "src": "3.1",
-          "cite": "Rhys's pitch, team call, 1 December 2026",
-          "stage": "The question",
-          "note": "You open the booklet at the photo of the hailstones.",
+          "stage": "Why you are here",
+          "you": "Now the reason I'm in your area today is we've just done a few roof inspections off that hail storm. Just out of curiosity, were you home at the time of the hail storm?",
+          "src": "",
+          "cite": "Training introduction, agreed 3 November 2026, and Rhys, team call, 1 December 2026",
+          "they": "We were, yeah. It was loud.",
+          "pose": "open",
+          "why": "The WHY is what earns you the next ten seconds.",
+          "whySrc": "Field Manual B1",
+          "review": "pending",
+          "phase": "Introduction",
+          "alt": [
+            {
+              "you": "We're just in the area, done a few hail inspections on the roofs. Were you home at the time of the hail storm?",
+              "cite": "Rhys, team call, 1 December 2026"
+            }
+          ]
+        },
+        {
+          "stage": "Rapport",
+          "you": "Did you see the hailstones? I've heard they were this big.",
+          "src": "",
+          "cite": "Rhys, team call, 1 December 2026",
           "they": "Oh, we had some big ones.",
           "pose": "lean",
-          "review": "pending"
+          "why": "Real reciprocity in a D2D context is acting like a professional and asking good questions.",
+          "whySrc": "Field Manual A9",
+          "review": "pending",
+          "phase": "Introduction"
         },
         {
-          "you": "As you can imagine, hailstones like that cause dents like this on the sheets. The challenge here is most people believe their roof looks fine. Those dents lap the sheets, which cause water leaks. Those dents on the sheets can cause rust. Just out of curiosity, have you got solar?",
-          "src": "3.1",
-          "cite": "Rhys's pitch, team call, 1 December 2026",
+          "stage": "Qualifying",
+          "you": "Are you the homeowner?",
+          "src": "",
+          "cite": "Field Manual B3",
+          "they": "Yes, it's ours. And we were insured when the storm came through.",
+          "pose": "open",
+          "why": "You are sifting, not selling, yet.",
+          "whySrc": "Field Manual B3",
+          "review": "pending",
+          "phase": "Qualification",
+          "alt": [
+            {
+              "you": "Before I go any further, may I ask whether you're the owner of the property?",
+              "cite": "Module 2.1"
+            }
+          ]
+        },
+        {
+          "stage": "Qualifying",
+          "you": "Have you had your roof inspected since the storms?",
+          "src": "",
+          "cite": "Field Manual B3",
+          "they": "No, not since the storm.",
+          "pose": "open",
+          "why": "Genuine curiosity tone. Warm, conversational. Not interrogating, gathering.",
+          "whySrc": "Field Manual B5",
+          "review": "pending",
+          "phase": "Qualification",
+          "alt": [
+            {
+              "you": "Just out of curiosity, have you had anyone independent and professionally trained to check your roof?",
+              "cite": "Rhys, team call, 1 December 2026"
+            }
+          ]
+        },
+        {
           "stage": "The problem",
+          "you": "As you can imagine, hailstones like that cause dents on the sheets. The challenge here is most people believe their roof looks fine. Those dents lap the sheets, which cause water leaks. Those dents on the sheets can cause rust. Just out of curiosity, have you got solar?",
+          "src": "",
+          "cite": "Rhys, team call, 1 December 2026",
           "they": "Yeah, we've got solar.",
           "pose": "open",
-          "review": "pending"
+          "why": "Prospects believe what they conclude, not what they're told.",
+          "whySrc": "Field Manual A18",
+          "review": "pending",
+          "phase": "Presentation",
+          "alt": [
+            {
+              "you": "The tricky thing with storm damage is most of it isn't visible from the ground. It's in the seams, under the ridge, spots you'd only find if you knew exactly where to look. Just out of curiosity, have you got solar?",
+              "cite": "Field Manual B6, and Rhys, team call, 1 December 2026"
+            }
+          ]
         },
         {
-          "you": "If the hail is hitting the roof like that, imagine what it's done to your solar panels. Look how we help. Step one, we offer a free roof inspection, no obligation. Our guys jump on the roof, chalk it all out, and they'll show you the photos. Step two, if you have damage, we can submit the insurance claim on your behalf. We go all the way from finding the damage until the last screw goes in the roof.",
-          "src": "3.1",
-          "cite": "Rhys's pitch, team call, 1 December 2026, and Field Manual B5",
           "stage": "How we help",
+          "you": "If the hail is hitting the roof like that, imagine what it's done to your solar panels. Look how we help. Step one, we offer a free roof inspection, no obligation. Our guys jump on the roof, chalk it all out, and they'll show you the photos. Step two, if you have damage, we can submit the insurance claim on your behalf. We go all the way from finding the damage until the last screw goes in the roof.",
+          "src": "",
+          "cite": "Rhys, team call, 1 December 2026, and Field Manual B5",
           "they": "Right. That's thorough.",
           "pose": "lean",
-          "review": "pending"
+          "why": "Under a minute. Explainable to a Year 6 kid. No jargon.",
+          "whySrc": "Field Manual B5",
+          "review": "pending",
+          "phase": "Presentation",
+          "alt": [
+            {
+              "you": "What we do is a bit different to most. If your roof has storm damage, we handle the entire process for you. The inspection, the paperwork, dealing with the insurer, the whole lot. You don't have to make a single phone call.",
+              "cite": "Field Manual B8"
+            }
+          ]
         },
         {
-          "you": "We're working through the area this week. What's the best day to get someone out to you?",
-          "src": "3.2",
-          "cite": "Field Manual B8",
+          "stage": "Would you want to know",
+          "you": "Can I ask: if there was something up there, would you want to know about it?",
+          "src": "",
+          "cite": "Field Manual B6",
+          "they": "I suppose I would, yeah.",
+          "pose": "lean",
+          "why": "A statement creates resistance. A question creates reflection.",
+          "whySrc": "Field Manual A18",
+          "review": "pending",
+          "phase": "Presentation",
+          "alt": [
+            {
+              "you": "It's like a skin check. You're not expecting bad news, but you'd rather know.",
+              "cite": "Field Manual B17"
+            }
+          ]
+        },
+        {
           "stage": "The close",
+          "you": "We're working through the area this week. What's the best day to get someone out to you?",
+          "src": "",
+          "cite": "Field Manual B8",
           "they": "",
           "pose": "hesitate",
-          "review": "pending"
+          "why": "Calm and certain. Not rushed, not loud. You are not asking permission. You are confirming next steps.",
+          "whySrc": "Field Manual B5",
+          "review": "pending",
+          "phase": "Close"
         }
       ]
     },
@@ -1094,57 +1249,172 @@
       "record": "10 Handling the first objection",
       "leadup": [
         {
-          "you": "Hey, my name's {name}. I'm from Rebuild Relief. We've just done a few inspections in the area for the hail storm. Just out of curiosity, have you had anyone independent and professionally trained to check your roof?",
-          "src": "1.2",
-          "cite": "Rhys's opening, team call, 1 December 2026",
           "stage": "The introduction",
-          "they": "Nah. Haven't had anyone up there.",
+          "you": "Hi, my name is {name}. I'm here on behalf of Rebuild Relief. How has your day been?",
+          "src": "",
+          "cite": "Training introduction, agreed 3 November 2026",
+          "they": "Yeah, not bad, mate.",
           "pose": "open",
-          "review": "pending"
+          "why": "Four seconds. Three things. WHO, WHAT, WHY. In that order, every time.",
+          "whySrc": "Field Manual B1",
+          "review": "pending",
+          "phase": "Introduction",
+          "alt": [
+            {
+              "you": "Hey, how are you going? {name} here from Rebuild Relief.",
+              "cite": "Field Manual B6"
+            }
+          ]
         },
         {
-          "you": "Before I go any further, may I ask whether you're the owner of the property?",
-          "src": "2.1",
-          "stage": "Qualifying",
-          "they": "Yeah, I own it. Insured, yeah.",
-          "pose": "open"
+          "stage": "The pre-emptive strike",
+          "you": "Look, I know you've probably had a few companies knock lately, so I'll keep it quick.",
+          "src": "",
+          "cite": "Field Manual B2",
+          "they": "Yeah, a few.",
+          "pose": "open",
+          "why": "Name the objection before they raise it. You take the sting out of it and signal that you have nothing to hide.",
+          "whySrc": "Field Manual B2",
+          "review": "pending",
+          "phase": "Introduction",
+          "alt": [
+            {
+              "you": "I know you've probably had a few companies come through lately. Let me tell you why I'm still here.",
+              "cite": "Field Manual B13"
+            }
+          ]
         },
         {
-          "you": "Were you home at the time of the hail storm? Were the hailstones a bit bigger than that?",
-          "src": "3.1",
-          "cite": "Rhys's pitch, team call, 1 December 2026",
-          "stage": "The question",
-          "note": "You open the booklet at the photo of the hailstones.",
+          "stage": "Why you are here",
+          "you": "Now the reason I'm in your area today is we've just done a few roof inspections off that hail storm. Just out of curiosity, were you home at the time of the hail storm?",
+          "src": "",
+          "cite": "Training introduction, agreed 3 November 2026, and Rhys, team call, 1 December 2026",
+          "they": "Yeah, I was home. Bloody loud.",
+          "pose": "open",
+          "why": "The WHY is what earns you the next ten seconds.",
+          "whySrc": "Field Manual B1",
+          "review": "pending",
+          "phase": "Introduction",
+          "alt": [
+            {
+              "you": "We're just in the area, done a few hail inspections on the roofs. Were you home at the time of the hail storm?",
+              "cite": "Rhys, team call, 1 December 2026"
+            }
+          ]
+        },
+        {
+          "stage": "Rapport",
+          "you": "Did you see the hailstones? I've heard they were this big.",
+          "src": "",
+          "cite": "Rhys, team call, 1 December 2026",
           "they": "Yeah, some big ones.",
           "pose": "lean",
-          "review": "pending"
+          "why": "Real reciprocity in a D2D context is acting like a professional and asking good questions.",
+          "whySrc": "Field Manual A9",
+          "review": "pending",
+          "phase": "Introduction"
         },
         {
-          "you": "As you can imagine, hailstones like that cause dents like this on the sheets. The challenge here is most people believe their roof looks fine. Those dents lap the sheets, which cause water leaks. Those dents on the sheets can cause rust. Just out of curiosity, have you got solar?",
-          "src": "3.1",
-          "cite": "Rhys's pitch, team call, 1 December 2026",
+          "stage": "Qualifying",
+          "you": "Are you the homeowner?",
+          "src": "",
+          "cite": "Field Manual B3",
+          "they": "Yeah, I own it. Insured, yeah.",
+          "pose": "open",
+          "why": "You are sifting, not selling, yet.",
+          "whySrc": "Field Manual B3",
+          "review": "pending",
+          "phase": "Qualification",
+          "alt": [
+            {
+              "you": "Before I go any further, may I ask whether you're the owner of the property?",
+              "cite": "Module 2.1"
+            }
+          ]
+        },
+        {
+          "stage": "Qualifying",
+          "you": "Have you had your roof inspected since the storms?",
+          "src": "",
+          "cite": "Field Manual B3",
+          "they": "Nah. Haven't had anyone up there.",
+          "pose": "open",
+          "why": "Genuine curiosity tone. Warm, conversational. Not interrogating, gathering.",
+          "whySrc": "Field Manual B5",
+          "review": "pending",
+          "phase": "Qualification",
+          "alt": [
+            {
+              "you": "Just out of curiosity, have you had anyone independent and professionally trained to check your roof?",
+              "cite": "Rhys, team call, 1 December 2026"
+            }
+          ]
+        },
+        {
           "stage": "The problem",
+          "you": "As you can imagine, hailstones like that cause dents on the sheets. The challenge here is most people believe their roof looks fine. Those dents lap the sheets, which cause water leaks. Those dents on the sheets can cause rust. Just out of curiosity, have you got solar?",
+          "src": "",
+          "cite": "Rhys, team call, 1 December 2026",
           "they": "Yeah, got solar.",
           "pose": "open",
-          "review": "pending"
+          "why": "Prospects believe what they conclude, not what they're told.",
+          "whySrc": "Field Manual A18",
+          "review": "pending",
+          "phase": "Presentation",
+          "alt": [
+            {
+              "you": "The tricky thing with storm damage is most of it isn't visible from the ground. It's in the seams, under the ridge, spots you'd only find if you knew exactly where to look. Just out of curiosity, have you got solar?",
+              "cite": "Field Manual B6, and Rhys, team call, 1 December 2026"
+            }
+          ]
         },
         {
-          "you": "If the hail is hitting the roof like that, imagine what it's done to your solar panels. Look how we help. Step one, we offer a free roof inspection, no obligation. Our guys jump on the roof, chalk it all out, and they'll show you the photos. Step two, if you have damage, we can submit the insurance claim on your behalf. We go all the way from finding the damage until the last screw goes in the roof.",
-          "src": "3.1",
-          "cite": "Rhys's pitch, team call, 1 December 2026, and Field Manual B5",
           "stage": "How we help",
+          "you": "If the hail is hitting the roof like that, imagine what it's done to your solar panels. Look how we help. Step one, we offer a free roof inspection, no obligation. Our guys jump on the roof, chalk it all out, and they'll show you the photos. Step two, if you have damage, we can submit the insurance claim on your behalf. We go all the way from finding the damage until the last screw goes in the roof.",
+          "src": "",
+          "cite": "Rhys, team call, 1 December 2026, and Field Manual B5",
           "they": "Fair enough.",
           "pose": "sceptical",
-          "review": "pending"
+          "why": "Under a minute. Explainable to a Year 6 kid. No jargon.",
+          "whySrc": "Field Manual B5",
+          "review": "pending",
+          "phase": "Presentation",
+          "alt": [
+            {
+              "you": "What we do is a bit different to most. If your roof has storm damage, we handle the entire process for you. The inspection, the paperwork, dealing with the insurer, the whole lot. You don't have to make a single phone call.",
+              "cite": "Field Manual B8"
+            }
+          ]
         },
         {
-          "you": "We're working through the area this week. What's the best day to get someone out to you?",
-          "src": "3.2",
-          "cite": "Field Manual B8",
+          "stage": "Would you want to know",
+          "you": "Can I ask: if there was something up there, would you want to know about it?",
+          "src": "",
+          "cite": "Field Manual B6",
+          "they": "Yeah, I guess so.",
+          "pose": "lean",
+          "why": "A statement creates resistance. A question creates reflection.",
+          "whySrc": "Field Manual A18",
+          "review": "pending",
+          "phase": "Presentation",
+          "alt": [
+            {
+              "you": "It's like a skin check. You're not expecting bad news, but you'd rather know.",
+              "cite": "Field Manual B17"
+            }
+          ]
+        },
+        {
           "stage": "The close",
+          "you": "We're working through the area this week. What's the best day to get someone out to you?",
+          "src": "",
+          "cite": "Field Manual B8",
           "they": "",
           "pose": "hesitate",
-          "review": "pending"
+          "why": "Calm and certain. Not rushed, not loud. You are not asking permission. You are confirming next steps.",
+          "whySrc": "Field Manual B5",
+          "review": "pending",
+          "phase": "Close"
         }
       ]
     },
@@ -1364,29 +1634,70 @@
       },
       "leadup": [
         {
-          "you": "Hey, my name's {name}. I'm from Rebuild Relief. We've just done a few inspections in the area for the hail storm. Just out of curiosity, have you had anyone independent and professionally trained to check your roof?",
-          "src": "1.2",
-          "cite": "Rhys's opening, team call, 1 December 2026",
           "stage": "The introduction",
-          "they": "No, not since the storm.",
+          "you": "Hi, my name is {name}. I'm here on behalf of Rebuild Relief. How has your day been?",
+          "src": "",
+          "cite": "Training introduction, agreed 3 November 2026",
+          "they": "Yeah, good thanks.",
           "pose": "open",
-          "review": "pending"
+          "why": "Four seconds. Three things. WHO, WHAT, WHY. In that order, every time.",
+          "whySrc": "Field Manual B1",
+          "review": "pending",
+          "phase": "Introduction",
+          "alt": [
+            {
+              "you": "Hey, how are you going? {name} here from Rebuild Relief.",
+              "cite": "Field Manual B6"
+            }
+          ]
         },
         {
-          "you": "Before I go any further, may I ask whether you're the owner of the property?",
-          "src": "2.1",
+          "stage": "The pre-emptive strike",
+          "you": "Look, I know you've probably had a few companies knock lately, so I'll keep it quick.",
+          "src": "",
+          "cite": "Field Manual B2",
+          "they": "Yeah, a couple.",
+          "pose": "open",
+          "why": "Name the objection before they raise it. You take the sting out of it and signal that you have nothing to hide.",
+          "whySrc": "Field Manual B2",
+          "review": "pending",
+          "phase": "Introduction",
+          "alt": [
+            {
+              "you": "I know you've probably had a few companies come through lately. Let me tell you why I'm still here.",
+              "cite": "Field Manual B13"
+            }
+          ]
+        },
+        {
           "stage": "Qualifying",
+          "you": "Are you the homeowner?",
+          "src": "",
+          "cite": "Field Manual B3",
           "they": "Yes, it's ours. And we were insured when the storm came through.",
-          "pose": "open"
+          "pose": "open",
+          "why": "You are sifting, not selling, yet.",
+          "whySrc": "Field Manual B3",
+          "review": "pending",
+          "phase": "Qualification",
+          "alt": [
+            {
+              "you": "Before I go any further, may I ask whether you're the owner of the property?",
+              "cite": "Module 2.1"
+            }
+          ]
         },
         {
-          "you": "We're working through the area this week. What's the best day to get someone out to you?",
-          "src": "3.2",
-          "cite": "Field Manual B8",
           "stage": "The close",
+          "you": "We're working through the area this week. What's the best day to get someone out to you?",
+          "src": "",
+          "cite": "Field Manual B8",
           "they": "Thursday afternoon, I suppose.",
           "pose": "happy",
-          "review": "pending"
+          "why": "Calm and certain. Not rushed, not loud. You are not asking permission. You are confirming next steps.",
+          "whySrc": "Field Manual B5",
+          "review": "pending",
+          "phase": "Close"
         }
       ]
     }
@@ -1452,9 +1763,10 @@
       {
         "step": "Ask a question",
         "lines": [
+          "Let me ask you: does what we do actually make sense to you? Do you like the idea?",
           "Do you mind if I ask you a question? Setting time aside, does what we do make sense to you?"
         ],
-        "src": "module 4.1"
+        "src": "Field Manual A20 and module 4.1"
       },
       {
         "step": "Feel, felt, found",
@@ -1468,9 +1780,11 @@
         "lines": [
           "Would this afternoon or tomorrow morning suit you better?",
           "Would you be against having an inspector take a look at your roof?",
-          "Worst case, the inspector finds no damage and you know your roof is in good condition. Would you be against having someone take a look?"
+          "Worst case, the inspector finds no damage and you know your roof is in good condition. Would you be against having someone take a look?",
+          "Would it be a terrible idea to at least have it checked?",
+          "Would you be against having a free inspection just to rule it out?"
         ],
-        "src": "modules 3.2 and 4.1"
+        "src": "modules 3.2 and 4.1, Field Manual B11"
       }
     ],
     "more": "Other ways the Field Manual gives you"
@@ -1481,7 +1795,10 @@
     "skip": "Skip to the objection",
     "last": "Hear the answer",
     "move": "Your move",
-    "review": "pending"
+    "review": "pending",
+    "why": "Why",
+    "sofar": "The conversation so far",
+    "ways": "Two ways to say it. Both work. Pick one."
   },
   "levels": {
     "review": "pending",
@@ -1491,7 +1808,7 @@
         "n": 1,
         "name": "Guided",
         "who": "New rep",
-        "p": "Answers to choose from at every step. More than one can work."
+        "p": "Four answers to choose from at every step. Two work, two the manual rules out."
       },
       {
         "n": 2,
@@ -1516,7 +1833,8 @@
     "slip": "That cooled it: {what}. The manual rules that out. Try the manual's response: {line}",
     "same": "That was the same kind of close as your first ask. Ask again a different way. For example: {line}",
     "kind": "Kind of objection",
-    "kindQ": "Kind of question"
+    "kindQ": "Kind of question",
+    "did": "What you just did"
   },
   "pause": {
     "review": "pending",
@@ -1563,5 +1881,16 @@
     ],
     "one": "Practise this one",
     "list": "The objections at this door"
+  },
+  "phases": {
+    "review": "pending",
+    "items": [
+      "Introduction",
+      "Qualification",
+      "Presentation",
+      "Close",
+      "Objection handling"
+    ],
+    "src": "Field Manual A3"
   }
 }

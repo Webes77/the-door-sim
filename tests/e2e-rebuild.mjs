@@ -62,7 +62,8 @@ async function run(w, h, scen, lines, want, shots, guided = false) {
   // The lead-up: step through the conversation so far, then the first objection arrives.
   await page.getByText("So far at this door").waitFor({ timeout: 10000 });
   await shot("leadup", false);
-  while (await page.locator("#beat").count()) await page.locator("#beat").click();
+  // Some stages offer two ways to say the line. Take the first, then step on.
+  while (await page.locator("#beat, #ways button").count()) { if (await page.locator("#ways button").count()) await page.locator("#ways button").first().click(); else await page.locator("#beat").click(); }
   for (const [i, line] of lines.entries()) {
     if (guided) {
       // Guided level: tap the answer. No typing.
@@ -121,7 +122,7 @@ async function run(w, h, scen, lines, want, shots, guided = false) {
   console.log("ok", scen, want, `${w}x${h}`);
   await page.close();
 }
-const ask = "Fair enough. Do you mind if I ask a question? Setting time aside, does what we do make sense to you?";
+const ask = "I hear what you're saying. Let me ask you: does what we do actually make sense to you? Do you like the idea?";
 await run(390, 844, "first-no", [ask, one[0], one[1], one[2]], "Signed off", true, true);
 await run(1440, 900, "first-no", [ask, one[0], one[1], one[2]], "Signed off", true);
 await run(1440, 900, "genuine-no", [two[0], two[1], two[2], "Would you be against a second look anyway?"], "Not yet", true);

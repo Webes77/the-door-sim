@@ -78,7 +78,8 @@ export function reduce(state: RpState, text: string, heard: { ids: string[]; avo
     r.lost = true; say(rp.lines.avoid, "folded", { left: true }); s.over = true; return s;
   }
 
-  const different = closes.some((m) => m !== s.lastClose);
+  // The manual's rule: a different close from the first request. Each objection is practised on its own, so the first request is the one to beat.
+  const different = closes.some((m) => m !== rp.firstClose);
   const has = (need: string) => (need === "reclose" ? different : need === "ack" ? r.ack : r.done.includes(need));
   if (def.need.every(has)) {
     r.won = true;

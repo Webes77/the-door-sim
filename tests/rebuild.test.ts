@@ -167,7 +167,7 @@ describe("Rebuild Relief role play: levels and ways out", () => {
   it("wins every objection for a guided rep who picks the Field Manual's other way", () => {
     for (const sc of pack.scenarios) {
       let s = start(sc);
-      for (let n = 0; n < 12 && !s.over; n++) { const pick = optionsFor(s, sc).filter((o) => o.ok).at(-1)!; s = reduce(s, pick.text, classify(pick.text, sc), sc); }
+      for (let n = 0; n < 12 && !s.over; n++) { const lasts = sc.rounds[s.round].options.map((st) => st.filter((o) => o.ok).at(-1)!.text); const pick = optionsFor(s, sc).find((o) => lasts.includes(o.text))!; s = reduce(s, pick.text, classify(pick.text, sc), sc); }
       expect(s.over, sc.id).toBe(true);
       expect(s.rounds.every((r) => r.won), sc.id).toBe(true);
     }
@@ -183,7 +183,7 @@ describe("Rebuild Relief role play: levels and ways out", () => {
   it("signs off a guided rep who picks the working answer every time", () => {
     for (const sc of pack.scenarios) {
       let s = start(sc);
-      for (let n = 0; n < 12 && !s.over; n++) { const pick = optionsFor(s, sc).find((o) => o.ok)!; s = reduce(s, pick.text, classify(pick.text, sc), sc); }
+      for (let n = 0; n < 12 && !s.over; n++) { const firsts = sc.rounds[s.round].options.map((st) => st.find((o) => o.ok)!.text); const pick = optionsFor(s, sc).find((o) => firsts.includes(o.text))!; s = reduce(s, pick.text, classify(pick.text, sc), sc); }
       expect(s.over, sc.id).toBe(true);
       expect(signoff(s, sc).signed, sc.id).toBe(true);
     }
