@@ -51,6 +51,12 @@ async function run(w, h, scen, lines, want, shots, guided = false) {
   await page.locator(".rr-pick button").first().click();
   await page.locator(".rr-pick p .rr-tag").first().waitFor({ timeout: 5000 });
   await shot("prep"); await wide("area prep");
+  // The leaderboard: sample reps, the rep's own row, levels and the field pass.
+  await page.getByRole("button", { name: "Leaderboard", exact: true }).click();
+  await page.locator("#board .rr-board tr.me").waitFor({ timeout: 5000 });
+  if (!(await page.locator("#fieldpass").count())) fail("the leaderboard has no field pass");
+  if (!(await page.getByText("Sample figures").count())) fail("the leaderboard does not say its figures are samples");
+  await shot("board"); await wide("leaderboard");
   // The owner can change the manual's wording and the training shows the new words.
   if (await page.getByRole("button", { name: "Update training", exact: true }).count()) fail("a rep can see the page that edits the training");
   await page.getByRole("radio", { name: "Owner view" }).click();

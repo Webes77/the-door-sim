@@ -205,6 +205,14 @@ Updated at the end of every session.
     - From the call (read in full): Eric asked whether "not first on the scene" and social media negativity are covered. Travis said the tool would be very valuable in a new rep's first week in the office, before the field. Rhys is to see it on next week's call and approve the build, which James would bill in hours. James raised leaderboards and a pass that must be completed before a rep goes into the field. A new general manager starts on 14 December.
     - 78 tests and six headless runs pass.
 
+33. 1 December 2026, James asked for the items from the call to be added: leaderboard mockups, levels, and a champion or records placeholder (engagements signed, revenue). Done on `claude/rebuild-day-one` and redeployed:
+    - New page, "Leaderboard" (`src/ui/rebuild/Board.tsx`, `board.json`): champion of the month, this week's board with the rep's own live row, best week ever, field records, champions. All sample figures, labelled on screen, reps as Rep A to Rep E. The revenue record shows "From your figures": no dollar figure is invented.
+    - Three rep levels, Crawl, Walk and Run, in Travis's words from the call. They are worked out from what the rep has signed off and at which help level.
+    - Field pass: four items that must be complete before a rep's first day out (declaration, spoken compliance check, every objection role play at Level 3, area prep). On the dashboard and the leaderboard. It tracks the session live.
+    - "Stay or move?" on the area prep page: three situations on James's rule of counting before leaving an area, with his words from the call as the reasons.
+    - The top bar uses the full width on a computer so seven sections fit.
+    - 79 tests and six headless runs pass.
+
 ## Known issues
 
 Rebuild Relief concept:

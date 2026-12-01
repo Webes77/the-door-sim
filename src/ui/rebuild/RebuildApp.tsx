@@ -5,11 +5,12 @@ import { retry, signoff, start, type RpState } from "../../engine/roleplay/engin
 import { hush, unlock } from "../sound";
 import { Brief, Door, SignOff, type Edits, type Level } from "./Roleplay";
 import { Prep } from "./Prep";
+import { Board, FieldPass, type Progress } from "./Board";
 import "./rebuild.css";
 
 type Role = "rep" | "owner";
-type View = "land" | "login" | "home" | "modules" | "prep" | "rules" | "manual" | "content" | "brief" | "door" | "signoff";
-const NAV: [View, string][] = [["home", "Dashboard"], ["modules", "Modules"], ["prep", pack.areas.nav], ["rules", "Compliance"], ["manual", "Field Manual"], ["content", "Update training"]];
+type View = "land" | "login" | "home" | "modules" | "prep" | "board" | "rules" | "manual" | "content" | "brief" | "door" | "signoff";
+const NAV: [View, string][] = [["home", "Dashboard"], ["modules", "Modules"], ["prep", pack.areas.nav], ["board", pack.board.nav], ["rules", "Compliance"], ["manual", "Field Manual"], ["content", "Update training"]];
 type Results = Record<string, RpState>;
 type Signed = { name: string; on: string } | null;
 const TODAY = 4; // the day this mockup opens on
@@ -30,6 +31,8 @@ export function RebuildApp() {
   const [edits, setEdits] = useState<Edits>({}); // manual wording changed on the Content page
   const [level, setLevel] = useState<Level>(1); // how much help the rep gets at the door
   const [fm, setFm] = useState(""); // the Field Manual section a module link opened
+  const [passed, setPassed] = useState<Record<string, number>>({}); // the highest level each role play was signed off at
+  const [prep, setPrep] = useState({ done: false, right: 0 }); // area prep: finished, and areas read right first time
   const rp = pack.scenarios[scen];
   const popping = useRef(false);
 
@@ -51,7 +54,11 @@ export function RebuildApp() {
   const open = (id: string) => { const i = scenIndex(id); if (i >= 0) { setScen(i); setView("brief"); } };
   const openFm = (id: string) => { setFm(id); setView("manual"); };
   const begin = () => { setState(start(rp)); setRun((n) => n + 1); setView("door"); };
-  const finish = (s: RpState) => { setResults((r) => ({ ...r, [rp.id]: s })); setView("signoff"); };
+  const finish = (s: RpState) => {
+    setResults((r) => ({ ...r, [rp.id]: s }));
+    if (signoff(s, rp).signed) setPassed((x) => ({ ...x, [rp.id]: Math.max(x[rp.id] ?? 0, level) }));
+    setView("signoff");
+  };
 
   if (view === "land") return <Landing onLogin={() => setView(user ? "home" : "login")} />;
   if (view === "login" || !user) return <Login onBack={() => setView("land")} onIn={(u) => { setUser(u); setView("home"); }} />;
@@ -61,6 +68,18 @@ export function RebuildApp() {
     return <SignOff rp={rp} edits={edits} state={results[rp.id]} onAgain={() => { unlock(); begin(); }} onHome={home}
       onRetry={(round) => { unlock(); setState(retry(results[rp.id], round, rp)); setRun((n) => n + 1); setView("door"); }} />;
   }
+
+  // The rep's own progress, from this session's results.
+  const done = signedIn(results);
+  const progress: Progress = {
+    declared: !!declared,
+    drill: !!done[scenIndex(pack.compliance.drill)]?.signed,
+    plays: pack.scenarios.filter((s) => s.group !== "compliance").map((s) => ({ name: s.name, level: passed[s.id] ?? 0 })),
+    prep: prep.done,
+    signed: done.filter((d) => d?.signed).length,
+    firstTry: Object.values(results).reduce((n, r) => n + r.rounds.filter((x) => x.won && (x.slips ?? 0) === 0).length, 0),
+    areas: prep.right,
+  };
 
   return (
     <main className="rr">
@@ -81,10 +100,11 @@ export function RebuildApp() {
       </header>
       {view === "modules" ? <Modules results={results} onOpen={open} onFm={openFm} />
         : view === "rules" ? <Rules name={user.name} declared={declared} onSign={setDeclared} result={signedIn(results)[scenIndex(pack.compliance.drill)]} onDrill={() => open(pack.compliance.drill)} />
-        : view === "prep" ? <Prep name={user.name} />
+        : view === "prep" ? <Prep name={user.name} onDone={(right) => setPrep({ done: true, right })} />
+        : view === "board" ? <Board name={user.name} p={progress} />
         : view === "manual" ? <Manual focus={fm} />
         : view === "content" && user.role === "owner" ? <Content name={user.name} edits={edits} onSave={setEdits} />
-        : user.role === "rep" ? <RepHome name={user.name} results={results} declared={declared} onOpen={open} onGo={setView} />
+        : user.role === "rep" ? <RepHome name={user.name} results={results} declared={declared} onOpen={open} onGo={setView} progress={progress} />
         : <OwnerHome name={user.name} results={results} declared={declared} />}
     </main>
   );
@@ -174,7 +194,7 @@ function useProgress(results: Results) {
   return { done, day4, stage, modDone, modsDone, applied: nn.items.filter((it) => stage(it.n) === 3).length, pct: Math.round((modsDone / mods.length) * 100), drill: done[scenIndex(pack.compliance.drill)] };
 }
 
-function RepHome({ name, results, declared, onOpen, onGo }: { name: string; results: Results; declared: Signed; onOpen: (id: string) => void; onGo: (v: View) => void }) {
+function RepHome({ name, results, declared, onOpen, onGo, progress }: { name: string; results: Results; declared: Signed; onOpen: (id: string) => void; onGo: (v: View) => void; progress: Progress }) {
   const p = useProgress(results);
   const today = pack.week.find((d) => d.day === TODAY)!;
   const next = p.day4.find((x) => !x.d?.signed)?.s ?? (p.drill?.signed ? null : pack.scenarios[scenIndex(pack.compliance.drill)]);
@@ -229,6 +249,11 @@ function RepHome({ name, results, declared, onOpen, onGo }: { name: string; resu
             </article>
           ))}
         </div>
+
+        <section className="rr-gate">
+          <FieldPass p={progress} />
+          <button className="rr-btn" id="boardgo" onClick={() => onGo("board")}>{pack.board.nav} <span aria-hidden="true">→</span></button>
+        </section>
 
         <section className="rr-strip">
           <div>

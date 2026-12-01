@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { rebuild as pack } from "../../content/rebuildPack";
 import { clean } from "../../content/text";
 import { Briefing } from "./Briefing";
 
 // Area prep: read the street intel, then pick every opener that fits it. No scoring against the rep's record.
 // The areas are made up. Every line and every reason is quoted from the pack.
-export function Prep({ name }: { name: string }) {
+export function Prep({ name, onDone }: { name: string; onDone: (right: number) => void }) {
   const a = pack.areas;
   const [at, setAt] = useState(0);
   const [moved, setMoved] = useState(false); // read the next briefing out once the rep has started moving through them
@@ -21,6 +21,9 @@ export function Prep({ name }: { name: string }) {
     setPicked({ ...picked, [c.id]: [...mine, i] });
   };
   const right = Object.values(first).filter(Boolean).length;
+  const allFound = a.cases.every((k) => k.options.every((o, i) => !o.fit || (picked[k.id] ?? []).includes(i)));
+  useEffect(() => { if (allFound) onDone(right); }, [allFound]); // eslint-disable-line
+  const [calls, setCalls] = useState<Record<string, number[]>>({});
   return (
     <>
       <section className="rr-band">
@@ -65,6 +68,26 @@ export function Prep({ name }: { name: string }) {
               </div>
             )}
           </div>
+        </div>
+        <div className="rr-h" style={{ marginTop: 36 }}><h2>{a.calls.title}</h2><span>{a.calls.lead}</span></div>
+        <div className="rr-calls" id="calls">
+          {a.calls.items.map((k) => (
+            <div key={k.id} className="rr-call">
+              <p className="rr-label">{k.name}</p>
+              <p className="rr-callbrief">{k.brief}</p>
+              <div className="rr-picks">
+                {k.options.map((o, i) => {
+                  const on = (calls[k.id] ?? []).includes(i);
+                  return (
+                    <div key={o.text} className={`rr-pick ${on ? (o.fit ? "fit" : "no") : ""}`}>
+                      <button onClick={() => setCalls({ ...calls, [k.id]: [...(calls[k.id] ?? []), i] })} aria-pressed={on}>{o.text}</button>
+                      {on && <p><span className={`rr-tag ${o.fit ? "good" : "miss"}`}>{o.fit ? "Yes" : "No"}</span>{clean(o.why)} <i>{o.whySrc}</i></p>}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </>

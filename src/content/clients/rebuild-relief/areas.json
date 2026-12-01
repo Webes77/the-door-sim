@@ -384,5 +384,96 @@
   ],
   "hear": "Hear the briefing",
   "stop": "Stop",
-  "case": "Case study"
+  "case": "Case study",
+  "calls": {
+    "title": "Stay or move?",
+    "lead": "One bad door is not intel. Count it before you call it.",
+    "pick": "What do you do?",
+    "items": [
+      {
+        "id": "three",
+        "name": "Three in a row",
+        "brief": "Three homeowners in a row tell you another company was here last week.",
+        "options": [
+          {
+            "text": "Leave the area now.",
+            "cite": "",
+            "fit": false,
+            "why": "\"I always say quantify it.\" Three doors is not a pattern yet.",
+            "whySrc": "James, call with Travis and Eric, 1 December 2026"
+          },
+          {
+            "text": "Keep knocking for a couple of hours and count how many doors raise it.",
+            "cite": "",
+            "fit": true,
+            "why": "\"I want you to go around for a couple of hours and let me know. Once I've got a couple of hours of data, then I go, okay.\"",
+            "whySrc": "James, call with Travis and Eric, 1 December 2026"
+          },
+          {
+            "text": "Message the rest of the team so they know.",
+            "cite": "",
+            "fit": false,
+            "why": "\"One of the agents sees a social media post, tells everybody else out in the field, and all of a sudden everyone is freaking out about it.\"",
+            "whySrc": "James, call with Travis and Eric, 1 December 2026"
+          }
+        ]
+      },
+      {
+        "id": "post",
+        "name": "The community post",
+        "brief": "A homeowner shows you a post on the local community page warning about door knockers.",
+        "options": [
+          {
+            "text": "Message the rest of the team so they know.",
+            "cite": "",
+            "fit": false,
+            "why": "\"There's always one very loud person about it who freaks everyone else out.\" Do not pass the panic on.",
+            "whySrc": "James, call with Travis and Eric, 1 December 2026"
+          },
+          {
+            "text": "Leave the area now.",
+            "cite": "",
+            "fit": false,
+            "why": "\"Typically it dies down. It's not an issue.\" One post shown at one door is not a reason to go.",
+            "whySrc": "James, call with Travis and Eric, 1 December 2026"
+          },
+          {
+            "text": "Keep knocking for a couple of hours and count how many doors raise it.",
+            "cite": "",
+            "fit": true,
+            "why": "\"I always say quantify it.\" Name the post at the door, keep going, and count how many doors raise it.",
+            "whySrc": "James, call with Travis and Eric, 1 December 2026"
+          }
+        ]
+      },
+      {
+        "id": "counted",
+        "name": "Two hours, counted",
+        "brief": "You have counted for two hours. Most doors have raised the post, and it is getting in the way of every conversation.",
+        "options": [
+          {
+            "text": "Tell your team leader the count, and move until it dies down.",
+            "cite": "",
+            "fit": true,
+            "why": "\"If you're getting it consistently\", move: \"I would probably recommend that you move them until it dies down slightly.\"",
+            "whySrc": "James, call with Travis and Eric, 1 December 2026"
+          },
+          {
+            "text": "Stay and push through every door.",
+            "cite": "",
+            "fit": false,
+            "why": "You have the data now. When it is consistent, the call is to move until it dies down.",
+            "whySrc": "James, call with Travis and Eric, 1 December 2026"
+          },
+          {
+            "text": "Say nothing and leave quietly.",
+            "cite": "",
+            "fit": false,
+            "why": "The count is the intel. \"Once I've got a couple of hours of data, then I go, okay.\" Your team leader needs it.",
+            "whySrc": "James, call with Travis and Eric, 1 December 2026"
+          }
+        ]
+      }
+    ]
+  }
 }

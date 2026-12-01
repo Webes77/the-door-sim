@@ -1,0 +1,182 @@
+{
+  "review": "pending",
+  "nav": "Leaderboard",
+  "kicker": "The team",
+  "title": "Leaderboard",
+  "lead": "Practice counts. Sign-offs, objections turned first try, and areas read right.",
+  "sample": "Sample figures for this mockup. Not real results. Reps are shown as Rep A to Rep E.",
+  "you": "You",
+  "week": {
+    "title": "This week",
+    "note": "Ranked by role plays signed off, then by objections turned first try.",
+    "cols": [
+      "Role plays signed off",
+      "Objections turned first try",
+      "Areas read right",
+      "Days in a row"
+    ],
+    "rows": [
+      {
+        "rep": "Rep C",
+        "rank": "Run",
+        "v": [
+          6,
+          11,
+          7,
+          5
+        ]
+      },
+      {
+        "rep": "Rep A",
+        "rank": "Walk",
+        "v": [
+          5,
+          9,
+          6,
+          4
+        ]
+      },
+      {
+        "rep": "Rep E",
+        "rank": "Walk",
+        "v": [
+          4,
+          8,
+          5,
+          5
+        ]
+      },
+      {
+        "rep": "Rep B",
+        "rank": "Crawl",
+        "v": [
+          2,
+          4,
+          3,
+          2
+        ]
+      },
+      {
+        "rep": "Rep D",
+        "rank": "Crawl",
+        "v": [
+          1,
+          3,
+          2,
+          1
+        ]
+      }
+    ]
+  },
+  "best": {
+    "title": "Best week ever",
+    "rep": "Rep C",
+    "when": "Week of 9 November 2026",
+    "stats": [
+      {
+        "k": "Role plays signed off",
+        "v": "9"
+      },
+      {
+        "k": "Objections turned first try",
+        "v": "16"
+      },
+      {
+        "k": "Days in a row",
+        "v": "7"
+      }
+    ],
+    "line": "The week to beat."
+  },
+  "champions": {
+    "title": "Champions",
+    "items": [
+      {
+        "t": "Most objections turned first try",
+        "rep": "Rep C",
+        "v": "11 this week"
+      },
+      {
+        "t": "Longest run of days",
+        "rep": "Rep E",
+        "v": "12 days"
+      },
+      {
+        "t": "Every area read right first time",
+        "rep": "Rep A",
+        "v": "7 of 7"
+      },
+      {
+        "t": "First to clear the field pass",
+        "rep": "Rep C",
+        "v": "Day 5"
+      }
+    ]
+  },
+  "ranks": {
+    "title": "Three levels",
+    "src": "Travis, on the call of 1 December 2026: \"learn to crawl, learn to walk and then to run\".",
+    "items": [
+      {
+        "name": "Crawl",
+        "p": "Signed off a role play with the answers shown (Level 1, Guided)."
+      },
+      {
+        "name": "Walk",
+        "p": "Signed off every role play saying it yourself, with prompts there if you need them (Level 2, Prompted)."
+      },
+      {
+        "name": "Run",
+        "p": "Cleared the field pass: every role play on your own, compliance, and area prep."
+      }
+    ],
+    "none": "Not started",
+    "now": "Your level"
+  },
+  "pass": {
+    "title": "Field pass",
+    "lead": "Every item must be complete before your first day in the field.",
+    "cleared": "Cleared for the field",
+    "not": "Not cleared yet",
+    "open": "Open the field pass",
+    "items": {
+      "declared": "Compliance declaration signed",
+      "drill": "Spoken compliance check passed",
+      "plays": "Every objection role play signed off on your own (Level 3)",
+      "prep": "Area prep finished"
+    },
+    "count": "{n} of {t} done"
+  },
+  "champion": {
+    "label": "Champion of the month",
+    "rep": "Rep C",
+    "when": "November 2026",
+    "line": "Most engagements signed, and the field pass cleared on day five."
+  },
+  "records": {
+    "title": "Field records",
+    "note": "Placeholders. In the build these come from your own numbers.",
+    "items": [
+      {
+        "t": "Most leads in a day",
+        "rep": "Rep A",
+        "v": "4"
+      },
+      {
+        "t": "Most inspections booked in a week",
+        "rep": "Rep E",
+        "v": "9"
+      },
+      {
+        "t": "Most engagements signed in a month",
+        "rep": "Rep C",
+        "v": "11"
+      },
+      {
+        "t": "Revenue record",
+        "rep": "Rep C",
+        "v": "From your figures"
+      }
+    ]
+  }
+}
