@@ -3,7 +3,7 @@ import { rebuild as pack } from "../../content/rebuildPack";
 import { asset, clean } from "../../content/text";
 import { retry, signoff, start, type RpState } from "../../engine/roleplay/engine";
 import { hush, unlock } from "../sound";
-import { Brief, Door, SignOff, type Edits } from "./Roleplay";
+import { Brief, Door, SignOff, type Edits, type Level } from "./Roleplay";
 import "./rebuild.css";
 
 type Role = "rep" | "owner";
@@ -27,6 +27,7 @@ export function RebuildApp() {
   const [declared, setDeclared] = useState<Signed>(null);
   const [run, setRun] = useState(0); // one door visit: a fresh mount each time
   const [edits, setEdits] = useState<Edits>({}); // manual wording changed on the Content page
+  const [level, setLevel] = useState<Level>(1); // how much help the rep gets at the door
   const [fm, setFm] = useState(""); // the Field Manual section a module link opened
   const rp = pack.scenarios[scen];
   const popping = useRef(false);
@@ -53,8 +54,8 @@ export function RebuildApp() {
 
   if (view === "land") return <Landing onLogin={() => setView(user ? "home" : "login")} />;
   if (view === "login" || !user) return <Login onBack={() => setView("land")} onIn={(u) => { setUser(u); setView("home"); }} />;
-  if (view === "brief") return <Brief rp={rp} edits={edits} onBack={home} onGo={begin} />;
-  if (view === "door" && !state.over) return <Door key={run} rp={rp} name={user.name} edits={edits} state={state} setState={setState} onDone={finish} onQuit={home} />;
+  if (view === "brief") return <Brief rp={rp} edits={edits} level={level} setLevel={setLevel} onBack={home} onGo={begin} />;
+  if (view === "door" && !state.over) return <Door key={run} rp={rp} name={user.name} level={level} edits={edits} state={state} setState={setState} onDone={finish} onQuit={home} />;
   if (view === "signoff" && results[rp.id]) {
     return <SignOff rp={rp} edits={edits} state={results[rp.id]} onAgain={() => { unlock(); begin(); }} onHome={home}
       onRetry={(round) => { unlock(); setState(retry(results[rp.id], round, rp)); setRun((n) => n + 1); setView("door"); }} />;

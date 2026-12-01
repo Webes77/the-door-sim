@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { rebuild as pack } from "../src/content/rebuildPack";
-import { classify, coachNote, reduce, retry, signoff, start, type RpState } from "../src/engine/roleplay/engine";
+import { classify, coachNote, optionsFor, reduce, retry, signoff, skipRound, start, type RpState } from "../src/engine/roleplay/engine";
 import voice from "../public/voice/rebuild/homeowner1/manifest.json";
 
 const rp = pack.roleplay;
@@ -135,5 +135,60 @@ describe("Rebuild Relief onboarding compliance: the spoken check", () => {
     expect(pack.modules.modules).toHaveLength(11);
     for (const mo of pack.modules.modules) if (mo.play) expect(pack.scenarios.some((sc) => sc.id === mo.play)).toBe(true);
     expect(JSON.stringify([pack.compliance, pack.modules])).not.toContain("\u2014");
+  });
+});
+
+describe("Rebuild Relief role play: levels and ways out", () => {
+  it("offers three answers at every step: one that works and two the manual rules out", () => {
+    for (const sc of pack.scenarios) {
+      for (const [i, r] of sc.rounds.entries()) {
+        for (const stage of r.options) {
+          expect(stage.filter((o) => o.ok)).toHaveLength(1);
+          expect(stage).toHaveLength(3);
+          for (const o of stage) {
+            const heard = classify(o.text, sc);
+            if (o.ok) expect(heard.avoid, o.text).toEqual([]);
+            else expect(heard.avoid.length > 0 || ("genuine" in r && r.genuine && heard.ids.some((id) => id.startsWith("close_"))), `${sc.id} ${i}: ${o.text}`).toBe(true);
+          }
+        }
+      }
+    }
+  });
+  it("signs off a guided rep who picks the working answer every time", () => {
+    for (const sc of pack.scenarios) {
+      let s = start(sc);
+      for (let n = 0; n < 12 && !s.over; n++) { const pick = optionsFor(s, sc).find((o) => o.ok)!; s = reduce(s, pick.text, classify(pick.text, sc), sc); }
+      expect(s.over, sc.id).toBe(true);
+      expect(signoff(s, sc).signed, sc.id).toBe(true);
+    }
+  });
+  it("ends the conversation when the rep says thanks and goes, and lets them skip an objection", () => {
+    const sc = pack.scenarios[0];
+    const left = reduce(start(sc), "Okay, thanks anyway.", classify("Okay, thanks anyway.", sc), sc);
+    expect(left.over).toBe(true);
+    expect(coachNote(left, sc)).toContain(sc.coach!.left);
+    const skipped = skipRound(start(sc), sc);
+    expect(skipped.round).toBe(1);
+    expect(skipRound(skipRound(skipped, sc), sc).over).toBe(true);
+  });
+});
+
+describe("Rebuild Relief role play: natural wording", () => {
+  const sc = pack.scenarios[0];
+  const say = (s: RpState, text: string) => reduce(s, text, classify(text, sc), sc);
+  it("follows a rep who does not use the manual's exact words", () => {
+    let s = start(sc);
+    s = say(s, "I understand, no dramas. Are you home today or tomorrow?");
+    expect(s.rounds[0].won).toBe(true);
+    s = say(s, "That's understandable. Other homeowners said the same thing, then had us take a look. Would it be unreasonable to get someone up there?");
+    expect(s.rounds[1].won).toBe(true);
+    s = say(s, "Good question. Your case manager covers all of that. I'm just here to check the roof.");
+    expect(s.over).toBe(true);
+    expect(signoff(s, sc).won).toBe(3);
+  });
+  it("does not mistake a muddled answer for a real one", () => {
+    const s = say(start(sc), "um, well, you know");
+    expect(s.log[0].unclear).toBe(true);
+    expect(s.rounds[0].turns).toBe(0);
   });
 });

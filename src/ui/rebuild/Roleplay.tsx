@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { rebuild as pack, type Scenario } from "../../content/rebuildPack";
 import { asset, clean } from "../../content/text";
-import { classify, coachNote, reduce, signoff, type Round, type RpState } from "../../engine/roleplay/engine";
+import { classify, coachNote, optionsFor, reduce, signoff, skipRound, type Round, type RpState } from "../../engine/roleplay/engine";
 import type { Reaction } from "../../engine/types";
 import { hush, setVoiceDir, speak, unlock, warm } from "../sound";
 
@@ -37,7 +37,9 @@ function Stage({ base, pose }: { base: string; pose: string }) {
 
 export type Edits = Record<string, string>;
 
-export function Brief({ rp, edits, onBack, onGo }: { rp: Scenario; edits: Edits; onBack: () => void; onGo: () => void }) {
+export type Level = 1 | 2 | 3;
+
+export function Brief({ rp, edits, level, setLevel, onBack, onGo }: { rp: Scenario; edits: Edits; level: Level; setLevel: (l: Level) => void; onBack: () => void; onGo: () => void }) {
   useEffect(() => { setVoiceDir(rp.voice); void warm(); }, [rp]);
   return (
     <main className="rr">
@@ -47,6 +49,14 @@ export function Brief({ rp, edits, onBack, onGo }: { rp: Scenario; edits: Edits;
           <p className="rr-kicker">Role play · {rp.who}</p>
           <h1>{rp.name}</h1>
           <p className="rr-lead">{rp.group === "compliance" ? rp.blurb : clean(rp.pull)}</p>
+          <p className="rr-kicker" style={{ marginTop: 10 }}>{rp.levels.title}</p>
+          <div className="rr-levels" role="radiogroup" aria-label={rp.levels.title}>
+            {rp.levels.items.map((l) => (
+              <button key={l.n} role="radio" aria-checked={level === l.n} className={level === l.n ? "on" : ""} onClick={() => setLevel(l.n as Level)}>
+                <b>Level {l.n} · {l.name}</b><i>{l.who}</i><span>{l.p}</span>
+              </button>
+            ))}
+          </div>
           <button className="rr-btn teal rr-go" onClick={() => { unlock(); onGo(); }}>Go to the door <span aria-hidden="true">→</span></button>
         </div>
       </section>
@@ -105,7 +115,7 @@ export function Brief({ rp, edits, onBack, onGo }: { rp: Scenario; edits: Edits;
   );
 }
 
-export function Door({ rp, name, edits, state, setState, onDone, onQuit }: { rp: Scenario; name: string; edits: Edits; state: RpState; setState: (s: RpState) => void; onDone: (s: RpState) => void; onQuit: () => void }) {
+export function Door({ rp, name, level, edits, state, setState, onDone, onQuit }: { rp: Scenario; name: string; level: Level; edits: Edits; state: RpState; setState: (s: RpState) => void; onDone: (s: RpState) => void; onQuit: () => void }) {
   const [text, setText] = useState("");
   const [listening, setListening] = useState(false);
   const [note, setNote] = useState("");
@@ -114,6 +124,8 @@ export function Door({ rp, name, edits, state, setState, onDone, onQuit }: { rp:
   const [reaction, setReaction] = useState<Reaction>("open");
   const [busy, setBusy] = useState(true);
   const [first] = useState(state.round);
+  const [missed, setMissed] = useState(0); // answers in a row that were not understood
+  const [own, setOwn] = useState(false); // a guided rep who chooses to say it their own way
   // The lead-up: the conversation so far, one beat at a time. -1 means it is over (or this is a retry).
   const [beat, setBeat] = useState(state.single || !rp.leadup.length ? -1 : 0);
   const raise = () => theySay([rp.rounds[first].objection || rp.rounds[Math.max(first - 1, 0)].win], "hesitate");
@@ -147,10 +159,34 @@ export function Door({ rp, name, edits, state, setState, onDone, onQuit }: { rp:
     const next = reduce(state, t, classify(t, rp), rp);
     setState(next);
     const said = next.log.at(-1)!;
+    setMissed(said.unclear ? missed + 1 : 0);
     if (next.over) { theySay(said.lines, said.reaction, () => window.setTimeout(() => onDone(next), 900)); return; }
     const raise = next.round !== state.round ? rp.rounds[next.round].objection : "";
     theySay(said.lines, said.reaction, raise ? () => theySay([raise], "hesitate") : undefined);
   };
+
+  // The way out: move past this objection, or stop and go to the sign-off.
+  const skip = () => {
+    if (busy) return;
+    unlock(); hush(); setMissed(0); setHelp(false);
+    const next = skipRound(state, rp);
+    setState(next);
+    if (next.over) { onDone(next); return; }
+    theySay([rp.rounds[next.round].objection || round.repeat], "hesitate");
+  };
+  const endHere = () => { hush(); const next = { ...state, over: true }; setState(next); onDone(next); };
+  const typing = level > 1 || own;
+  const choices = !busy && !state.over && ((level === 1 && !own) || missed >= 2) ? optionsFor(state, rp) : [];
+
+  // After a miss: name the next step the rep has not used yet, with words the manual gives for it.
+  const nudge = (() => {
+    if (missed < 1 || busy) return "";
+    if (rp.group === "compliance" || round.genuine) return rp.levels.hintPlain;
+    const r = state.rounds[at];
+    const st = rp.steps.find((x) => (x.id === "reclose" ? r.closes.length === 0 : !r.done.includes(x.id)));
+    const line = rp.alts.groups.find((g) => g.step === st?.name)?.lines[0];
+    return st && line ? rp.levels.hint.replace("{step}", st.name).replace("{line}", `"${clean(line)}"`) : rp.levels.hintPlain;
+  })();
 
   const toggleMic = () => {
     if (listening) { rec.current?.stop(); return; }
@@ -199,7 +235,7 @@ export function Door({ rp, name, edits, state, setState, onDone, onQuit }: { rp:
             </div>
           </div>
         ) : (<>
-        {rp.group !== "compliance" && !round.genuine && (
+        {level < 3 && rp.group !== "compliance" && !round.genuine && (
           <ol className="rr-move" aria-label={rp.leadupLabels.move}>
             <li className="h">{rp.leadupLabels.move}</li>
             {rp.steps.map((st) => {
@@ -228,7 +264,14 @@ export function Door({ rp, name, edits, state, setState, onDone, onQuit }: { rp:
             )}
           </div>
         )}
-        <form className="rr-say" onSubmit={(e) => { e.preventDefault(); send(text); }}>
+        {nudge && <p className="rr-nudge" id="nudge">{nudge}</p>}
+        {choices.length > 0 && (
+          <div className="rr-opts" id="opts">
+            <p className="rr-label">{missed >= 2 ? rp.levels.stuck : rp.levels.pick}</p>
+            {choices.map((o) => <button key={o.text} onClick={() => send(o.text)}>{o.text}</button>)}
+          </div>
+        )}
+        {typing && <form className="rr-say" onSubmit={(e) => { e.preventDefault(); send(text); }}>
           {canListen && (
             <button type="button" className={`rr-mic ${listening ? "live" : ""}`} onClick={toggleMic} disabled={busy} aria-label={listening ? "Stop listening" : "Speak"}>
               <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12h-2Z" fill="currentColor" /></svg>
@@ -236,9 +279,14 @@ export function Door({ rp, name, edits, state, setState, onDone, onQuit }: { rp:
           )}
           <input id="say" value={text} onChange={(e) => setText(e.target.value)} placeholder={listening ? "Listening…" : canListen ? "Tap the mic and say it, or type" : "Type what you would say"} autoComplete="off" enterKeyHint="send" disabled={busy} />
           <button type="submit" className="rr-send" disabled={busy || !text.trim()}>Say it</button>
-        </form>
+        </form>}
         {note && <p className="rr-scene">{note}</p>}
-        <button className="rr-link" onClick={() => setHelp(!help)}>{help ? "Hide the manual's words" : "Stuck? See the manual's words"}</button>
+        <div className="rr-outs">
+          {level === 2 && <button className="rr-link" onClick={() => setHelp(!help)}>{help ? "Hide the manual's words" : "Stuck? See the manual's words"}</button>}
+          {level === 1 && <button className="rr-link" onClick={() => setOwn(!own)}>{own ? "Show me the answers" : rp.levels.type}</button>}
+          <button className="rr-link" id="skipround" onClick={skip} disabled={busy}>{rp.levels.skip}</button>
+          <button className="rr-link" id="endhere" onClick={endHere}>{rp.levels.end}</button>
+        </div>
         </>)}
       </div>
     </main>

@@ -150,10 +150,19 @@ Updated at the end of every session.
 
 25. 30 November 2026, James agreed the homeowner should be heard all the way through. Recorded the seven lead-up replies (four for homeowner one, three for homeowner two) and they now play on each beat. A test checks every lead-up line has a recording.
 
+26. 30 November and 1 December 2026, James demonstrated it to someone and it kept saying "Sorry, what do you mean?", with no way out and answer suggestions that did not fit. He asked for levels from new to advanced with multiple choice, an out, and for it not to need exact words. Done on `claude/rebuild-day-one`:
+    - Three levels, chosen on the brief: Guided (three answers to tap at every step), Prompted (say it, with the step guide and the manual's words), On your own (no prompts). Guided is the default.
+    - Each objection has its own answers in the pack (`options`): the manual's response and two things the manual rules out for that objection. The first objection is two steps, so a guided rep asks the question before closing. A test checks every wrong answer is one the engine catches and that a guided rep who picks well is signed off.
+    - Ways out: after two misses in a row the answers appear on their own; "Skip this one" and "End here and see my sign-off" are always there; saying thanks or goodbye ends the conversation.
+    - After one miss a nudge names the next step the rep has not used, with the manual's words for it.
+    - Keyword lists widened to many natural phrasings. A test plays the first role play without the manual's exact words.
+    - 73 tests and six headless runs pass.
+
 ## Known issues
 
 Rebuild Relief concept:
 
+- Understanding is still keyword lists, now wider. A rep can still say something right in words no list holds. Real understanding of any wording is the AI classifier, which needs a Netlify site with `ANTHROPIC_API_KEY`.
 - Speech is the phone browser's own recognition, and the rep's words are matched by keyword lists. Wording far from the manual's gets "Sorry, what do you mean?". The AI classifier needs `ANTHROPIC_API_KEY` in Netlify.
 - The microphone does not work inside the private preview page. Typing does. It needs a real site to demo speaking.
 - Only day four is built. Days one to three show as done and day five as to come: that is make-believe.

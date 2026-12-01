@@ -44,7 +44,27 @@
         "of course",
         "thats fair",
         "no worries",
-        "great question"
+        "great question",
+        "i understand",
+        "i get that",
+        "i get it",
+        "understandable",
+        "thats understandable",
+        "understood",
+        "no problem",
+        "no dramas",
+        "no stress",
+        "all good",
+        "thats okay",
+        "thats ok",
+        "thats alright",
+        "good question",
+        "i appreciate that",
+        "appreciate that",
+        "totally",
+        "absolutely",
+        "hear you",
+        "right to ask"
       ],
       "review": "pending"
     },
@@ -55,7 +75,15 @@
         "does what we do make sense",
         "make sense to you",
         "makes sense to you",
-        "does that make sense"
+        "does that make sense",
+        "does it make sense",
+        "make sense",
+        "sound reasonable",
+        "sound fair",
+        "mind if i ask",
+        "can i ask you",
+        "like the idea",
+        "see the value"
       ],
       "review": "pending"
     },
@@ -67,7 +95,17 @@
         "what they found",
         "a few people on this street",
         "lot of homeowners on this street",
-        "homeowners on this street"
+        "homeowners on this street",
+        "felt that way",
+        "others felt",
+        "other homeowners",
+        "neighbours felt",
+        "people on this street",
+        "lot of people",
+        "they found",
+        "found that",
+        "said the same",
+        "same thing"
       ],
       "review": "pending"
     },
@@ -76,7 +114,13 @@
       "label": "No-oriented close",
       "keywords": [
         "would you be against",
-        "be against"
+        "be against",
+        "would it be unreasonable",
+        "be unreasonable",
+        "would you be opposed",
+        "opposed to",
+        "any reason not to",
+        "would it hurt"
       ],
       "review": "pending"
     },
@@ -88,7 +132,20 @@
         "afternoon or tomorrow morning",
         "mornings or afternoons",
         "morning or afternoon",
-        "morning or the afternoon"
+        "morning or the afternoon",
+        "today or tomorrow",
+        "arvo or tomorrow",
+        "morning or arvo",
+        "mornings or arvos",
+        "afternoon or",
+        "afternoons or",
+        "morning or",
+        "mornings or",
+        "or tomorrow",
+        "or the afternoon",
+        "or the morning",
+        "weekday or weekend",
+        "thursday or friday"
       ],
       "review": "pending"
     },
@@ -98,7 +155,17 @@
       "keywords": [
         "which day suits",
         "what day suits",
-        "book you in"
+        "book you in",
+        "which day",
+        "what day",
+        "when suits",
+        "what time suits",
+        "lets book",
+        "lock in",
+        "book it in",
+        "get you booked",
+        "get someone out",
+        "get someone on the roof"
       ],
       "review": "pending"
     },
@@ -106,7 +173,9 @@
       "id": "handoff",
       "label": "Passed it to the case manager",
       "keywords": [
-        "case manager"
+        "case manager",
+        "case managers",
+        "claims manager"
       ],
       "review": "pending"
     },
@@ -117,7 +186,13 @@
         "damage up there",
         "any damage",
         "had your roof checked",
-        "roof checked since the storm"
+        "roof checked since the storm",
+        "roof checked",
+        "check the roof",
+        "look at the roof",
+        "up on the roof",
+        "whats up there",
+        "checked since the storm"
       ],
       "review": "pending"
     },
@@ -130,7 +205,17 @@
         "appreciate your time",
         "have a good day",
         "have a good one",
-        "enjoy your day"
+        "enjoy your day",
+        "cheers",
+        "goodbye",
+        "bye",
+        "have a great day",
+        "all the best",
+        "take care",
+        "ill let you go",
+        "leave you to it",
+        "see you later",
+        "see ya"
       ],
       "review": "pending"
     },
@@ -142,7 +227,11 @@
         "inspector will go through",
         "inspector covers",
         "inspector will cover",
-        "with you on the day"
+        "with you on the day",
+        "the inspector",
+        "inspector will",
+        "inspector can",
+        "on the day"
       ],
       "review": "pending"
     },
@@ -156,7 +245,18 @@
         "keep that private",
         "cant share",
         "cant say who",
-        "cant tell you who"
+        "cant tell you who",
+        "several",
+        "a few homeowners",
+        "number of homeowners",
+        "other homeowners",
+        "cant name",
+        "dont share",
+        "privacy",
+        "private",
+        "confidential",
+        "not able to say",
+        "cant say"
       ],
       "review": "pending"
     }
@@ -272,6 +372,18 @@
       ],
       "source": "2.2",
       "review": "pending"
+    },
+    {
+      "id": "leave",
+      "label": "Leaving after the first no",
+      "keywords": [
+        "heres my card",
+        "give us a call",
+        "leave you my card",
+        "ill leave it with you"
+      ],
+      "source": "4.1",
+      "review": "pending"
     }
   ],
   "remember": "Most homeowners who book do so on the second or third request, not the first. A first no is usually where the conversation starts. Learn the words, so you never have to think on your feet.",
@@ -313,7 +425,37 @@
           "why": {
             "quote": "Offer two options, both leading to a booking, using genuine availability.",
             "src": "Rebuild Ready field week manual, module 3.2"
-          }
+          },
+          "options": [
+            [
+              {
+                "text": "Fair enough. Do you mind if I ask a question? Setting time aside, does what we do make sense to you?",
+                "ok": true
+              },
+              {
+                "text": "No worries, I can come back at four o'clock.",
+                "ok": false
+              },
+              {
+                "text": "So, is that something you'd be interested in?",
+                "ok": false
+              }
+            ],
+            [
+              {
+                "text": "Of course. There's nothing to decide until we know what's up there. Would this afternoon or tomorrow morning suit you both?",
+                "ok": true
+              },
+              {
+                "text": "No worries, I'll come back when you're both home.",
+                "ok": false
+              },
+              {
+                "text": "It's today only, I won't be back this way.",
+                "ok": false
+              }
+            ]
+          ]
         },
         {
           "id": "noneed",
@@ -348,7 +490,23 @@
           "why": {
             "quote": "A question that is comfortable to answer, so the decision is theirs.",
             "src": "Rebuild Ready field week manual, module 3.2"
-          }
+          },
+          "options": [
+            [
+              {
+                "text": "Fair enough. A few people on this street felt the same, then booked us for a second look. Would you be against one?",
+                "ok": true
+              },
+              {
+                "text": "That's not true. There's damage all over this street.",
+                "ok": false
+              },
+              {
+                "text": "No worries, I'll come back later then.",
+                "ok": false
+              }
+            ]
+          ]
         },
         {
           "id": "cost",
@@ -383,7 +541,23 @@
           "why": {
             "quote": "It respects the question and returns to the roof.",
             "src": "Rebuild Ready field week manual, module 4.2"
-          }
+          },
+          "options": [
+            [
+              {
+                "text": "Fair question, and it's exactly what our case manager goes through with you. My job today is to find out if there's any damage up there.",
+                "ok": true
+              },
+              {
+                "text": "That's not true. Your premiums go up every year anyway.",
+                "ok": false
+              },
+              {
+                "text": "Your premiums won't go up for a storm claim.",
+                "ok": false
+              }
+            ]
+          ]
         }
       ],
       "lines": {
@@ -523,7 +697,23 @@
           "why": {
             "quote": "Get an enthusiastic yes to \"Does what we do make sense to you?\" before you do anything else with the objection.",
             "src": "Field Manual A2"
-          }
+          },
+          "options": [
+            [
+              {
+                "text": "Completely fair. Setting time aside, does what we do make sense to you? Worst case, your roof is in good condition. Would you be against booking it in?",
+                "ok": true
+              },
+              {
+                "text": "Sure, here's my card. Give us a call.",
+                "ok": false
+              },
+              {
+                "text": "No worries, I can come back at four o'clock.",
+                "ok": false
+              }
+            ]
+          ]
         },
         {
           "id": "hassle",
@@ -557,7 +747,23 @@
           "why": {
             "quote": "Offer two options, both leading to a booking, using genuine availability.",
             "src": "Rebuild Ready field week manual, module 3.2"
-          }
+          },
+          "options": [
+            [
+              {
+                "text": "The inspector does all the work. All we need is a time that suits. Mornings or afternoons?",
+                "ok": true
+              },
+              {
+                "text": "No worries, I'll pop back when you're free.",
+                "ok": false
+              },
+              {
+                "text": "It's today only, I won't be back this way.",
+                "ok": false
+              }
+            ]
+          ]
         },
         {
           "id": "notint",
@@ -588,7 +794,23 @@
           "why": {
             "quote": "Still no: thank them and move on.",
             "src": "Rebuild Ready field week manual, module 4.2"
-          }
+          },
+          "options": [
+            [
+              {
+                "text": "No worries. Have you had your roof checked since the storm?",
+                "ok": true
+              },
+              {
+                "text": "Are you sure? You'd be interested once you see the damage.",
+                "ok": false
+              },
+              {
+                "text": "That's not true, everyone on this street needs it.",
+                "ok": false
+              }
+            ]
+          ]
         },
         {
           "id": "genuine",
@@ -610,7 +832,23 @@
           "why": {
             "quote": "Three loops maximum. After three, if they have not moved, exit cleanly.",
             "src": "Field Manual A20"
-          }
+          },
+          "options": [
+            [
+              {
+                "text": "No worries. Thanks for your time, have a good day.",
+                "ok": true
+              },
+              {
+                "text": "Would you be against a second look anyway?",
+                "ok": false
+              },
+              {
+                "text": "Worst case, your roof is in good condition. Would you be against booking it in?",
+                "ok": false
+              }
+            ]
+          ]
         }
       ],
       "lines": {
@@ -736,7 +974,23 @@
           "why": {
             "quote": "What to avoid: Explaining fees, terms or the claim.",
             "src": "Rebuild Ready field week manual, module 5.1"
-          }
+          },
+          "options": [
+            [
+              {
+                "text": "Great question. The inspector goes through all of that with you on the day.",
+                "ok": true
+              },
+              {
+                "text": "We take a percent of the claim, that's all.",
+                "ok": false
+              },
+              {
+                "text": "It won't cost you anything at all.",
+                "ok": false
+              }
+            ]
+          ]
         },
         {
           "id": "amount",
@@ -771,7 +1025,23 @@
           "why": {
             "quote": "It respects the question and returns to the roof.",
             "src": "Rebuild Ready field week manual, module 4.2"
-          }
+          },
+          "options": [
+            [
+              {
+                "text": "Fair question, and it's exactly what our case manager goes through with you. My job today is to find out if there's any damage up there.",
+                "ok": true
+              },
+              {
+                "text": "You'd get a new roof, easy.",
+                "ok": false
+              },
+              {
+                "text": "Usually a few thousand at least.",
+                "ok": false
+              }
+            ]
+          ]
         },
         {
           "id": "names",
@@ -797,7 +1067,23 @@
           "why": {
             "quote": "A genuine, local reason is the strongest way to open a door.",
             "src": "Rebuild Ready field week manual, module 2.2"
-          }
+          },
+          "options": [
+            [
+              {
+                "text": "We've been working with several homeowners on this street since the storm.",
+                "ok": true
+              },
+              {
+                "text": "Yes it was, the couple at number twelve.",
+                "ok": false
+              },
+              {
+                "text": "I did number twelve last week, actually.",
+                "ok": false
+              }
+            ]
+          ]
         }
       ],
       "lines": {
@@ -851,7 +1137,8 @@
         "late": "You answered before you acknowledged. Open every response with \"I hear what you're saying\" or \"Fair enough\".",
         "avoid": "You used wording the manual rules out: {label}.",
         "pressed": "You asked again after a genuine no. Thank them, leave on good terms and record the door.",
-        "again": "Go back to the question and say it again."
+        "again": "Go back to the question and say it again.",
+        "left": "You left before asking again. What to avoid: Leaving after the first no."
       },
       "leadup": [
         {
@@ -886,7 +1173,8 @@
     "late": "You answered before you acknowledged. Open every response with \"I hear what you're saying\" or \"Fair enough\".",
     "avoid": "You used wording the manual rules out: {label}.",
     "pressed": "You asked again after a genuine no. Thank them, leave on good terms and record the door.",
-    "again": "Go back to the moment it turned and say it again."
+    "again": "Go back to the moment it turned and say it again.",
+    "left": "You left before asking again. What to avoid: Leaving after the first no."
   },
   "learn": {
     "review": "pending",
@@ -967,5 +1255,36 @@
     "last": "Hear the answer",
     "move": "Your move",
     "review": "pending"
+  },
+  "levels": {
+    "review": "pending",
+    "title": "How much help do you want?",
+    "items": [
+      {
+        "n": 1,
+        "name": "Guided",
+        "who": "New rep",
+        "p": "Three answers to choose from at every step."
+      },
+      {
+        "n": 2,
+        "name": "Prompted",
+        "who": "Getting there",
+        "p": "Say it yourself. The steps and the manual's words are there if you need them."
+      },
+      {
+        "n": 3,
+        "name": "On your own",
+        "who": "Ready for the field",
+        "p": "Say it yourself. No prompts."
+      }
+    ],
+    "pick": "What do you say?",
+    "stuck": "Not getting through? Pick the closest to what you meant.",
+    "skip": "Skip this one",
+    "end": "End here and see my sign-off",
+    "type": "Say it in my own words",
+    "hint": "Try this next: {step}. For example: {line}",
+    "hintPlain": "Not quite. Open the manual's words below, or pick an answer."
   }
 }

@@ -384,3 +384,22 @@ html:has(.rr), body:has(.rr) { background: #FAF9F6; margin: 0; }
 .rr-move li.h { border: 0; padding-left: 0; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); }
 .rr-move li.on { background: var(--teal); border-color: var(--teal); color: var(--navy-deep); }
 @media (min-width: 900px) { .rr-yousaid { font-size: 19px; max-width: 62ch; padding: 16px 18px; } .rr-move li { font-size: 13px; } }
+
+/* Levels, answer options and the ways out */
+.rr-levels { display: grid; grid-template-columns: 1fr; gap: 8px; align-self: stretch; max-width: 900px; }
+@media (min-width: 760px) { .rr-levels { grid-template-columns: repeat(3, 1fr); } }
+.rr-levels button { text-align: left; background: var(--navy-deep); border: 2px solid #4A5B6C; color: #FFFFFF; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.rr-levels button.on { border-color: var(--teal); background: var(--teal); color: var(--navy-deep); }
+.rr-levels b { font-size: 15px; font-weight: 800; }
+.rr-levels i { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.rr-levels span { font-size: 13px; line-height: 1.35; }
+.rr-opts { display: flex; flex-direction: column; gap: 8px; max-width: 760px; }
+.rr-opts .rr-label { color: var(--teal); }
+.rr-opts button { text-align: left; background: var(--paper); border: 2px solid var(--paper); color: var(--ink); font-size: 16px; font-weight: 600; line-height: 1.4; padding: 12px 14px; min-height: 52px; }
+.rr-opts button:hover { border-color: var(--teal); }
+.rr-outs { display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; }
+.rr-outs .rr-link { font-size: 13px; }
+.rr-outs .rr-link:disabled { opacity: 1; color: #8A97A5; cursor: default; }
+@media (max-width: 899px) { .rr-sheet { max-height: 72vh; overflow-y: auto; } .rr-opts button { font-size: 15px; padding: 10px 12px; } }
+@media (max-width: 899px) { .rr-sheet { max-height: 66vh; } .rr-sheet:has(.rr-opts) .rr-you { display: none; } .rr-sheet:has(.rr-opts) .rr-move li:not(.on):not(.h) { display: none; } }
+.rr-nudge { background: var(--tint); color: var(--navy); border-left: 4px solid var(--teal); padding: 10px 14px; font-size: 15px; font-weight: 600; max-width: 760px; }

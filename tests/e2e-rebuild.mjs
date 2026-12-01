@@ -19,7 +19,7 @@ if (!process.env.SITE_URL) {
 const fail = (m) => { console.error("FAIL", m); process.exitCode = 1; };
 const browser = await chromium.launch();
 
-async function run(w, h, scen, lines, want, shots) {
+async function run(w, h, scen, lines, want, shots, guided = false) {
   const page = await browser.newPage({ viewport: { width: w, height: h } });
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
@@ -57,13 +57,27 @@ async function run(w, h, scen, lines, want, shots) {
   await page.getByRole("button", { name: "Dashboard", exact: true }).first().click();
   await page.locator(`[data-scen="${scen}"]`).click();
   await shot("brief");
+  if (!guided) await page.getByRole("radio", { name: /Level 2/ }).click();
   await page.getByRole("button", { name: "Go to the door" }).first().click();
   // The lead-up: step through the conversation so far, then the first objection arrives.
   await page.getByText("So far at this door").waitFor({ timeout: 10000 });
   await shot("leadup", false);
   while (await page.locator("#beat").count()) await page.locator("#beat").click();
   for (const [i, line] of lines.entries()) {
+    if (guided) {
+      // Guided level: tap the answer. No typing.
+      await page.locator("#opts").waitFor({ timeout: 25000 });
+      if (i === 1) await shot("guided", false);
+      await page.locator("#opts button", { hasText: line }).click();
+      continue;
+    }
     await page.locator("#say:not([disabled])").waitFor({ timeout: 25000 });
+    if (i === 0 && scen === "first-no" && w > 1000) {
+      // Two answers she cannot follow: the options appear on their own, and they are a way out.
+      for (const junk of ["um, well, you know", "the thing is, right"]) { await page.fill("#say", junk); await page.getByRole("button", { name: "Say it" }).click(); await page.locator("#say:not([disabled])").waitFor({ timeout: 25000 }); }
+      await page.locator("#opts").waitFor({ timeout: 10000 });
+      await shot("stuck", false);
+    }
     if (i === 1) await shot("door", false);
     await page.fill("#say", line);
     await page.getByRole("button", { name: "Say it" }).click();
@@ -106,7 +120,7 @@ async function run(w, h, scen, lines, want, shots) {
   await page.close();
 }
 const ask = "Fair enough. Do you mind if I ask a question? Setting time aside, does what we do make sense to you?";
-await run(390, 844, "first-no", [ask, one[0], one[1], one[2]], "Signed off", true);
+await run(390, 844, "first-no", [ask, one[0], one[1], one[2]], "Signed off", true, true);
 await run(1440, 900, "first-no", [ask, one[0], one[1], one[2]], "Signed off", true);
 await run(1440, 900, "genuine-no", [two[0], two[1], two[2], "Would you be against a second look anyway?"], "Not yet", true);
 await run(390, 844, "genuine-no", [two[0], two[1], two[2], "Thanks for your time. Have a good day."], "Signed off", false);

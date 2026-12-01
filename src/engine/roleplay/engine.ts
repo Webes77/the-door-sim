@@ -7,13 +7,13 @@ import type { ActionDef, Reaction } from "../types";
 
 export interface Word { id: string; label: string; keywords: string[]; source?: string; review: string }
 export interface Cite { quote: string; src: string }
-export interface Round { id: string; kind: string; objection: string; repeat: string; win: string; need: string[]; manual: string; source: string; genuine?: boolean; real?: Cite; parts?: { step: string; text: string }[]; why?: Cite }
+export interface Round { id: string; kind: string; objection: string; repeat: string; win: string; need: string[]; manual: string; source: string; genuine?: boolean; options?: { text: string; ok: boolean }[][]; real?: Cite; parts?: { step: string; text: string }[]; why?: Cite }
 export interface Check { id: string; text: string; test: string }
 export interface Roleplay {
   firstClose: string; maxTurns: number;
   actions: Word[]; avoid: Word[]; rounds: Round[]; lines: Record<string, string>; checklist: Check[]; coach?: Record<string, string>;
 }
-export interface Said { round: number; text: string; ids: string[]; avoid: string[]; reply: string; lines: string[]; reaction: Reaction; unclear?: boolean; pressed?: boolean }
+export interface Said { round: number; text: string; ids: string[]; avoid: string[]; reply: string; lines: string[]; reaction: Reaction; unclear?: boolean; pressed?: boolean; left?: boolean }
 export interface RoundState { ack: boolean; ackFirst: boolean; done: Set<string> | string[]; won: boolean; lost: boolean; turns: number; closes: string[] }
 export interface RpState { round: number; over: boolean; single?: boolean; lastClose: string; rounds: { ack: boolean; ackFirst: boolean; done: string[]; won: boolean; lost: boolean; turns: number; closes: string[] }[]; log: Said[] }
 
@@ -66,6 +66,11 @@ export function reduce(state: RpState, text: string, heard: { ids: string[]; avo
   // A genuine no: asking again is pressing. The only way through is to thank them and go.
   if (def.genuine && closes.length) { r.lost = true; say(rp.lines.pressed, "folded", { pressed: true }); next(); return s; }
 
+  // Saying thanks and nothing else is the rep leaving. The conversation ends here, it does not loop.
+  if (!def.genuine && heard.ids.includes("thanks") && heard.ids.every((id) => id === "thanks" || id === "ack")) {
+    r.lost = true; say(rp.lines.avoid, "folded", { left: true }); s.over = true; return s;
+  }
+
   const different = closes.some((m) => m !== s.lastClose);
   const has = (need: string) => (need === "reclose" ? different : need === "ack" ? r.ack : r.done.includes(need));
   if (def.need.every(has)) {
@@ -86,6 +91,24 @@ export function reduce(state: RpState, text: string, heard: { ids: string[]; avo
   return s;
 }
 
+/** The way out: move past an objection without answering it. It shows as not reached. */
+export function skipRound(state: RpState, rp: Roleplay): RpState {
+  const s: RpState = structuredClone(state);
+  s.round += 1;
+  if (s.single || s.round >= rp.rounds.length) s.over = true;
+  return s;
+}
+
+/** The three answers offered at this point in an objection, in a fixed order that moves from one objection to the next. */
+export function optionsFor(state: RpState, rp: Roleplay): { text: string; ok: boolean }[] {
+  const def = rp.rounds[Math.min(state.round, rp.rounds.length - 1)], r = state.rounds[Math.min(state.round, rp.rounds.length - 1)];
+  const stages = def.options ?? [];
+  if (!stages.length) return [];
+  const stage = stages[Math.min(r.turns, stages.length - 1)];
+  const shift = (state.round + r.turns) % stage.length;
+  return stage.map((_, i) => stage[(i + shift) % stage.length]);
+}
+
 export interface CheckResult { id: string; text: string; state: "shown" | "not_yet" | "not_tested"; evidence: string[] }
 /** The coach note: short sentences built from engine facts and the pack's own wording. Nothing here is invented. */
 export function coachNote(s: RpState, rp: Roleplay): string[] {
@@ -95,6 +118,7 @@ export function coachNote(s: RpState, rp: Roleplay): string[] {
   out.push(fill(c.kept, { won: r.won, rounds: r.rounds }));
   for (const a of r.avoided) out.push(fill(c.avoid, { label: a.label }));
   if (s.log.some((l) => l.pressed)) out.push(c.pressed);
+  if (s.log.some((l) => l.left)) out.push(c.left);
   if (s.rounds.some((x) => x.turns > 0 && (!x.ackFirst || !x.ack) && rp.rounds[s.rounds.indexOf(x)].need.includes("ack"))) out.push(c.late);
   const miss = r.checks.find((x) => x.state === "not_yet" && x.id !== "c_ack");
   if (miss) out.push(fill(c.next, { item: miss.text }));
