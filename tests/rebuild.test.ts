@@ -149,12 +149,12 @@ describe("Rebuild Relief onboarding compliance: the spoken check", () => {
 });
 
 describe("Rebuild Relief role play: levels and ways out", () => {
-  it("offers three answers at every step: one that works and two the manual rules out", () => {
+  it("offers answers at every step: at least one that works and two the manual rules out", () => {
     for (const sc of pack.scenarios) {
       for (const [i, r] of sc.rounds.entries()) {
         for (const stage of r.options) {
-          expect(stage.filter((o) => o.ok)).toHaveLength(1);
-          expect(stage).toHaveLength(3);
+          expect(stage.filter((o) => o.ok).length).toBeGreaterThanOrEqual(1);
+          expect(stage.filter((o) => !o.ok)).toHaveLength(2);
           for (const o of stage) {
             const heard = classify(o.text, sc);
             if (o.ok) expect(heard.avoid, o.text).toEqual([]);
@@ -163,6 +163,22 @@ describe("Rebuild Relief role play: levels and ways out", () => {
         }
       }
     }
+  });
+  it("wins every objection for a guided rep who picks the Field Manual's other way", () => {
+    for (const sc of pack.scenarios) {
+      let s = start(sc);
+      for (let n = 0; n < 12 && !s.over; n++) { const pick = optionsFor(s, sc).filter((o) => o.ok).at(-1)!; s = reduce(s, pick.text, classify(pick.text, sc), sc); }
+      expect(s.over, sc.id).toBe(true);
+      expect(s.rounds.every((r) => r.won), sc.id).toBe(true);
+    }
+  });
+  it("answers a label, a calibrated question and a demand line without closing the door", () => {
+    const sc = pack.scenarios[0];
+    const say = (t: string) => reduce(start(sc), t, classify(t, sc), sc).log[0];
+    expect(say("It seems like something is holding you back.").reply).toBe(sc.lines.label);
+    expect(say("What would it look like for us to give you that confidence?").reply).toBe(sc.lines.calibrated);
+    expect(say("It's like a skin check. You're not expecting bad news, but you'd rather know.").reply).toBe(sc.lines.demand);
+    for (const r of sc.rounds) for (const m of r.more ?? []) expect(classify(m.text, sc).avoid, m.text).toEqual([]);
   });
   it("signs off a guided rep who picks the working answer every time", () => {
     for (const sc of pack.scenarios) {

@@ -176,6 +176,13 @@ Updated at the end of every session.
     - The classifier is given a plain definition of each move (`gloss` in the pack) and told to count loose wording.
     - 74 tests and six headless runs pass.
 
+29. 1 December 2026, James said the pitch and the objection content were too thin to hold a client's interest, and that an objection has more than one way through. Done on `claude/rebuild-day-one` and redeployed:
+    - The lead-up is now Rhys's pitch from the 1 December team call, in six beats: opening, ownership, the hailstone question, the problem and the solar question, how we help, the close. "How we help" stops after step two (the claim lodged on the homeowner's behalf, which module 2.1 also says) and ends on Field Manual B5's "last screw" line. His referral fee and excess lines stay out.
+    - Three more moves from the Field Manual, each with its own recorded reply: a label (A16), a calibrated question (A16, B17) and a demand line (B17). More phrasings count as an acknowledgement, the question and a no-oriented close (B11, B13, B15).
+    - Each objection lists "Other ways the Field Manual gives you", word for word with section ids, in the briefing, the help panel and the sign-off. Guided reps get a second working answer on five objections.
+    - Ten new recordings (five per homeowner). 76 tests and six headless runs pass.
+    - Left out on purpose: every line on the held-back list in `docs/plan.md` section 5, including the premium rebuttal, the "five to seven years" lines and the insurer comparisons.
+
 ## Known issues
 
 Rebuild Relief concept:

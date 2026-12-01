@@ -425,3 +425,7 @@ html:has(.rr), body:has(.rr) { background: #FAF9F6; margin: 0; }
 .rr-ones span { display: flex; flex-direction: column; gap: 2px; font-size: 15px; }
 .rr-ones b { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-deep); }
 .rr-ones .rr-link { flex: none; font-size: 14px; color: var(--navy); font-weight: 700; }
+
+.rr-more { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.rr-more li { border-left: 3px solid var(--teal); padding-left: 10px; display: flex; flex-direction: column; gap: 2px; }
+.rr-more i { font-style: normal; font-size: 12px; color: var(--muted); }

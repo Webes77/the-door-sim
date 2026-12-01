@@ -288,6 +288,7 @@ export function Door({ rp, name, level, edits, state, setState, onDone, onQuit }
         {beat >= 0 ? (
           <div className="rr-lead-up">
             <p className="rr-who">{rp.leadupLabels.title} · {beat + 1} of {rp.leadup.length} · {rp.leadup[beat].stage}</p>
+            {(rp.leadup[beat] as { note?: string }).note && <p className="rr-scene">{(rp.leadup[beat] as { note?: string }).note}</p>}
             <p className="rr-yousaid"><b>You</b><span className="rr-type" aria-label={youLine}><span aria-hidden="true">{youLine.slice(0, typed)}</span>{typed < youLine.length && <em aria-hidden="true" />}<span className="rr-ghost" aria-hidden="true">{youLine.slice(typed)}</span></span><i>{rp.leadup[beat].cite ?? `Module ${rp.leadup[beat].src}`}</i></p>
             <p className="rr-cap" aria-live="polite">{replied && rp.leadup[beat].they ? rp.leadup[beat].they : "\u00a0"}</p>
             <div className="rr-lead-foot">
@@ -389,6 +390,12 @@ function Anatomy({ r, edited }: { r: Round; edited?: string }) {
           : <p>{r.manual}</p>}
         <p className="rr-src">{pack.client.source}, module {r.source}</p>
       </div>
+      {r.more?.length ? (
+        <div>
+          <p className="rr-label">{pack.roleplay.alts.more}</p>
+          <ul className="rr-more">{r.more.map((m) => <li key={m.text}><span>{clean(m.text)}</span><i>{m.src}</i></li>)}</ul>
+        </div>
+      ) : null}
       {r.why && <div><p className="rr-label">Why it works</p><p>{clean(r.why.quote)}</p><p className="rr-src">{r.why.src}</p></div>}
     </div>
   );

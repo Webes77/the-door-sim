@@ -64,7 +64,10 @@
         "totally",
         "absolutely",
         "hear you",
-        "right to ask"
+        "right to ask",
+        "completely understand",
+        "totally understand",
+        "understand that"
       ],
       "review": "pending",
       "gloss": "Shows the homeowner they were heard before responding, in any friendly words"
@@ -84,7 +87,9 @@
         "mind if i ask",
         "can i ask you",
         "like the idea",
-        "see the value"
+        "see the value",
+        "actually make sense",
+        "makes sense"
       ],
       "review": "pending",
       "gloss": "Asks whether the service makes sense to the homeowner, setting the stated reason aside"
@@ -122,7 +127,15 @@
         "would you be opposed",
         "opposed to",
         "any reason not to",
-        "would it hurt"
+        "would it hurt",
+        "terrible idea",
+        "ridiculous to think",
+        "is it ridiculous",
+        "one more check",
+        "rule it out",
+        "whats the worst that could happen",
+        "expert eyes",
+        "qualified eye"
       ],
       "review": "pending",
       "gloss": "Asks for the booking with a question the homeowner agrees to by saying no"
@@ -197,7 +210,11 @@
         "look at the roof",
         "up on the roof",
         "whats up there",
-        "checked since the storm"
+        "checked since the storm",
+        "properly assessed",
+        "had it assessed",
+        "already had it properly",
+        "not something youve thought about"
       ],
       "review": "pending"
     },
@@ -263,6 +280,50 @@
         "not able to say",
         "cant say"
       ],
+      "review": "pending"
+    },
+    {
+      "id": "label",
+      "label": "Labelled what you noticed",
+      "gloss": "Says out loud what the homeowner seems to be feeling, as an observation",
+      "keywords": [
+        "sounds like",
+        "seems like",
+        "looks like",
+        "feels like",
+        "holding you back"
+      ],
+      "source": "Field Manual A16",
+      "review": "pending"
+    },
+    {
+      "id": "calibrated",
+      "label": "Asked a calibrated question",
+      "gloss": "Asks an open what or how question that puts the homeowner in problem-solving mode",
+      "keywords": [
+        "what would it look like",
+        "give you that confidence",
+        "give you the confidence",
+        "what would be important to you",
+        "dont want to assume"
+      ],
+      "source": "Field Manual A16",
+      "review": "pending"
+    },
+    {
+      "id": "demand",
+      "label": "Raised the cost of not knowing",
+      "gloss": "Asks what happens if the roof is never checked, without inventing urgency",
+      "keywords": [
+        "what would happen if you dont",
+        "if you dont get it checked",
+        "like a skin check",
+        "skin check",
+        "rather know",
+        "next twenty years",
+        "pass this house on"
+      ],
+      "source": "Field Manual B17",
       "review": "pending"
     }
   ],
@@ -463,8 +524,30 @@
               {
                 "text": "It's today only, I won't be back this way.",
                 "ok": false
+              },
+              {
+                "text": "I hear what you're saying. Would it be a terrible idea to at least have it checked?",
+                "ok": true
               }
             ]
+          ],
+          "more": [
+            {
+              "text": "I hear what you're saying. Let me ask you: does what we do actually make sense to you? Do you like the idea?",
+              "src": "Field Manual A20"
+            },
+            {
+              "text": "It seems like something is holding you back.",
+              "src": "Field Manual A16"
+            },
+            {
+              "text": "It's like a skin check. You're not expecting bad news, but you'd rather know.",
+              "src": "Field Manual B17"
+            },
+            {
+              "text": "Would it be a terrible idea to at least have it checked?",
+              "src": "Field Manual B11"
+            }
           ]
         },
         {
@@ -514,8 +597,30 @@
               {
                 "text": "No worries, I'll come back later then.",
                 "ok": false
+              },
+              {
+                "text": "Fair enough. Would it be unreasonable for us to do one more check? Guys are in the area anyway. What's the worst that could happen?",
+                "ok": true
               }
             ]
+          ],
+          "more": [
+            {
+              "text": "Is it ridiculous to think your roof might have been affected?",
+              "src": "Field Manual B11"
+            },
+            {
+              "text": "Have you thought about what would happen if you don't get it checked?",
+              "src": "Field Manual B17"
+            },
+            {
+              "text": "Would it be unreasonable for us to do one more check? Guys are in the area anyway. What's the worst that could happen?",
+              "src": "Field Manual B13"
+            },
+            {
+              "text": "Would you be against having a free inspection just to rule it out?",
+              "src": "Field Manual B11"
+            }
           ]
         },
         {
@@ -567,6 +672,12 @@
                 "ok": false
               }
             ]
+          ],
+          "more": [
+            {
+              "text": "I hear what you're saying. Let me ask you a question: does what we do make sense to you? Do you like the idea?",
+              "src": "Field Manual B19"
+            }
           ]
         }
       ],
@@ -579,7 +690,10 @@
         "unclear": "Sorry, what do you mean?",
         "timeout": "Look, just leave it with me.",
         "end": "Alright then. Book it in.",
-        "pressed": ""
+        "pressed": "",
+        "label": "Maybe. I just don't like deciding things on the doorstep.",
+        "calibrated": "I'd want to know what I'm agreeing to, I suppose.",
+        "demand": "Not really, no."
       },
       "checklist": [
         {
@@ -630,10 +744,10 @@
         {
           "you": "Hey, my name's {name}. I'm from Rebuild Relief. We've just done a few inspections in the area for the hail storm. Just out of curiosity, have you had anyone independent and professionally trained to check your roof?",
           "src": "1.2",
+          "cite": "Rhys's opening, team call, 1 December 2026",
           "stage": "The introduction",
           "they": "No, not since the storm.",
           "pose": "open",
-          "cite": "Rhys's opening, team call, 1 December 2026",
           "review": "pending"
         },
         {
@@ -644,21 +758,40 @@
           "pose": "open"
         },
         {
-          "you": "As you can imagine, hailstones cause dents on the sheets, and those dents can cause water leaks and rust. The challenge is most people believe their roof looks fine. Step one, we offer a free roof inspection, no obligation. Our guys jump on the roof, chalk it all out, and they'll show you the photos.",
+          "you": "Were you home at the time of the hail storm? Were the hailstones a bit bigger than that?",
           "src": "3.1",
-          "stage": "Presenting",
+          "cite": "Rhys's pitch, team call, 1 December 2026",
+          "stage": "The question",
+          "note": "You open the booklet at the photo of the hailstones.",
+          "they": "Oh, we had some big ones.",
+          "pose": "lean",
+          "review": "pending"
+        },
+        {
+          "you": "As you can imagine, hailstones like that cause dents like this on the sheets. The challenge here is most people believe their roof looks fine. Those dents lap the sheets, which cause water leaks. Those dents on the sheets can cause rust. Just out of curiosity, have you got solar?",
+          "src": "3.1",
+          "cite": "Rhys's pitch, team call, 1 December 2026",
+          "stage": "The problem",
+          "they": "Yeah, we've got solar.",
+          "pose": "open",
+          "review": "pending"
+        },
+        {
+          "you": "If the hail is hitting the roof like that, imagine what it's done to your solar panels. Look how we help. Step one, we offer a free roof inspection, no obligation. Our guys jump on the roof, chalk it all out, and they'll show you the photos. Step two, if you have damage, we can submit the insurance claim on your behalf. We go all the way from finding the damage until the last screw goes in the roof.",
+          "src": "3.1",
+          "cite": "Rhys's pitch, team call, 1 December 2026, and Field Manual B5",
+          "stage": "How we help",
           "they": "Right. That's thorough.",
           "pose": "lean",
-          "cite": "Rhys's pitch, team call, 1 December 2026",
           "review": "pending"
         },
         {
           "you": "We're working through the area this week. What's the best day to get someone out to you?",
           "src": "3.2",
+          "cite": "Field Manual B8",
           "stage": "The close",
           "they": "",
           "pose": "hesitate",
-          "cite": "Field Manual B8",
           "review": "pending"
         }
       ]
@@ -727,8 +860,26 @@
               {
                 "text": "No worries, I can come back at four o'clock.",
                 "ok": false
+              },
+              {
+                "text": "I hear what you're saying. Would it be a terrible idea to at least have it checked?",
+                "ok": true
               }
             ]
+          ],
+          "more": [
+            {
+              "text": "I hear what you're saying. Let me ask you: does what we do actually make sense to you? Do you like the idea?",
+              "src": "Field Manual A20"
+            },
+            {
+              "text": "What would it look like for us to give you that confidence?",
+              "src": "Field Manual B17"
+            },
+            {
+              "text": "Would it be a terrible idea to at least have it checked?",
+              "src": "Field Manual B11"
+            }
           ]
         },
         {
@@ -777,8 +928,22 @@
               {
                 "text": "It's today only, I won't be back this way.",
                 "ok": false
+              },
+              {
+                "text": "Would it be unreasonable to get a set of expert eyes on it?",
+                "ok": true
               }
             ]
+          ],
+          "more": [
+            {
+              "text": "We come out, we check it, we tell you what's there. If there's nothing, we shake hands and leave.",
+              "src": "Field Manual B15"
+            },
+            {
+              "text": "Would it be unreasonable to get a set of expert eyes on it?",
+              "src": "Field Manual B15"
+            }
           ]
         },
         {
@@ -824,8 +989,18 @@
               {
                 "text": "That's not true, everyone on this street needs it.",
                 "ok": false
+              },
+              {
+                "text": "Completely understand. Just so I'm clear: is that because you've already had it properly assessed, or just not something you've thought about?",
+                "ok": true
               }
             ]
+          ],
+          "more": [
+            {
+              "text": "Completely understand. Just so I'm clear: is that because you've already had it properly assessed, or just not something you've thought about?",
+              "src": "Field Manual B15"
+            }
           ]
         },
         {
@@ -876,7 +1051,10 @@
         "unclear": "Sorry, what's that?",
         "timeout": "Look, just leave it with me.",
         "pressed": "Mate, I said no. See you later.",
-        "end": ""
+        "end": "",
+        "label": "Maybe. I just don't love being sold to at the door.",
+        "calibrated": "Dunno. I'd want to know what I'm in for.",
+        "demand": "Can't say I have."
       },
       "checklist": [
         {
@@ -918,10 +1096,10 @@
         {
           "you": "Hey, my name's {name}. I'm from Rebuild Relief. We've just done a few inspections in the area for the hail storm. Just out of curiosity, have you had anyone independent and professionally trained to check your roof?",
           "src": "1.2",
+          "cite": "Rhys's opening, team call, 1 December 2026",
           "stage": "The introduction",
           "they": "Nah. Haven't had anyone up there.",
           "pose": "open",
-          "cite": "Rhys's opening, team call, 1 December 2026",
           "review": "pending"
         },
         {
@@ -932,21 +1110,40 @@
           "pose": "open"
         },
         {
-          "you": "As you can imagine, hailstones cause dents on the sheets, and those dents can cause water leaks and rust. The challenge is most people believe their roof looks fine. Step one, we offer a free roof inspection, no obligation. Our guys jump on the roof, chalk it all out, and they'll show you the photos.",
+          "you": "Were you home at the time of the hail storm? Were the hailstones a bit bigger than that?",
           "src": "3.1",
-          "stage": "Presenting",
+          "cite": "Rhys's pitch, team call, 1 December 2026",
+          "stage": "The question",
+          "note": "You open the booklet at the photo of the hailstones.",
+          "they": "Yeah, some big ones.",
+          "pose": "lean",
+          "review": "pending"
+        },
+        {
+          "you": "As you can imagine, hailstones like that cause dents like this on the sheets. The challenge here is most people believe their roof looks fine. Those dents lap the sheets, which cause water leaks. Those dents on the sheets can cause rust. Just out of curiosity, have you got solar?",
+          "src": "3.1",
+          "cite": "Rhys's pitch, team call, 1 December 2026",
+          "stage": "The problem",
+          "they": "Yeah, got solar.",
+          "pose": "open",
+          "review": "pending"
+        },
+        {
+          "you": "If the hail is hitting the roof like that, imagine what it's done to your solar panels. Look how we help. Step one, we offer a free roof inspection, no obligation. Our guys jump on the roof, chalk it all out, and they'll show you the photos. Step two, if you have damage, we can submit the insurance claim on your behalf. We go all the way from finding the damage until the last screw goes in the roof.",
+          "src": "3.1",
+          "cite": "Rhys's pitch, team call, 1 December 2026, and Field Manual B5",
+          "stage": "How we help",
           "they": "Fair enough.",
           "pose": "sceptical",
-          "cite": "Rhys's pitch, team call, 1 December 2026",
           "review": "pending"
         },
         {
           "you": "We're working through the area this week. What's the best day to get someone out to you?",
           "src": "3.2",
+          "cite": "Field Manual B8",
           "stage": "The close",
           "they": "",
           "pose": "hesitate",
-          "cite": "Field Manual B8",
           "review": "pending"
         }
       ]
@@ -1117,7 +1314,10 @@
         "unclear": "Sorry, what do you mean?",
         "timeout": "Look, just leave it with me.",
         "end": "",
-        "pressed": ""
+        "pressed": "",
+        "label": "Maybe. I just don't like deciding things on the doorstep.",
+        "calibrated": "I'd want to know what I'm agreeing to, I suppose.",
+        "demand": "Not really, no."
       },
       "checklist": [
         {
@@ -1166,10 +1366,10 @@
         {
           "you": "Hey, my name's {name}. I'm from Rebuild Relief. We've just done a few inspections in the area for the hail storm. Just out of curiosity, have you had anyone independent and professionally trained to check your roof?",
           "src": "1.2",
+          "cite": "Rhys's opening, team call, 1 December 2026",
           "stage": "The introduction",
           "they": "No, not since the storm.",
           "pose": "open",
-          "cite": "Rhys's opening, team call, 1 December 2026",
           "review": "pending"
         },
         {
@@ -1182,10 +1382,10 @@
         {
           "you": "We're working through the area this week. What's the best day to get someone out to you?",
           "src": "3.2",
+          "cite": "Field Manual B8",
           "stage": "The close",
           "they": "Thursday afternoon, I suppose.",
           "pose": "happy",
-          "cite": "Field Manual B8",
           "review": "pending"
         }
       ]
@@ -1272,7 +1472,8 @@
         ],
         "src": "modules 3.2 and 4.1"
       }
-    ]
+    ],
+    "more": "Other ways the Field Manual gives you"
   },
   "leadupLabels": {
     "title": "So far at this door",
@@ -1290,7 +1491,7 @@
         "n": 1,
         "name": "Guided",
         "who": "New rep",
-        "p": "Three answers to choose from at every step."
+        "p": "Answers to choose from at every step. More than one can work."
       },
       {
         "n": 2,

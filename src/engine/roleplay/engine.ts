@@ -7,7 +7,7 @@ import type { ActionDef, Reaction } from "../types";
 
 export interface Word { id: string; label: string; keywords: string[]; source?: string; hard?: boolean; review: string }
 export interface Cite { quote: string; src: string }
-export interface Round { id: string; kind: string; objection: string; repeat: string; win: string; need: string[]; manual: string; source: string; genuine?: boolean; options?: { text: string; ok: boolean }[][]; real?: Cite; parts?: { step: string; text: string }[]; why?: Cite }
+export interface Round { id: string; kind: string; objection: string; repeat: string; win: string; need: string[]; manual: string; source: string; genuine?: boolean; options?: { text: string; ok: boolean }[][]; real?: Cite; more?: { text: string; src: string }[]; parts?: { step: string; text: string }[]; why?: Cite }
 export interface Check { id: string; text: string; test: string }
 export interface Roleplay {
   firstClose: string; maxTurns: number;
@@ -93,6 +93,8 @@ export function reduce(state: RpState, text: string, heard: { ids: string[]; avo
   else if (closes.length && !r.ack) say(def.repeat, "folded");
   else if (heard.ids.includes("fff")) say(rp.lines.fff, "lean");
   else if (heard.ids.includes("question")) say(rp.lines.question, "open");
+  // Any other move the pack gives the homeowner an answer for: a label, a calibrated question, and so on.
+  else if (heard.ids.some((id) => id !== "ack" && rp.lines[id])) say(rp.lines[heard.ids.find((id) => id !== "ack" && rp.lines[id])!], "open");
   else if (acked) say(rp.lines.ack, "open");
   else say(def.repeat, "hesitate");
   return s;
