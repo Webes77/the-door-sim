@@ -45,6 +45,11 @@ async function run(w, h, scen, lines, want, shots, guided = false) {
   if (!(await page.locator("#ask cite").first().textContent()).includes("module 4.2")) fail("the manual answer has no module");
   await shot("manual"); await wide("field manual");
   if (await page.getByText("Belfort").count()) fail("an author is named on the Field Manual page");
+  // Area prep: read the street, pick an opener, see why it fits.
+  await page.getByRole("button", { name: "Area prep", exact: true }).click();
+  await page.locator(".rr-pick button").first().click();
+  await page.locator(".rr-pick p .rr-tag").first().waitFor({ timeout: 5000 });
+  await shot("prep"); await wide("area prep");
   // The owner can change the manual's wording and the training shows the new words.
   if (await page.getByRole("button", { name: "Update training", exact: true }).count()) fail("a rep can see the page that edits the training");
   await page.getByRole("radio", { name: "Owner view" }).click();
@@ -63,7 +68,7 @@ async function run(w, h, scen, lines, want, shots, guided = false) {
   await page.getByText("So far at this door").waitFor({ timeout: 10000 });
   await shot("leadup", false);
   // Some stages offer two ways to say the line. Take the first, then step on.
-  while (await page.locator("#beat, #ways button").count()) { if (await page.locator("#ways button").count()) await page.locator("#ways button").first().click(); else await page.locator("#beat").click(); }
+  while (await page.locator("#beat, #ways button").count()) { if (await page.locator("#ways button").count()) await page.locator("#ways button:not([disabled])").first().click(); else await page.locator("#beat").click(); }
   for (const [i, line] of lines.entries()) {
     if (guided) {
       // Guided level: tap the answer. No typing.

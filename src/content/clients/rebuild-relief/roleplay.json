@@ -800,38 +800,48 @@
           ]
         },
         {
-          "stage": "The pre-emptive strike",
-          "you": "Look, I know you've probably had a few companies knock lately, so I'll keep it quick.",
-          "src": "",
-          "cite": "Field Manual B2",
-          "they": "Yeah, a couple.",
-          "pose": "open",
-          "why": "Name the objection before they raise it. You take the sting out of it and signal that you have nothing to hide.",
-          "whySrc": "Field Manual B2",
-          "review": "pending",
-          "phase": "Introduction",
-          "alt": [
-            {
-              "you": "I know you've probably had a few companies come through lately. Let me tell you why I'm still here.",
-              "cite": "Field Manual B13"
-            }
-          ]
-        },
-        {
           "stage": "Why you are here",
-          "you": "Now the reason I'm in your area today is we've just done a few roof inspections off that hail storm. Just out of curiosity, were you home at the time of the hail storm?",
+          "phase": "Introduction",
+          "you": "We've just completed an inspection around the corner and found hail damage from the recent storm, so I'm letting the neighbours know while we're here.",
           "src": "",
-          "cite": "Training introduction, agreed 3 November 2026, and Rhys, team call, 1 December 2026",
-          "they": "We were, yeah. It was loud.",
+          "cite": "Module 1.2",
+          "they": "Oh, right.",
           "pose": "open",
           "why": "The WHY is what earns you the next ten seconds.",
           "whySrc": "Field Manual B1",
           "review": "pending",
-          "phase": "Introduction",
           "alt": [
             {
-              "you": "We're just in the area, done a few hail inspections on the roofs. Were you home at the time of the hail storm?",
-              "cite": "Rhys, team call, 1 December 2026"
+              "you": "Now the reason I'm in your area today is we've just done a few roof inspections off that hail storm.",
+              "cite": "Training introduction, agreed 3 November 2026, and Rhys, team call, 1 December 2026"
+            },
+            {
+              "you": "Look, I know you've probably had a few companies knock lately, so I'll keep it quick.",
+              "cite": "Field Manual B2",
+              "fit": false,
+              "whyNot": "Nobody has knocked on this street. This line is for streets that have been worked: \"In areas that have been heavily worked, some homeowners have assembled their response before you arrive.\"",
+              "whyNotSrc": "Field Manual B7"
+            }
+          ]
+        },
+        {
+          "stage": "The opening question",
+          "phase": "Introduction",
+          "you": "Just out of curiosity, were you home at the time of the hail storm?",
+          "src": "",
+          "cite": "Rhys, team call, 1 December 2026",
+          "they": "We were, yeah. It was loud.",
+          "pose": "open",
+          "why": "If it's fresh, I'm just saying were you home at the time of the hail storm. If it's not fresh, I'm asking, have you had anyone professionally trained and independent to check your roof.",
+          "whySrc": "Rhys, team call, 1 December 2026",
+          "review": "pending",
+          "alt": [
+            {
+              "you": "Just out of curiosity, have you had anyone independent and professionally trained to check your roof?",
+              "cite": "Rhys, team call, 1 December 2026",
+              "fit": false,
+              "whyNot": "This storm was two weeks ago. Rhys keeps this question for older storms: \"If it's not fresh, I'm asking, have you had anyone professionally trained and independent to check your roof.\"",
+              "whyNotSrc": "Rhys, team call, 1 December 2026"
             }
           ]
         },
@@ -949,7 +959,25 @@
           "review": "pending",
           "phase": "Close"
         }
-      ]
+      ],
+      "intel": {
+        "review": "pending",
+        "title": "Street intel",
+        "items": [
+          {
+            "k": "The storm",
+            "v": "Two weeks ago. Hail."
+          },
+          {
+            "k": "This street",
+            "v": "Nobody has knocked here yet."
+          },
+          {
+            "k": "Nearby",
+            "v": "We completed an inspection around the corner this morning and found hail damage."
+          }
+        ]
+      }
     },
     {
       "id": "genuine-no",
@@ -1268,6 +1296,7 @@
         },
         {
           "stage": "The pre-emptive strike",
+          "phase": "Introduction",
           "you": "Look, I know you've probably had a few companies knock lately, so I'll keep it quick.",
           "src": "",
           "cite": "Field Manual B2",
@@ -1276,43 +1305,40 @@
           "why": "Name the objection before they raise it. You take the sting out of it and signal that you have nothing to hide.",
           "whySrc": "Field Manual B2",
           "review": "pending",
-          "phase": "Introduction",
           "alt": [
             {
               "you": "I know you've probably had a few companies come through lately. Let me tell you why I'm still here.",
               "cite": "Field Manual B13"
+            },
+            {
+              "you": "We've just completed an inspection around the corner and found hail damage from the recent storm, so I'm letting the neighbours know while we're here.",
+              "cite": "Module 1.2",
+              "fit": false,
+              "whyNot": "There is no inspection of ours near here today. The manual says of this line: \"Use this only when it is true.\"",
+              "whyNotSrc": "Module 1.2"
             }
           ]
         },
         {
           "stage": "Why you are here",
-          "you": "Now the reason I'm in your area today is we've just done a few roof inspections off that hail storm. Just out of curiosity, were you home at the time of the hail storm?",
-          "src": "",
-          "cite": "Training introduction, agreed 3 November 2026, and Rhys, team call, 1 December 2026",
-          "they": "Yeah, I was home. Bloody loud.",
-          "pose": "open",
-          "why": "The WHY is what earns you the next ten seconds.",
-          "whySrc": "Field Manual B1",
-          "review": "pending",
           "phase": "Introduction",
-          "alt": [
-            {
-              "you": "We're just in the area, done a few hail inspections on the roofs. Were you home at the time of the hail storm?",
-              "cite": "Rhys, team call, 1 December 2026"
-            }
-          ]
-        },
-        {
-          "stage": "Rapport",
-          "you": "Did you see the hailstones? I've heard they were this big.",
+          "you": "We've just done a few inspections in the area for the hail storm. Just out of curiosity, have you had anyone independent and professionally trained to check your roof?",
           "src": "",
           "cite": "Rhys, team call, 1 December 2026",
-          "they": "Yeah, some big ones.",
-          "pose": "lean",
-          "why": "Real reciprocity in a D2D context is acting like a professional and asking good questions.",
-          "whySrc": "Field Manual A9",
+          "they": "Nah. Haven't had anyone up there.",
+          "pose": "open",
+          "why": "If it's more than say two months old, three months old, people don't remember as much.",
+          "whySrc": "Rhys, team call, 1 December 2026",
           "review": "pending",
-          "phase": "Introduction"
+          "alt": [
+            {
+              "you": "We've just done a few roof inspections in the area off that hail storm. Just out of curiosity, were you home at the time of the hail storm?",
+              "cite": "Rhys, team call, 1 December 2026",
+              "fit": false,
+              "whyNot": "This storm was seven months ago. Rhys: \"If it's more than say two months old, three months old, people don't remember as much. So I wouldn't be opening with that question.\"",
+              "whyNotSrc": "Rhys, team call, 1 December 2026"
+            }
+          ]
         },
         {
           "stage": "Qualifying",
@@ -1333,26 +1359,8 @@
           ]
         },
         {
-          "stage": "Qualifying",
-          "you": "Have you had your roof inspected since the storms?",
-          "src": "",
-          "cite": "Field Manual B3",
-          "they": "Nah. Haven't had anyone up there.",
-          "pose": "open",
-          "why": "Genuine curiosity tone. Warm, conversational. Not interrogating, gathering.",
-          "whySrc": "Field Manual B5",
-          "review": "pending",
-          "phase": "Qualification",
-          "alt": [
-            {
-              "you": "Just out of curiosity, have you had anyone independent and professionally trained to check your roof?",
-              "cite": "Rhys, team call, 1 December 2026"
-            }
-          ]
-        },
-        {
           "stage": "The problem",
-          "you": "As you can imagine, hailstones like that cause dents on the sheets. The challenge here is most people believe their roof looks fine. Those dents lap the sheets, which cause water leaks. Those dents on the sheets can cause rust. Just out of curiosity, have you got solar?",
+          "you": "As you can imagine, hailstones cause dents on the sheets. The challenge here is most people believe their roof looks fine. Those dents lap the sheets, which cause water leaks. Those dents on the sheets can cause rust. Just out of curiosity, have you got solar?",
           "src": "",
           "cite": "Rhys, team call, 1 December 2026",
           "they": "Yeah, got solar.",
@@ -1416,7 +1424,25 @@
           "review": "pending",
           "phase": "Close"
         }
-      ]
+      ],
+      "intel": {
+        "review": "pending",
+        "title": "Street intel",
+        "items": [
+          {
+            "k": "The storm",
+            "v": "Seven months ago. Hail."
+          },
+          {
+            "k": "This street",
+            "v": "Heavily worked. Three companies have been through this fortnight."
+          },
+          {
+            "k": "Nearby",
+            "v": "No inspection of ours near here today."
+          }
+        ]
+      }
     },
     {
       "id": "dont-answer",
@@ -1699,7 +1725,25 @@
           "review": "pending",
           "phase": "Close"
         }
-      ]
+      ],
+      "intel": {
+        "review": "pending",
+        "title": "Street intel",
+        "items": [
+          {
+            "k": "The storm",
+            "v": "Two weeks ago. Hail."
+          },
+          {
+            "k": "This street",
+            "v": "Worked. A few companies have been through."
+          },
+          {
+            "k": "Nearby",
+            "v": "No inspection of ours near here today."
+          }
+        ]
+      }
     }
   ],
   "coach": {
@@ -1798,7 +1842,9 @@
     "review": "pending",
     "why": "Why",
     "sofar": "The conversation so far",
-    "ways": "Two ways to say it. Both work. Pick one."
+    "ways": "Two ways to say it. Both work. Pick one.",
+    "fit": "Check the street intel. Which line fits this door?",
+    "misfit": "That line does not fit this street."
   },
   "levels": {
     "review": "pending",

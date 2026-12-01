@@ -120,6 +120,7 @@ export function Brief({ rp, edits, level, setLevel, onBack, onGo, onOne }: { rp:
             <div className="rr-callout warn">
               <p className="rr-label">Where you are</p>
               <p>{rp.scene}</p>
+              {rp.intel && <dl className="rr-intel light"><dt>{rp.intel.title}</dt>{rp.intel.items.map((it) => <dd key={it.k}><b>{it.k}</b>{it.v}</dd>)}</dl>}
             </div>
             <button className="rr-btn teal rr-go wide" onClick={() => { unlock(); onGo(); }}>Go to the door <span aria-hidden="true">→</span></button>
             <p className="rr-foot">{pack.client.source}, module {rp.module}.</p>
@@ -152,12 +153,19 @@ export function Door({ rp, name, level, edits, state, setState, onDone, onQuit }
   const timers = useRef<number[]>([]);
   const stopBeat = () => { timers.current.forEach((t) => { window.clearTimeout(t); window.clearInterval(t); }); timers.current = []; };
   // Most stages have more than one way to say them. The rep picks; either way the homeowner answers the same.
-  const waysOf = (b: number) => { const bt = rp.leadup[b] as { you: string; cite?: string; src: string; alt?: { you: string; cite: string }[] }; return [{ you: bt.you, cite: bt.cite || `Module ${bt.src}` }, ...(bt.alt ?? [])]; };
+  type Way = { you: string; cite: string; fit?: boolean; whyNot?: string; whyNotSrc?: string };
+  const waysOf = (b: number): Way[] => {
+    const bt = rp.leadup[b] as { you: string; cite?: string; src: string; alt?: Way[] };
+    const all: Way[] = [{ you: bt.you, cite: bt.cite || `Module ${bt.src}` }, ...(bt.alt ?? [])];
+    // Turn the order by the beat so the line that does not fit is not always last.
+    return all.map((_, i) => all[(i + b) % all.length]);
+  };
+  const [miss, setMiss] = useState<Way[]>([]); // lines the rep picked that do not fit this street
   const [way, setWay] = useState<number | null>(beat >= 0 && waysOf(beat).length > 1 ? null : 0);
   const [said, setSaid] = useState<string[]>([]); // what the rep chose at each beat, for the running conversation
   const ways = beat >= 0 ? waysOf(beat) : [];
   const youLine = beat >= 0 ? clean(ways[way ?? 0].you.replace("{name}", name)) : "";
-  const goBeat = (b: number) => { setSaid((x) => { const y = [...x]; y[beat] = youLine; return y; }); hush(); setWay(waysOf(b).length > 1 ? null : 0); setBeat(b); };
+  const goBeat = (b: number) => { setSaid((x) => { const y = [...x]; y[beat] = youLine; return y; }); hush(); setMiss([]); setWay(waysOf(b).length > 1 ? null : 0); setBeat(b); };
   const endLeadup = () => { stopBeat(); setBeat(-1); raise(); };
   const answer = (b: number) => {
     stopBeat();
@@ -304,11 +312,15 @@ export function Door({ rp, name, level, edits, state, setState, onDone, onQuit }
                 ])}
               </div>
             )}
+            {rp.intel && (rp.leadup[beat] as { phase?: string }).phase === rp.phases.items[0] && (
+              <dl className="rr-intel" id="intel"><dt>{rp.intel.title}</dt>{rp.intel.items.map((it) => <dd key={it.k}><b>{it.k}</b>{it.v}</dd>)}</dl>
+            )}
             <p className="rr-who">{rp.leadupLabels.title} · {beat + 1} of {rp.leadup.length} · {rp.leadup[beat].stage}</p>
             {way === null ? (
               <div className="rr-opts" id="ways">
-                <p className="rr-label">{rp.leadupLabels.ways}</p>
-                {ways.map((v, i) => <button key={v.you} onClick={() => { unlock(); setWay(i); }}>{clean(v.you.replace("{name}", name))}<i>{v.cite}</i></button>)}
+                <p className="rr-label">{ways.some((v) => v.fit === false) ? rp.leadupLabels.fit : rp.leadupLabels.ways}</p>
+                {ways.map((v, i) => <button key={v.you} disabled={miss.includes(v)} onClick={() => { unlock(); if (v.fit === false) setMiss([...miss, v]); else setWay(i); }}>{clean(v.you.replace("{name}", name))}<i>{v.cite}</i></button>)}
+                {miss.map((v) => <p key={v.you} className="rr-nudge" id="misfit"><b>{rp.leadupLabels.misfit}</b> {clean(v.whyNot ?? "")} <i>{v.whyNotSrc}</i></p>)}
               </div>
             ) : (<>
             <p className="rr-yousaid"><b>You</b><span className="rr-type" aria-label={youLine}><span aria-hidden="true">{youLine.slice(0, typed)}</span>{typed < youLine.length && <em aria-hidden="true" />}<span className="rr-ghost" aria-hidden="true">{youLine.slice(typed)}</span></span><i>{ways[way ?? 0].cite}</i></p>
@@ -319,7 +331,7 @@ export function Door({ rp, name, level, edits, state, setState, onDone, onQuit }
               {way !== null && <button className="rr-btn teal" id="beat" onClick={() => {
                 unlock();
                 // A tap while the line is still typing finishes this beat. A tap after the answer moves on.
-                if (way === null) setWay(0);
+                if (way === null) setWay(ways.findIndex((v) => v.fit !== false));
                 else if (!replied) answer(beat);
                 else if (beat + 1 < rp.leadup.length) goBeat(beat + 1);
                 else endLeadup();

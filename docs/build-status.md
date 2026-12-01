@@ -192,6 +192,12 @@ Updated at the end of every session.
     - A re-close is now compared with the first request, as module 4.1 words it, not with the close used on the objection before.
     - Eight more recordings. 76 tests and six headless runs pass.
 
+31. 1 December 2026, James said the opener has to come from the intel: when the storm was, how worked the street is, and what is true nearby. Reps move between new and old storm areas and need a wide range of introductions, as advanced prep. Done on `claude/rebuild-day-one` and redeployed:
+    - Every door has a street intel card (storm, street, nearby), shown on the briefing and through the introduction. The weatherboard door is a two-week-old storm on a fresh street with a real inspection around the corner. The brick door is a seven-month-old storm on a heavily worked street.
+    - In the introduction the rep picks the line that fits the intel. A line that does not fit is struck out with the reason, quoted from the manual or from Rhys (for example the pre-emptive strike on a street nobody has knocked, or "were you home at the time" on a seven-month-old storm).
+    - New page, "Area prep: read the street" (`src/ui/rebuild/Prep.tsx`, `areas.json`): six made-up areas, four openers each, at least one that fits and two that do not, each with a cited reason. In the nav and on the rep dashboard. Text only, no voice.
+    - One more recording. 78 tests and six headless runs pass.
+
 ## Known issues
 
 Rebuild Relief concept:

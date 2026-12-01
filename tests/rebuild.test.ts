@@ -44,6 +44,30 @@ describe("Rebuild Relief day four role play", () => {
     expect(run(["No worries, I can come back at four o'clock.", "So, is that something you'd be interested in?"]).rounds[0].lost).toBe(true);
     expect(run(["Our fee is ten percent of the claim."]).rounds[0].lost).toBe(true);
   });
+  it("gives every door its street intel, and every line that does not fit a cited reason", () => {
+    for (const sc of pack.scenarios) {
+      expect(sc.intel.items.length, sc.id).toBe(3);
+      for (const b of sc.leadup) {
+        expect(b.you.length).toBeGreaterThan(0);
+        for (const v of (b as { alt?: { fit?: boolean; whyNot?: string; whyNotSrc?: string }[] }).alt ?? []) if (v.fit === false) { expect(v.whyNot).toBeTruthy(); expect(v.whyNotSrc).toBeTruthy(); }
+      }
+    }
+    const misfits = (id: string) => pack.scenarios.find((x) => x.id === id)!.leadup.flatMap((b) => ((b as { alt?: { fit?: boolean }[] }).alt ?? []).filter((v) => v.fit === false)).length;
+    expect(misfits("first-no")).toBe(2);
+    expect(misfits("genuine-no")).toBe(2);
+  });
+  it("gives every practice area openers that fit and openers that do not, each with a cited reason", () => {
+    expect(pack.areas.cases).toHaveLength(6);
+    for (const c of pack.areas.cases) {
+      expect(c.options.filter((o) => o.fit).length, c.id).toBeGreaterThanOrEqual(1);
+      expect(c.options.filter((o) => !o.fit).length, c.id).toBeGreaterThanOrEqual(2);
+      for (const o of c.options) { expect(o.cite).toBeTruthy(); expect(o.why).toBeTruthy(); expect(o.whySrc).toBeTruthy(); }
+    }
+    const all = JSON.stringify(pack.areas);
+    expect(all).not.toContain("\u2014");
+    expect(all.toLowerCase()).not.toContain("licensed");
+    expect(all).not.toMatch(/\$\d/);
+  });
   it("pushes back when the rep repeats the close that drew the objection", () => {
     expect(run(["Fair enough. So which day suits you best?"]).log[0].reply).toBe(rp.lines.same);
   });

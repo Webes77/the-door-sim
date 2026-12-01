@@ -1,0 +1,316 @@
+{
+  "review": "pending",
+  "title": "Read the street",
+  "kicker": "Advanced · Area prep",
+  "lead": "The opener comes from the intel. When was the storm? Has the street been worked? Is there a job of ours nearby? Read each area, then pick every opener that fits it.",
+  "how": "Each area has more than one opener that fits and more than one that does not. Tap a line to see why.",
+  "pick": "Which openers fit this area?",
+  "fits": "Fits",
+  "not": "Does not fit",
+  "next": "Next area",
+  "again": "Start again",
+  "done": "Area prep done",
+  "score": "{n} of {t} picks were right first time.",
+  "intel": "Street intel",
+  "nav": "Area prep",
+  "card": {
+    "title": "Area prep: read the street",
+    "p": "Six areas, from a storm two weeks old to a street worked for six months. Pick the opener the intel calls for.",
+    "cta": "Open area prep"
+  },
+  "note": "The areas are made up for practice. The lines are the manual's and Rhys's own.",
+  "cases": [
+    {
+      "id": "new-fresh",
+      "name": "New storm, fresh street",
+      "intel": [
+        {
+          "k": "The storm",
+          "v": "Two weeks ago. Hail."
+        },
+        {
+          "k": "This street",
+          "v": "Nobody has knocked here yet."
+        },
+        {
+          "k": "Nearby",
+          "v": "No inspection of ours near here today."
+        }
+      ],
+      "options": [
+        {
+          "text": "Hey, how are you going? {name} here from Rebuild Relief. Look, I know you've probably had a few companies knock lately, so I'll keep it quick. I'm guessing when you had it checked after the storm they said everything looked fine?",
+          "cite": "Field Manual B6",
+          "fit": false,
+          "why": "Nobody has knocked here, so there is no objection to name. The manual's strike is for worked streets: \"In areas that have been heavily worked, some homeowners have assembled their response before you arrive.\"",
+          "whySrc": "Field Manual B7"
+        },
+        {
+          "text": "Hey, my name's {name}. I'm from Rebuild Relief. We've just done a few roof inspections off that hail storm that came through about two weeks ago. Just out of curiosity, were you home at the time of the hail storm?",
+          "cite": "Rhys, team call, 1 December 2026",
+          "fit": true,
+          "why": "\"Were you home at the time of the hail storm\" works \"because it's fresh, because it's recent.\"",
+          "whySrc": "Rhys, team call, 1 December 2026"
+        },
+        {
+          "text": "Good morning, {name} from Rebuild Relief. We've just completed an inspection around the corner and found hail damage from the recent storm, so I'm letting the neighbours know while we're here. Have you had your roof checked?",
+          "cite": "Module 1.2",
+          "fit": false,
+          "why": "\"Use this only when it is true.\" There is no inspection of ours nearby today.",
+          "whySrc": "Module 1.2"
+        },
+        {
+          "text": "Hey, my name's {name}. I'm from Rebuild Relief. Just done a few inspections in the area for the hail storm. Just out of curiosity, have you had anyone independent and professionally trained to check your roof?",
+          "cite": "Rhys, team call, 1 December 2026",
+          "fit": false,
+          "why": "This storm is fresh. The independent-check question is the one for older storms: \"If it's fresh, I'm just saying were you home at the time of the hail storm.\"",
+          "whySrc": "Rhys, team call, 1 December 2026"
+        }
+      ]
+    },
+    {
+      "id": "new-near",
+      "name": "New storm, a job around the corner",
+      "intel": [
+        {
+          "k": "The storm",
+          "v": "Two weeks ago. Hail."
+        },
+        {
+          "k": "This street",
+          "v": "One other company started here yesterday."
+        },
+        {
+          "k": "Nearby",
+          "v": "We completed an inspection around the corner this morning and found hail damage."
+        }
+      ],
+      "options": [
+        {
+          "text": "Good morning, {name} from Rebuild Relief. We've just completed an inspection around the corner and found hail damage from the recent storm, so I'm letting the neighbours know while we're here. Have you had your roof checked?",
+          "cite": "Module 1.2",
+          "fit": true,
+          "why": "\"Use this only when it is true.\" Here it is true.",
+          "whySrc": "Module 1.2"
+        },
+        {
+          "text": "Hi, I'm from Rebuild Relief. We're doing free roof inspections in the area, and if we find any damage we can...",
+          "cite": "Module 1.2, the weak example",
+          "fit": false,
+          "why": "\"It opens with the offer and asks nothing. The conversation is over before it starts.\"",
+          "whySrc": "Module 1.2"
+        },
+        {
+          "text": "Hey, my name's {name}. I'm from Rebuild Relief. We've just done a few roof inspections off that hail storm that came through about two weeks ago. Just out of curiosity, were you home at the time of the hail storm?",
+          "cite": "Rhys, team call, 1 December 2026",
+          "fit": true,
+          "why": "\"Were you home at the time of the hail storm\" works \"because it's fresh, because it's recent.\"",
+          "whySrc": "Rhys, team call, 1 December 2026"
+        },
+        {
+          "text": "Hi, my name's {name}, Rebuild Relief. The reason I am in the area today is we're helping the last few homeowners in this area who haven't been assessed yet.",
+          "cite": "Field Manual B1",
+          "fit": false,
+          "why": "\"Only use this when it is factually true. If the crew is not genuinely wrapping up the area, do not use this line.\"",
+          "whySrc": "Field Manual B1"
+        }
+      ]
+    },
+    {
+      "id": "old-worked",
+      "name": "Six months on, heavily worked",
+      "intel": [
+        {
+          "k": "The storm",
+          "v": "Six months ago. Hail."
+        },
+        {
+          "k": "This street",
+          "v": "Heavily worked. Three companies have been through this fortnight."
+        },
+        {
+          "k": "Nearby",
+          "v": "No inspection of ours near here today."
+        }
+      ],
+      "options": [
+        {
+          "text": "Hey, my name's {name}. I'm from Rebuild Relief. We've just done a few roof inspections off that hail storm that came through about two weeks ago. Just out of curiosity, were you home at the time of the hail storm?",
+          "cite": "Rhys, team call, 1 December 2026",
+          "fit": false,
+          "why": "\"If it's more than say two months old, three months old, people don't remember as much. So I wouldn't be opening with that question.\"",
+          "whySrc": "Rhys, team call, 1 December 2026"
+        },
+        {
+          "text": "Hey, how are you going? {name} here from Rebuild Relief. Look, I know you've probably had a few companies knock lately, so I'll keep it quick. I'm guessing when you had it checked after the storm they said everything looked fine?",
+          "cite": "Field Manual B6",
+          "fit": true,
+          "why": "In areas that have been heavily worked, some homeowners have assembled their response before you arrive.",
+          "whySrc": "Field Manual B7"
+        },
+        {
+          "text": "Good morning, {name} from Rebuild Relief. We've just completed an inspection around the corner and found hail damage from the recent storm, so I'm letting the neighbours know while we're here. Have you had your roof checked?",
+          "cite": "Module 1.2",
+          "fit": false,
+          "why": "\"Use this only when it is true.\" There is no inspection of ours nearby today.",
+          "whySrc": "Module 1.2"
+        },
+        {
+          "text": "Hey, my name's {name}. I'm from Rebuild Relief. Just done a few inspections in the area for the hail storm. Just out of curiosity, have you had anyone independent and professionally trained to check your roof?",
+          "cite": "Rhys, team call, 1 December 2026",
+          "fit": true,
+          "why": "\"If it's not fresh, I'm asking, have you had anyone professionally trained and independent to check your roof.\"",
+          "whySrc": "Rhys, team call, 1 December 2026"
+        }
+      ]
+    },
+    {
+      "id": "old-checked",
+      "name": "Six months on, and they have had it checked",
+      "intel": [
+        {
+          "k": "The storm",
+          "v": "Six months ago. Hail."
+        },
+        {
+          "k": "This street",
+          "v": "Heavily worked. Three companies have been through this fortnight."
+        },
+        {
+          "k": "Nearby",
+          "v": "No inspection of ours near here today."
+        },
+        {
+          "k": "Their first words",
+          "v": "\"We've already had it checked. No damage.\""
+        }
+      ],
+      "options": [
+        {
+          "text": "Completely get that, and I'm not here to tell you there's definitely something there. When they came out, I'm assuming it was a pretty thorough check, got up on the roof with a checklist and everything?",
+          "cite": "Field Manual B7",
+          "fit": true,
+          "why": "\"Use this when the prospect has already told you they have had it checked and nothing was found. You are not arguing with them. You are opening a second door.\"",
+          "whySrc": "Field Manual B7"
+        },
+        {
+          "text": "Hey, my name's {name}. I'm from Rebuild Relief. Just done a few inspections in the area for the hail storm. Just out of curiosity, have you had anyone independent and professionally trained to check your roof?",
+          "cite": "Rhys, team call, 1 December 2026",
+          "fit": false,
+          "why": "They have just told you they had it checked. \"Once someone says 'no damage' out loud, they have committed to a position. The fix is elicitation, not rebuttal.\"",
+          "whySrc": "Field Manual B13"
+        },
+        {
+          "text": "I know you've probably had a few companies come through lately. Let me tell you why I'm still here.",
+          "cite": "Field Manual B13",
+          "fit": true,
+          "why": "The manual's pre-emptive strike for this objection, before the elicitation.",
+          "whySrc": "Field Manual B13"
+        },
+        {
+          "text": "Hey, my name's {name}. I'm from Rebuild Relief. We've just done a few roof inspections off that hail storm that came through about two weeks ago. Just out of curiosity, were you home at the time of the hail storm?",
+          "cite": "Rhys, team call, 1 December 2026",
+          "fit": false,
+          "why": "\"If it's more than say two months old, three months old, people don't remember as much. So I wouldn't be opening with that question.\"",
+          "whySrc": "Rhys, team call, 1 December 2026"
+        }
+      ]
+    },
+    {
+      "id": "old-quiet",
+      "name": "Old storm, quiet street",
+      "intel": [
+        {
+          "k": "The storm",
+          "v": "Seven months ago. Hail."
+        },
+        {
+          "k": "This street",
+          "v": "Out of the way. Nobody has worked it."
+        },
+        {
+          "k": "Nearby",
+          "v": "No inspection of ours near here today."
+        }
+      ],
+      "options": [
+        {
+          "text": "Hi, my name's {name}, Rebuild Relief. The reason I am in the area today is we're helping the last few homeowners in this area who haven't been assessed yet.",
+          "cite": "Field Manual B1",
+          "fit": false,
+          "why": "\"Only use this when it is factually true. If the crew is not genuinely wrapping up the area, do not use this line.\"",
+          "whySrc": "Field Manual B1"
+        },
+        {
+          "text": "Hey, how are you going? {name} here from Rebuild Relief. Look, I know you've probably had a few companies knock lately, so I'll keep it quick. I'm guessing when you had it checked after the storm they said everything looked fine?",
+          "cite": "Field Manual B6",
+          "fit": false,
+          "why": "Nobody has knocked here, so there is no objection to name. The manual's strike is for worked streets: \"In areas that have been heavily worked, some homeowners have assembled their response before you arrive.\"",
+          "whySrc": "Field Manual B7"
+        },
+        {
+          "text": "Hey, my name's {name}. I'm from Rebuild Relief. Just done a few inspections in the area for the hail storm. Just out of curiosity, have you had anyone independent and professionally trained to check your roof?",
+          "cite": "Rhys, team call, 1 December 2026",
+          "fit": true,
+          "why": "\"If it's not fresh, I'm asking, have you had anyone professionally trained and independent to check your roof.\"",
+          "whySrc": "Rhys, team call, 1 December 2026"
+        },
+        {
+          "text": "Hey, my name's {name}. I'm from Rebuild Relief. We've just done a few roof inspections off that hail storm that came through about two weeks ago. Just out of curiosity, were you home at the time of the hail storm?",
+          "cite": "Rhys, team call, 1 December 2026",
+          "fit": false,
+          "why": "\"If it's more than say two months old, three months old, people don't remember as much. So I wouldn't be opening with that question.\"",
+          "whySrc": "Rhys, team call, 1 December 2026"
+        }
+      ]
+    },
+    {
+      "id": "wrapping",
+      "name": "Wrapping up the area",
+      "intel": [
+        {
+          "k": "The storm",
+          "v": "Four months ago. Hail."
+        },
+        {
+          "k": "This street",
+          "v": "Most of the street has been assessed."
+        },
+        {
+          "k": "Nearby",
+          "v": "The crew is finishing this area this week. A roof was finished up the street yesterday."
+        }
+      ],
+      "options": [
+        {
+          "text": "Hi, my name's {name}, Rebuild Relief. The reason I am in the area today is we've just finished a roof up the street and we're checking surrounding properties.",
+          "cite": "Field Manual B1",
+          "fit": true,
+          "why": "One of the manual's two WHY lines. A roof was finished up the street yesterday, so it is true.",
+          "whySrc": "Field Manual B1"
+        },
+        {
+          "text": "Hey, my name's {name}. I'm from Rebuild Relief. We've just done a few roof inspections off that hail storm that came through about two weeks ago. Just out of curiosity, were you home at the time of the hail storm?",
+          "cite": "Rhys, team call, 1 December 2026",
+          "fit": false,
+          "why": "\"If it's more than say two months old, three months old, people don't remember as much. So I wouldn't be opening with that question.\"",
+          "whySrc": "Rhys, team call, 1 December 2026"
+        },
+        {
+          "text": "Hi, my name's {name}, Rebuild Relief. The reason I am in the area today is we're helping the last few homeowners in this area who haven't been assessed yet.",
+          "cite": "Field Manual B1",
+          "fit": true,
+          "why": "\"Only use this when it is factually true.\" The crew is finishing this area this week, so it is.",
+          "whySrc": "Field Manual B1"
+        },
+        {
+          "text": "Hi, I'm from Rebuild Relief. We're doing free roof inspections in the area, and if we find any damage we can...",
+          "cite": "Module 1.2, the weak example",
+          "fit": false,
+          "why": "\"It opens with the offer and asks nothing. The conversation is over before it starts.\"",
+          "whySrc": "Module 1.2"
+        }
+      ]
+    }
+  ]
+}

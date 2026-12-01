@@ -4,11 +4,12 @@ import { asset, clean } from "../../content/text";
 import { retry, signoff, start, type RpState } from "../../engine/roleplay/engine";
 import { hush, unlock } from "../sound";
 import { Brief, Door, SignOff, type Edits, type Level } from "./Roleplay";
+import { Prep } from "./Prep";
 import "./rebuild.css";
 
 type Role = "rep" | "owner";
-type View = "land" | "login" | "home" | "modules" | "rules" | "manual" | "content" | "brief" | "door" | "signoff";
-const NAV: [View, string][] = [["home", "Dashboard"], ["modules", "Modules"], ["rules", "Compliance"], ["manual", "Field Manual"], ["content", "Update training"]];
+type View = "land" | "login" | "home" | "modules" | "prep" | "rules" | "manual" | "content" | "brief" | "door" | "signoff";
+const NAV: [View, string][] = [["home", "Dashboard"], ["modules", "Modules"], ["prep", pack.areas.nav], ["rules", "Compliance"], ["manual", "Field Manual"], ["content", "Update training"]];
 type Results = Record<string, RpState>;
 type Signed = { name: string; on: string } | null;
 const TODAY = 4; // the day this mockup opens on
@@ -80,6 +81,7 @@ export function RebuildApp() {
       </header>
       {view === "modules" ? <Modules results={results} onOpen={open} onFm={openFm} />
         : view === "rules" ? <Rules name={user.name} declared={declared} onSign={setDeclared} result={signedIn(results)[scenIndex(pack.compliance.drill)]} onDrill={() => open(pack.compliance.drill)} />
+        : view === "prep" ? <Prep name={user.name} />
         : view === "manual" ? <Manual focus={fm} />
         : view === "content" && user.role === "owner" ? <Content name={user.name} edits={edits} onSave={setEdits} />
         : user.role === "rep" ? <RepHome name={user.name} results={results} declared={declared} onOpen={open} onGo={setView} />
@@ -227,6 +229,14 @@ function RepHome({ name, results, declared, onOpen, onGo }: { name: string; resu
             </article>
           ))}
         </div>
+
+        <section className="rr-strip">
+          <div>
+            <h2>{pack.areas.card.title}</h2>
+            <p>{pack.areas.card.p}</p>
+          </div>
+          <button className="rr-btn teal" id="prepgo" onClick={() => onGo("prep")}>{pack.areas.card.cta}</button>
+        </section>
 
         <section className="rr-strip">
           <div>
