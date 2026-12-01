@@ -1,115 +1,57 @@
 {
   "review": "pending",
   "nav": "Leaderboard",
-  "kicker": "The team",
+  "kicker": "The board",
   "title": "Leaderboard",
-  "lead": "Practice counts. Sign-offs, objections turned first try, and areas read right.",
-  "sample": "Sample figures for this mockup. Not real results. Reps are shown as Rep A to Rep E.",
+  "lead": "Engagements signed and commission earned. Updated as the numbers come in.",
+  "sample": "Sample figures for this mockup, not real results. Reps are shown as Rep A to Rep E. Commission rules and real numbers come from Rebuild.",
   "you": "You",
   "week": {
-    "title": "This week",
-    "note": "Ranked by role plays signed off, then by objections turned first try.",
-    "cols": [
-      "Role plays signed off",
-      "Objections turned first try",
-      "Areas read right",
-      "Days in a row"
-    ],
     "rows": [
       {
         "rep": "Rep C",
         "rank": "Run",
-        "v": [
-          6,
-          11,
-          7,
-          5
-        ]
+        "eng": 11,
+        "insp": 14,
+        "leads": 19,
+        "comm": 14300,
+        "streak": 6
       },
       {
         "rep": "Rep A",
         "rank": "Walk",
-        "v": [
-          5,
-          9,
-          6,
-          4
-        ]
+        "eng": 9,
+        "insp": 12,
+        "leads": 17,
+        "comm": 11700,
+        "streak": 2
       },
       {
         "rep": "Rep E",
         "rank": "Walk",
-        "v": [
-          4,
-          8,
-          5,
-          5
-        ]
+        "eng": 8,
+        "insp": 11,
+        "leads": 15,
+        "comm": 10400,
+        "streak": 4
       },
       {
         "rep": "Rep B",
         "rank": "Crawl",
-        "v": [
-          2,
-          4,
-          3,
-          2
-        ]
+        "eng": 4,
+        "insp": 7,
+        "leads": 11,
+        "comm": 5200,
+        "streak": 0
       },
       {
         "rep": "Rep D",
         "rank": "Crawl",
-        "v": [
-          1,
-          3,
-          2,
-          1
-        ]
-      }
-    ]
-  },
-  "best": {
-    "title": "Best week ever",
-    "rep": "Rep C",
-    "when": "Week of 9 November 2026",
-    "stats": [
-      {
-        "k": "Role plays signed off",
-        "v": "9"
-      },
-      {
-        "k": "Objections turned first try",
-        "v": "16"
-      },
-      {
-        "k": "Days in a row",
-        "v": "7"
-      }
-    ],
-    "line": "The week to beat."
-  },
-  "champions": {
-    "title": "Champions",
-    "items": [
-      {
-        "t": "Most objections turned first try",
-        "rep": "Rep C",
-        "v": "11 this week"
-      },
-      {
-        "t": "Longest run of days",
-        "rep": "Rep E",
-        "v": "12 days"
-      },
-      {
-        "t": "Every area read right first time",
-        "rep": "Rep A",
-        "v": "7 of 7"
-      },
-      {
-        "t": "First to clear the field pass",
-        "rep": "Rep C",
-        "v": "Day 5"
+        "eng": 2,
+        "insp": 4,
+        "leads": 8,
+        "comm": 2600,
+        "streak": 1
       }
     ]
   },
@@ -151,32 +93,96 @@
     "label": "Champion of the month",
     "rep": "Rep C",
     "when": "November 2026",
-    "line": "Most engagements signed, and the field pass cleared on day five."
+    "line": "18 engagements signed. The month to beat."
   },
   "records": {
-    "title": "Field records",
-    "note": "Placeholders. In the build these come from your own numbers.",
+    "title": "Records",
+    "note": "Every record has a name on it. Take one.",
     "items": [
+      {
+        "t": "Most engagements in a month",
+        "rep": "Rep C",
+        "v": "18",
+        "n": 18,
+        "mine": "eng"
+      },
+      {
+        "t": "Biggest commission month",
+        "rep": "Rep C",
+        "v": "$23,400",
+        "n": 23400,
+        "mine": "comm"
+      },
       {
         "t": "Most leads in a day",
         "rep": "Rep A",
-        "v": "4"
+        "v": "4",
+        "n": 4,
+        "mine": ""
       },
       {
-        "t": "Most inspections booked in a week",
+        "t": "Longest run of days with an engagement",
         "rep": "Rep E",
-        "v": "9"
-      },
-      {
-        "t": "Most engagements signed in a month",
-        "rep": "Rep C",
-        "v": "11"
-      },
-      {
-        "t": "Revenue record",
-        "rep": "Rep C",
-        "v": "From your figures"
+        "v": "9 days",
+        "n": 9,
+        "mine": "streak"
       }
     ]
+  },
+  "month": "December 2026",
+  "target": {
+    "month": 20,
+    "label": "engagements this month",
+    "year": "$150K",
+    "yearNote": "Rhys's benchmark: one lead, one inspection and one engagement a day puts you on track for $150K a year.",
+    "src": "Rhys, team call, 1 December 2026"
+  },
+  "me": {
+    "eng": 7,
+    "insp": 10,
+    "leads": 13,
+    "comm": 9100,
+    "streak": 3,
+    "daysLeft": 7,
+    "today": [
+      {
+        "k": "Lead",
+        "n": 1,
+        "of": 1
+      },
+      {
+        "k": "Inspection",
+        "n": 1,
+        "of": 1
+      },
+      {
+        "k": "Engagement",
+        "n": 0,
+        "of": 1
+      }
+    ]
+  },
+  "labels": {
+    "signed": "Engagements signed",
+    "comm": "Commission",
+    "commMonth": "Commission this month",
+    "pace": "On pace for",
+    "year": "a year",
+    "of": "of",
+    "today": "Today: one, one, one",
+    "todayNote": "One lead, one inspection, one engagement.",
+    "behind": "{n} more to pass {rep}",
+    "lead": "You lead the board by {n}",
+    "left": "{n} selling days left this month",
+    "streak": "days in a row with an engagement",
+    "ladder": "The ladder",
+    "ladderNote": "Ranked by engagements signed this month.",
+    "leads": "Leads",
+    "insp": "Inspections",
+    "training": "Training",
+    "toTarget": "to the monthly target",
+    "record": "Record",
+    "away": "{n} away",
+    "held": "You hold this"
   }
 }

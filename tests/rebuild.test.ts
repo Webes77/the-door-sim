@@ -73,13 +73,11 @@ describe("Rebuild Relief day four role play", () => {
   });
   it("keeps the leaderboard to sample reps and says the figures are samples", () => {
     const b = pack.board;
-    expect(b.sample).toMatch(/Sample/);
-    for (const r of b.week.rows) { expect(r.rep).toMatch(/^Rep [A-E]$/); expect(r.v).toHaveLength(b.week.cols.length); }
-    for (const c of b.champions.items) expect(c.rep).toMatch(/^Rep [A-E]$/);
-    expect(b.best.rep).toMatch(/^Rep [A-E]$/);
-    expect(b.champion.rep).toMatch(/^Rep [A-E]$/);
+    expect(b.sample).toMatch(/Sample figures/);
+    for (const r of b.week.rows) { expect(r.rep).toMatch(/^Rep [A-E]$/); expect(r.eng).toBeGreaterThanOrEqual(0); expect(r.comm).toBeGreaterThanOrEqual(0); }
     for (const c of b.records.items) expect(c.rep).toMatch(/^Rep [A-E]$/);
-    expect(JSON.stringify(b)).not.toMatch(/\$\s?\d/); // no dollar figures: revenue is a placeholder until the client supplies it
+    expect(b.champion.rep).toMatch(/^Rep [A-E]$/);
+    expect(b.target.src).toMatch(/Rhys/); // the yearly figure is Rhys's own, cited
     expect(b.ranks.items.map((r) => r.name)).toEqual(["Crawl", "Walk", "Run"]);
     for (const k of pack.areas.calls.items) expect(k.options.filter((o) => o.fit), k.id).toHaveLength(1);
     expect(JSON.stringify([b, pack.areas.calls])).not.toContain("\u2014");
@@ -105,7 +103,10 @@ describe("Rebuild Relief day four role play", () => {
   it("keeps the author's name, money and held-back wording out of the pack", () => {
     const text = JSON.stringify(pack);
     expect(text).not.toMatch(/Belfort/i);
-    expect(text).not.toMatch(/\$\s?\d/);
+    // No dollar figure in anything a rep says or learns to say. The leaderboard is the one exception:
+    // James asked for sample commission on it (1 December 2026), labelled as sample on screen.
+    const { board: _board, ...teaching } = pack;
+    expect(JSON.stringify(teaching)).not.toMatch(/\$\s?\d/);
     expect(text).not.toMatch(/no win, no fee|licensed|entitled to|referred repairer/i);
   });
 });

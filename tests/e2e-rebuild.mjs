@@ -53,7 +53,8 @@ async function run(w, h, scen, lines, want, shots, guided = false) {
   await shot("prep"); await wide("area prep");
   // The leaderboard: sample reps, the rep's own row, levels and the field pass.
   await page.getByRole("button", { name: "Leaderboard", exact: true }).click();
-  await page.locator("#board .rr-board tr.me").waitFor({ timeout: 5000 });
+  await page.locator("#ladder li.me").waitFor({ timeout: 5000 });
+  if ((await page.locator("#board .rr-ring").count()) < 6) fail("the leaderboard has no progress rings");
   if (!(await page.locator("#fieldpass").count())) fail("the leaderboard has no field pass");
   if (!(await page.getByText("Sample figures").count())) fail("the leaderboard does not say its figures are samples");
   await shot("board"); await wide("leaderboard");

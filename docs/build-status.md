@@ -213,6 +213,14 @@ Updated at the end of every session.
     - The top bar uses the full width on a computer so seven sections fit.
     - 79 tests and six headless runs pass.
 
+34. 1 December 2026, James said the leaderboard had the wrong measures and looked flat: a sales team cares about engagements signed and commission, not training counts, and the board should use rings, colour and what moves people. Rebuilt on `claude/rebuild-day-one` and redeployed:
+    - The board is now ranked by engagements signed, with commission beside it. Training (levels and the field pass) sits at the bottom.
+    - Dark stage with progress rings: the rep's own ring against a monthly target, a podium of three, a ladder with commission bars, records, and three "today" rings for Rhys's one lead, one inspection, one engagement a day.
+    - What it plays on: the gap to the rep just above ("2 more to pass Rep E"), pace against the yearly figure, days left in the month, a run of days, and named records with the distance to each.
+    - One accent colour added for first place and records: gold `#F2B544`. It is outside Rebuild's navy, teal and off-white. James to confirm.
+    - Every figure is a sample and the page says so. Commission amounts are invented placeholders; the yearly $150K is Rhys's own figure from the team call. The test that keeps dollar figures out of the pack now exempts the leaderboard only.
+    - 79 tests and six headless runs pass.
+
 ## Known issues
 
 Rebuild Relief concept:
