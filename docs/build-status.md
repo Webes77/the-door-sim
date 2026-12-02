@@ -299,6 +299,14 @@ Updated at the end of every session.
     - Leaderboard on a phone: it opens on the ring and the rep's place; the sample note sits under the figures; the three figures fit in one row.
     - 82 tests and six headless runs pass.
 
+47. 3 December 2026, James said the phone front cover felt off and asked how to get the whole thing checked by someone using it. Done on `claude/rebuild-day-one` and redeployed:
+    - Phone front cover: the picture fills the screen, the logo sits at the top, the headline is stacked, one short line of copy, and the buttons sit at the bottom.
+    - Two independent reviewers used the built app cold: a new rep on a phone and the owner on a desktop and an iPad. Their screenshots are in the session scratchpad (`rev-rep`, `rev-owner`).
+    - Fixed from the rep's review: at the door the picture and the panel keep one height so nothing jumps; "Knock on the door" stays pinned in view; no answer looks pre-selected; the front page no longer scrolls into a blank strip; Home's "Doors" ring and its Role plays row count the same thing; the manual's opening lines are back on a phone, its search box fits and its suggestions slide in a row; headings stack on a phone; the back button says "Back"; the ladder bars have square ends.
+    - Fixed from the owner's review: an owner looking through the rep screens sees them as the sample rep, never as a rep called "Owner"; the intake on the owner dashboard is now Rep F to Rep J, so it is plainly not the field team (Rep A to Rep E and the sample rep) on the leaderboard, and the two pages total the same 41 engagements; the field row is titled "Already in the field this month"; the two front-page buttons are the same height; role play cards sit three across on an iPad so faces are not cropped; the front page's "what is inside" tiles fill the row.
+    - 82 tests and six headless runs pass.
+    - Not changed, for James: a rep who taps only correct answers can still get "Not yet" because one checklist item (for example feel, felt, found) was never said; the sign-off page is very long on a phone; the leaderboard uses gold on the chase chip and records as well as first place; Field Manual sections and "Open module" do not open; a page reload returns to the front page; the owner dashboard has no per-rep "ready or blocked" line or click-through to a rep's words.
+
 ## Known issues
 
 Rebuild Relief concept:

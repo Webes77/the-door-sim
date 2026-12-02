@@ -1035,7 +1035,8 @@ html:has(.rr), body:has(.rr) { background: #FAF9F6; margin: 0; }
 .rr-field > div.team > b { font-size: 30px; color: #FFFFFF; margin: 0; letter-spacing: -0.02em; }
 .rr-field > div.team small { font-size: 14px; font-weight: 600; color: #C9D2DA; letter-spacing: 0; }
 .rr-field > div.team .rr-link { color: #FFFFFF; margin-top: 6px; }
-@media (min-width: 1000px) { .rr-field { grid-template-columns: repeat(5, 1fr) 1.5fr; } .rr-field > div { border-bottom: 0; } }
+@media (min-width: 1000px) { .rr-field { grid-template-columns: repeat(6, 1fr) 1.5fr; } .rr-field > div { border-bottom: 0; } }
+@media (min-width: 640px) and (max-width: 999px) { .rr-field { grid-template-columns: repeat(3, 1fr); } .rr-field > div.team { grid-column: 1 / -1; } }
 
 /* ---------- Phone, round three: the manual, the rules, the leaderboard ---------- */
 @media (max-width: 639px) {
@@ -1095,3 +1096,9 @@ html:has(.rr), body:has(.rr) { background: #FAF9F6; margin: 0; }
   #ask .rr-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -18px; padding-right: 18px; }
   #ask .rr-chips button { flex: none; white-space: nowrap; }
 }
+
+/* ---------- Fixes from the owner's cold review ---------- */
+.rr-enter .rr-btn.teal { border: 2px solid var(--teal); }
+@media (min-width: 640px) { .rr-plays { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1000px) { .rr-inside .rr-tiles { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 900px) { .rr-yousaid { max-width: 720px; } }

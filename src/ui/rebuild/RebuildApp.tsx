@@ -50,6 +50,8 @@ export function RebuildApp() {
   const prep = { done: prepFound === pack.areas.cases.length, n: prepFound, right: Object.values(prepFirst).filter(Boolean).length };
   const rp = pack.scenarios[scen];
   const popping = useRef(false);
+  // An owner looking through the rep's screens sees them as the sample rep, never as a rep called "Owner".
+  const repName = user && !(user.role === "owner" && user.name === "Owner") ? user.name : pack.client.demoRep;
 
   useEffect(() => { document.title = `${pack.client.programme} · ${pack.client.name}`; }, []);
   // The browser's back button walks back through the screens.
@@ -79,7 +81,7 @@ export function RebuildApp() {
   if (view === "land") return <Landing onLogin={() => setView(user ? "home" : "login")} onEnter={enter} />;
   if (view === "login" || !user) return <Login onBack={() => setView("land")} onIn={(u) => { setUser(u); setView("home"); }} />;
   if (view === "brief") return <Brief rp={rp} edits={edits} level={level} setLevel={setLevel} onBack={home} onGo={begin} onOne={(i) => { setState(retry(start(rp), i, rp)); setRun((n) => n + 1); setView("door"); }} />;
-  if (view === "door") return <Door key={run} rp={rp} name={user.name} level={level} edits={edits} state={state} setState={setState} onDone={finish} onQuit={home} />;
+  if (view === "door") return <Door key={run} rp={rp} name={repName} level={level} edits={edits} state={state} setState={setState} onDone={finish} onQuit={home} />;
   if (view === "signoff" && results[rp.id]) {
     return <SignOff rp={rp} edits={edits} state={results[rp.id]} onAgain={() => { unlock(); begin(); }} onHome={home}
       onRetry={(round) => { unlock(); setState(retry(results[rp.id], round, rp)); setRun((n) => n + 1); setView("door"); }} />;
@@ -130,11 +132,11 @@ export function RebuildApp() {
       {view === "modules" ? <Modules results={results} onOpen={open} onFm={openFm} />
         : view === "rules" ? <Rules name={user.name} declared={declared} onSign={setDeclared} result={signedIn(results)[scenIndex(pack.compliance.drill)]} onDrill={() => open(pack.compliance.drill)} />
         : view === "plays" ? <RolePlays results={results} onOpen={open} />
-        : view === "prep" ? <Prep name={user.name} picked={prepPicked} setPicked={setPrepPicked} first={prepFirst} setFirst={setPrepFirst} />
-        : view === "board" ? <Board name={user.name} p={progress} />
+        : view === "prep" ? <Prep name={repName} picked={prepPicked} setPicked={setPrepPicked} first={prepFirst} setFirst={setPrepFirst} />
+        : view === "board" ? <Board name={repName} p={progress} />
         : view === "manual" ? <Manual focus={fm} />
         : view === "content" && user.role === "owner" ? <Content name={user.name} edits={edits} onSave={setEdits} />
-        : user.role === "rep" ? <RepHome name={user.name} results={results} declared={declared} onOpen={open} onGo={setView} progress={progress} />
+        : user.role === "rep" ? <RepHome name={repName} results={results} declared={declared} onOpen={open} onGo={setView} progress={progress} />
         : <OwnerHome name={user.name} results={results} declared={declared} onBoard={() => setView("board")} />}
       <nav className="rr-tabbar" aria-label="Main">
         {TABS.map(([v, k, icon]) => (
@@ -626,7 +628,8 @@ function AskManual() {
 }
 
 function OwnerHome({ name, results, declared, onBoard }: { name: string; results: Results; declared: Signed; onBoard: () => void }) {
-  const fb = pack.board, field = [...fb.week.rows].sort((x, y) => y.eng - x.eng || y.comm - x.comm);
+  // The same six people as the leaderboard's ladder, so the two pages add up to the same totals.
+  const fb = pack.board, field = [...fb.week.rows, { rep: pack.client.demoRep, eng: fb.me.eng, comm: fb.me.comm }].sort((x, y) => y.eng - x.eng || y.comm - x.comm);
   const dollars = (n: number) => `$${n.toLocaleString("en-AU")}`;
   const s = pack.sample, rp = pack.scenarios[0];
   const live = useProgress(results), mods = pack.modules.modules, days = pack.week.map((w) => w.day);

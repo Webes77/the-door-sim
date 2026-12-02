@@ -204,8 +204,8 @@
     "cta": "See the leaderboard"
   },
   "owner": {
-    "title": "In the field this month",
-    "note": "Engagements signed against a target of {t} each. Sample figures.",
+    "title": "Already in the field this month",
+    "note": "A separate group from this intake. Engagements signed against a target of {t} each. Sample figures.",
     "team": "Team total",
     "signed": "signed",
     "comm": "commission",
