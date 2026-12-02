@@ -464,14 +464,17 @@ export function SignOff({ rp, edits, state, onAgain, onRetry, onHome }: { rp: Sc
   const s = useMemo(() => signoff(state, rp), [state, rp]);
   const coach = useMemo(() => coachNote(state, rp), [state, rp]);
   const label = (id: string) => rp.actions.find((a) => a.id === id)?.label ?? rp.avoid.find((a) => a.id === id)?.label ?? id;
+  const phone = usePhone();
+  // On a phone the full conversation sits behind one tap, unless there is a moment to say again.
+  const [conv, setConv] = useState(() => state.rounds.some((r) => !r.won && r.turns > 0));
   return (
-    <main className="rr">
+    <main className="rr rr-signpage">
       <Top onBack={onHome} label={rp.group === "compliance" ? "Onboarding compliance · Sign-off" : `Day ${rp.day} · Sign-off`} />
       <section className="rr-band">
         <div className="rr-wrap">
           <p className="rr-kicker">{rp.name} · {s.won} of {s.rounds} {rp.group === "compliance" ? "held" : "kept open"}</p>
           <h1>{s.signed ? <><em>Signed</em> off</> : <>Not <em>yet</em></>}</h1>
-          <p className="rr-lead">{s.signed ? "You showed every item this role play tests." : "You move on once you have shown your trainer every item."}</p>
+          <p className="rr-lead">{s.signed ? (s.all ? "You showed every item this role play tests." : "You kept every one open, with nothing the manual rules out.") : "You move on once you have shown your trainer every item."}</p>
         </div>
       </section>
       <div className="rr-wrap rr-body">
@@ -482,6 +485,12 @@ export function SignOff({ rp, edits, state, onAgain, onRetry, onHome }: { rp: Sc
               {coach.map((c, i) => <p key={i}>{c}</p>)}
               <p className="rr-foot">Written from what you said and the manual's own wording. Nothing else.</p>
             </div>
+            {phone && (
+              <div className="rr-signacts">
+                <button className="rr-btn" onClick={onAgain}>Do the role play again</button>
+                <button className="rr-btn ghost" onClick={onHome}>Back to the dashboard</button>
+              </div>
+            )}
 
             <div className="rr-h"><h2>{rp.checklistTitle}</h2></div>
             <div className="rr-table">
@@ -516,8 +525,10 @@ export function SignOff({ rp, edits, state, onAgain, onRetry, onHome }: { rp: Sc
           </div>
 
           <div className="rr-col">
-            <div className="rr-h"><h2>The conversation</h2></div>
-            {rp.rounds.map((r, i) => (
+            {phone
+              ? <button className={`rr-fold ${conv ? "on" : ""}`} aria-expanded={conv} onClick={() => setConv(!conv)}><b>{rp.rounds.length}</b><span>The conversation, line by line</span><i>{conv ? "Hide" : "Show"}</i></button>
+              : <div className="rr-h"><h2>The conversation</h2></div>}
+            {(!phone || conv) && rp.rounds.map((r, i) => (
               <article key={r.id} className="rr-card num">
                 <span className="rr-num" aria-hidden="true">{i + 1}</span>
                 <p className="rr-label">{r.kind} <span className={`rr-tag ${state.rounds[i].won ? "good" : state.rounds[i].turns ? "miss" : "wait"}`}>{state.rounds[i].won ? ("genuine" in r && r.genuine ? "Left well" : rp.group === "compliance" ? "Held" : "Kept open") : state.rounds[i].turns ? "Lost" : "Not reached"}</span></p>

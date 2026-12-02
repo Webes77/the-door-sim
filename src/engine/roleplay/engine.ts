@@ -125,7 +125,8 @@ export interface CheckResult { id: string; text: string; state: "shown" | "not_y
 export function coachNote(s: RpState, rp: Roleplay): string[] {
   const c = rp.coach ?? {}, r = signoff(s, rp), out: string[] = [];
   const fill = (t: string | undefined, v: Record<string, string | number>) => (t ?? "").replace(/\{(\w+)\}/g, (_, k) => String(v[k] ?? ""));
-  if (r.signed) return [c.signed].filter(Boolean);
+  if (r.signed && r.all) return [c.signed].filter(Boolean);
+  if (r.signed) return [c.signedClean, ...r.checks.filter((k) => k.state === "not_yet").map((k) => fill(c.also, { item: k.text.toLowerCase() }))].filter(Boolean);
   out.push(fill(c.kept, { won: r.won, rounds: r.rounds }));
   for (const a of r.avoided) out.push(fill(c.avoid, { label: a.label }));
   if (s.log.some((l) => l.pressed)) out.push(c.pressed);
@@ -137,7 +138,7 @@ export function coachNote(s: RpState, rp: Roleplay): string[] {
   return out.filter(Boolean);
 }
 
-export interface Signoff { checks: CheckResult[]; avoided: { label: string; source: string; text: string }[]; won: number; rounds: number; signed: boolean }
+export interface Signoff { checks: CheckResult[]; avoided: { label: string; source: string; text: string }[]; won: number; rounds: number; signed: boolean; all: boolean }
 
 /** The sign-off sheet. Each item is shown, not yet, or not tested, with the rep's own words as the evidence. */
 export function signoff(s: RpState, rp: Roleplay): Signoff {
@@ -167,5 +168,11 @@ export function signoff(s: RpState, rp: Roleplay): Signoff {
   });
   const avoided = heard.flatMap((l) => l.avoid.map((id) => { const w = rp.avoid.find((a) => a.id === id)!; return { label: w.label, source: w.source ?? "", text: l.text }; }));
   const tested = checks.filter((c) => c.state !== "not_tested");
-  return { checks, avoided, won: s.rounds.filter((r) => r.won).length, rounds: rp.rounds.length, signed: tested.every((c) => c.state === "shown") && !avoided.length };
+  // Two ways to be signed off: every tested item shown, or every objection won with no slip at all.
+  // On the second, an item that never came up is coaching for next time, not a fail.
+  const all = tested.every((c) => c.state === "shown");
+  // Only a "say this" item may be missing. Acknowledging first, asking again differently and leaving well are never waived.
+  const waivable = (id: string) => rp.checklist.find((k) => k.id === id)?.test.startsWith("did:") ?? false;
+  const clean = s.rounds.length > 0 && s.rounds.every((r) => r.won && !(r.slips ?? 0)) && tested.every((c) => c.state === "shown" || waivable(c.id));
+  return { checks, avoided, won: s.rounds.filter((r) => r.won).length, rounds: rp.rounds.length, signed: (all || clean) && !avoided.length, all };
 }

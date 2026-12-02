@@ -22,6 +22,19 @@ describe("Rebuild Relief day four role play", () => {
     const r = signoff(run([manual[0], manual[1], manual[2]]), rp);
     expect(r.checks.find((c) => c.id === "c_handoff")!.evidence[0]).toBe(manual[2]);
   });
+  it("signs off a rep who wins every objection with no slip, and coaches the item that never came up", () => {
+    const s = run([manual[0], manual[1], manual[2]]);
+    const r = signoff(s, rp);
+    expect(r.won).toBe(3);
+    const missing = r.checks.filter((c) => c.state === "not_yet");
+    if (missing.length) {
+      expect(r.all).toBe(false);
+      expect(r.signed).toBe(true);
+      const note = coachNote(s, rp);
+      expect(note[0]).toBe(rp.coach!.signedClean);
+      expect(note.length).toBe(1 + missing.length);
+    } else expect(r.all).toBe(true);
+  });
   it("does not sign off a rep who skips the acknowledgement", () => {
     const s = run(["Would this afternoon or tomorrow morning suit you both?"]);
     expect(s.log[0].reply).toBe(rp.rounds[0].repeat);

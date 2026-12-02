@@ -1760,7 +1760,9 @@
     "avoid": "You used wording the manual rules out: {label}.",
     "pressed": "You asked again after a genuine no. Thank them, leave on good terms and record the door.",
     "again": "Go back to the moment it turned and say it again.",
-    "left": "You left before asking again. What to avoid: Leaving after the first no."
+    "left": "You left before asking again. What to avoid: Leaving after the first no.",
+    "signedClean": "You kept every one open and said nothing the manual rules out. That is a sign-off.",
+    "also": "Next time, also show this: {item}."
   },
   "learn": {
     "review": "pending",

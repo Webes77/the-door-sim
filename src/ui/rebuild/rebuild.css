@@ -1102,3 +1102,25 @@ html:has(.rr), body:has(.rr) { background: #FAF9F6; margin: 0; }
 @media (min-width: 640px) { .rr-plays { grid-template-columns: repeat(3, 1fr); } }
 @media (min-width: 1000px) { .rr-inside .rr-tiles { grid-template-columns: repeat(4, 1fr); } }
 @media (min-width: 900px) { .rr-yousaid { max-width: 720px; } }
+
+/* ---------- Owner: rep by rep ---------- */
+.rr-ready { display: grid; grid-template-columns: 1fr; background: #FFFFFF; border: 1px solid var(--line); }
+.rr-ready > div { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); border-left: 4px solid var(--teal); }
+.rr-ready > div:last-child { border-bottom: 0; }
+.rr-ready > div.stuck { border-left-color: var(--navy); }
+.rr-ready > div.live { background: var(--tint); }
+.rr-ready b { font-size: 17px; font-weight: 800; color: var(--navy); }
+.rr-ready p { grid-column: 1 / -1; margin: 0; font-size: 15px; color: var(--ink); }
+.rr-ready i, .rr-ready a { grid-column: 1 / -1; font-style: normal; font-size: 13px; color: var(--muted); justify-self: start; }
+@media (min-width: 900px) {
+  .rr-ready > div { grid-template-columns: 130px 110px 1fr auto; }
+  .rr-ready p { grid-column: auto; }
+  .rr-ready i, .rr-ready a { grid-column: auto; justify-self: end; }
+}
+/* ---------- Sign-off on a phone ---------- */
+.rr-signacts { display: flex; flex-direction: column; gap: 8px; }
+@media (max-width: 639px) {
+  .rr-signpage .rr-band .rr-lead, .rr-signpage .rr-band .rr-kicker { display: block; }
+  .rr-signpage .rr-band .rr-lead { font-size: 16px; }
+  .rr-signpage .rr-fold { margin-top: 6px; }
+}

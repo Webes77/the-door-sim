@@ -668,6 +668,30 @@ function OwnerHome({ name, results, declared, onBoard }: { name: string; results
           <div><b>{s.cohort.reduce((n, r) => n + r.caught, 0)}</b><span>Ruled-out lines caught in practice</span></div>
         </div>
 
+        <div className="rr-h"><h2>Rep by rep</h2><span>Ready for the field, or what is in the way</span></div>
+        <div className="rr-ready" id="ready">
+          {mine.length > 0 && (
+            <div className="live">
+              <b>{name === "Owner" ? "This session" : name}</b>
+              <span className={`rr-tag ${mine.every((x) => x.d.signed) ? "good" : "miss"}`}>{mine.every((x) => x.d.signed) ? "Signed off" : "Not yet"}</span>
+              <p>{mine.map((x) => `${x.sc.name}: ${x.d.signed ? "signed off" : "not yet"}`).join(" · ")}</p>
+              <a className="rr-link dark" href="#live">See their words</a>
+            </div>
+          )}
+          {s.cohort.map((r) => {
+            const blocks = [r.dayFour !== "Signed off" && "Day four role play not signed off", r.declaration !== "Signed" && "Declaration not signed", r.drill !== "Passed" && `Spoken check ${r.drill.toLowerCase()}`].filter(Boolean) as string[];
+            const state = blocks.length ? "Blocked" : r.day >= pack.week.length ? "Ready" : "On track";
+            return (
+              <div key={r.id} className={blocks.length ? "stuck" : "ok"}>
+                <b>{r.id}</b>
+                <span className={`rr-tag ${blocks.length ? "miss" : "good"}`}>{state}</span>
+                <p>{blocks.length ? blocks.join(" · ") : "Day four signed off, declaration signed, spoken check passed."}</p>
+                <i>Day {r.day} of {pack.week.length} · {r.attempts} {r.attempts === 1 ? "try" : "tries"} on day four · {r.caught} caught</i>
+              </div>
+            );
+          })}
+        </div>
+
         <div className="rr-h"><h2>{fb.owner.title}</h2><span>{fb.owner.note.replace("{t}", String(fb.target.month))}</span></div>
         <div className="rr-field" id="field">
           {field.map((r, i) => (
@@ -687,7 +711,7 @@ function OwnerHome({ name, results, declared, onBoard }: { name: string; results
 
         {(mine.length > 0 || declared) && (
           <>
-            <div className="rr-h"><h2>Live from this session</h2></div>
+            <div className="rr-h" id="live"><h2>Live from this session</h2></div>
             {declared && <div className="rr-callout"><p><strong>Compliance declaration signed</strong> by {declared.name} on {declared.on}.</p></div>}
             {mine.map(({ d, sc, st }) => (
               <article key={sc.id} className="rr-card">

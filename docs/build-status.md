@@ -307,6 +307,13 @@ Updated at the end of every session.
     - 82 tests and six headless runs pass.
     - Not changed, for James: a rep who taps only correct answers can still get "Not yet" because one checklist item (for example feel, felt, found) was never said; the sign-off page is very long on a phone; the leaderboard uses gold on the chase chip and records as well as first place; Field Manual sections and "Open module" do not open; a page reload returns to the front page; the owner dashboard has no per-rep "ready or blocked" line or click-through to a rep's words.
 
+48. 3 December 2026, James said to follow the recommendations on the six open review points. Done on `claude/rebuild-day-one` and redeployed:
+    - Pass rule (engine): a rep is signed off when every tested item is shown, or when every objection is won with no slip. On the second path only a "say this" item may be missing, and it becomes a coach note ("Next time, also show this"). Acknowledging first, asking again differently and leaving well are never waived. One new test; the old "skips the acknowledgement" test still fails that rep.
+    - Owner dashboard: a "Rep by rep" list under the headline figures. Each rep is Ready, On track or Blocked, with what is in the way, their day, tries and caught lines. A rep who has played in this session gets a row that links to their words. Sample reps have no words to open, and none were invented.
+    - Sign-off on a phone: the two buttons sit under the coach note, and the line-by-line conversation folds behind one tap. It opens by itself when there is a moment to say again.
+    - Kept as they were, on James's say: the sales rings stay second on the owner dashboard; gold stays on the leaderboard's chase chip and records; Field Manual sections and "Open module" stay closed.
+    - 83 tests and six headless runs pass.
+
 ## Known issues
 
 Rebuild Relief concept:

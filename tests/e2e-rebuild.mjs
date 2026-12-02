@@ -109,6 +109,8 @@ async function run(w, h, scen, lines, want, shots, guided = false) {
   const title = (await page.locator("h1").textContent()).trim();
   if (title !== want) fail(`${w} ${scen} ended with "${title}", wanted "${want}"`);
   if (!(await page.getByText("You said:").count())) fail("the sign-off shows none of the rep's words");
+  // On a phone the full conversation sits behind one tap.
+  if (await page.locator('.rr-signpage .rr-fold[aria-expanded="false"]').count()) await page.locator(".rr-signpage .rr-fold").click();
   if (scen === "first-no" && !(await page.getByText("Updated wording").count())) fail("the edited wording does not show on the sign-off");
   await shot(`signoff-${scen}`); await wide("sign-off");
   if (want === "Not yet") {
