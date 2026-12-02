@@ -252,6 +252,16 @@ Updated at the end of every session.
     - 80 tests and six headless runs pass.
     - Still not pushed: `git push` is refused by the session's safety check. Commits from 45985f2 on are local only until James approves.
 
+39. 2 December 2026, James asked for a critique from someone using it before it is sent out. Two independent reviewers used the built app cold, with no knowledge of how it was made: a new rep on a phone, and the owner opening the link unasked. Their screenshots are in the session scratchpad. Fixed on `claude/rebuild-day-one` and redeployed:
+    - Bugs: the role play showed the dashboard for a few seconds before the sign-off (the door now stays on screen until the result); area prep progress did not count or survive leaving the page (it is now kept by the app and counts each finished case study); the "What you just did" badges carried over to the next objection.
+    - Rules: a slip earns no credit for anything else said in the same answer and is never quoted as proof on the sign-off. Handing over a card is a slip to coach, no longer an instant closed door. More phrasings count as asking about the roof.
+    - Phone: the homeowner stays in view while answers show; the typing box is full width; the top bar wraps so every section is visible; a "Go to the door" bar stays at the bottom of the briefing page; tables scroll; the podium reads 1, 2, 3.
+    - Dashboard: the sales figures came off it. It shows the rings, the week of practice and the field pass, so a new rep no longer sees engagements beside "Not cleared yet".
+    - Consistency: the Hatton Vale intel and briefing now say Rebuild started there yesterday and no other company has been through, which matches the manual's "a few people on this street" line. Re-recorded.
+    - Wording: sample labels sit above the figures; "Update training" says what actually changes in the mockup; several labels and citations tidied.
+    - Not changed, for James to decide: sample commission figures on the leaderboard; whether "I'll come back when you're both home" should count as a slip; the long lead-up before the first objection; Field Manual sections that do not open.
+    - 82 tests and six headless runs pass.
+
 ## Known issues
 
 Rebuild Relief concept:

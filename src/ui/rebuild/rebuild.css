@@ -847,3 +847,28 @@ html:has(.rr), body:has(.rr) { background: #FAF9F6; margin: 0; }
 }
 .rr-lb-hero .rr-sample { margin-bottom: 18px; }
 .rr-ptiles .rr-ptag { grid-column: 1 / -1; align-self: start; justify-self: start; background: var(--navy-deep); color: #D5DCE3; font-size: 12px; font-weight: 700; padding: 4px 9px; }
+
+/* ---------- Fixes from the rep's cold review ---------- */
+.rr-stickygo { display: none; }
+@media (max-width: 899px) {
+  .rr-stickygo { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; background: var(--navy-deep); padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); }
+  .rr-stickygo .rr-btn { width: 100%; }
+  .rr-say { flex-wrap: wrap; }
+  .rr-say input { flex: 1 1 100%; order: -1; }
+  .rr-say .rr-mic { flex: 1; }
+  .rr-say .rr-send { flex: 2; min-height: 50px; }
+  .rr-nav { flex-wrap: wrap; overflow: visible; row-gap: 0; }
+  .rr-nav button { min-height: 40px; }
+  .rr-prow2 { display: block; }
+  .rr-weekchart { display: none; }
+  .rr-areas button.seen .rr-area-name::after { content: " ✓"; color: var(--teal-deep); font-weight: 800; }
+}
+.rr-areas button.seen .rr-area-place::after { content: "Done"; margin-left: auto; font-weight: 800; }
+.rr-home .rr-pass { margin: 0; align-self: stretch; }
+.rr-ladder .lb-bar { display: flex; align-items: center; }
+.rr-ladder .lb-bar i { position: static; height: 100%; flex: none; }
+.rr-ladder .lb-bar em { position: static; transform: none; margin-left: 10px; color: #FFFFFF; }
+.rr-ladder li.me .lb-bar em { color: var(--navy-deep); }
+.rr-ladder .lb-bar { overflow: hidden; min-width: 0; }
+.rr-ladder .lb-bar i { max-width: calc(100% - 84px); }
+.rr-ladder li > * { min-width: 0; }

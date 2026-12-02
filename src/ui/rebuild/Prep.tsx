@@ -1,16 +1,16 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { rebuild as pack } from "../../content/rebuildPack";
 import { asset, clean } from "../../content/text";
 import { Briefing, Intel } from "./Briefing";
 
 // Area prep: read the street intel, then pick every opener that fits it. No scoring against the rep's record.
 // The areas are made up. Every line and every reason is quoted from the pack.
-export function Prep({ name, onDone }: { name: string; onDone: (right: number) => void }) {
+type Picks = Record<string, number[]>;
+type Firsts = Record<string, boolean>;
+export function Prep({ name, picked, setPicked, first, setFirst }: { name: string; picked: Picks; setPicked: (p: Picks) => void; first: Firsts; setFirst: (f: Firsts) => void }) {
   const a = pack.areas;
   const [at, setAt] = useState(0);
   const [, setMoved] = useState(false);
-  const [picked, setPicked] = useState<Record<string, number[]>>({});
-  const [first, setFirst] = useState<Record<string, boolean>>({}); // was the first pick in each area a fit
   const c = a.cases[at];
   const mine = picked[c.id] ?? [];
   const found = c.options.every((o, i) => !o.fit || mine.includes(i));
@@ -21,8 +21,6 @@ export function Prep({ name, onDone }: { name: string; onDone: (right: number) =
     setPicked({ ...picked, [c.id]: [...mine, i] });
   };
   const right = Object.values(first).filter(Boolean).length;
-  const allFound = a.cases.every((k) => k.options.every((o, i) => !o.fit || (picked[k.id] ?? []).includes(i)));
-  useEffect(() => { if (allFound) onDone(right); }, [allFound]); // eslint-disable-line
   const [calls, setCalls] = useState<Record<string, number[]>>({});
   return (
     <>
@@ -39,7 +37,7 @@ export function Prep({ name, onDone }: { name: string; onDone: (right: number) =
         <ol className="rr-areas">
           {a.cases.map((k, i) => (
             <li key={k.id}>
-              <button className={i === at ? "on" : first[k.id] !== undefined ? "seen" : ""} onClick={() => { setMoved(true); setAt(i); }} aria-current={i === at}>
+              <button className={`${i === at ? "on" : ""} ${k.options.every((o, n) => !o.fit || (picked[k.id] ?? []).includes(n)) ? "seen" : ""}`} onClick={() => { setMoved(true); setAt(i); }} aria-current={i === at}>
                 <span className="rr-area-art"><img src={asset(k.art)} alt="" /><b>{i + 1}</b></span>
                 <span className="rr-area-name">{k.name}</span>
                 <span className="rr-area-place"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5 3a3.500 3.500 0 0 0-2-3.150v6.300a3.500 3.500 0 0 0 2-3.150Z" fill="currentColor" /></svg>{k.place}</span>
@@ -48,7 +46,7 @@ export function Prep({ name, onDone }: { name: string; onDone: (right: number) =
           ))}
         </ol>
 
-        <section className="rr-case" key={c.id}>
+        <section className="rr-case" id="case" key={c.id}>
           <div className="rr-case-art"><img src={asset(c.art)} alt="" /><span>{at + 1} of {a.cases.length} · {c.place}</span></div>
           <div className="rr-case-brief">
             <h2>{c.name}</h2>
@@ -73,7 +71,7 @@ export function Prep({ name, onDone }: { name: string; onDone: (right: number) =
           <div className="rr-callout" id="prepdone" style={{ marginTop: 16 }}>
             {last && <p className="rr-label">{a.done}</p>}
             {last && <p>{a.score.replace("{n}", String(right)).replace("{t}", String(a.cases.length))}</p>}
-            <button className="rr-btn teal" id="nextarea" onClick={() => { if (last) { setPicked({}); setFirst({}); setAt(0); } else { setMoved(true); setAt(at + 1); } window.scrollTo(0, 0); }}>{last ? a.again : a.next} <span aria-hidden="true">→</span></button>
+            <button className="rr-btn teal" id="nextarea" onClick={() => { if (last) { setPicked({}); setFirst({}); setAt(0); } else { setMoved(true); setAt(at + 1); } document.getElementById("case")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}>{last ? a.again : a.next} <span aria-hidden="true">→</span></button>
           </div>
         )}
         <p className="rr-src" style={{ marginTop: 14 }}>{a.note}</p>

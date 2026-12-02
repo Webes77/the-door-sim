@@ -32,7 +32,10 @@ export function RebuildApp() {
   const [level, setLevel] = useState<Level>(1); // how much help the rep gets at the door
   const [fm, setFm] = useState(""); // the Field Manual section a module link opened
   const [passed, setPassed] = useState<Record<string, number>>({}); // the highest level each role play was signed off at
-  const [prep, setPrep] = useState({ done: false, right: 0 }); // area prep: finished, and areas read right first time
+  const [prepPicked, setPrepPicked] = useState<Record<string, number[]>>({}); // area prep: the openers tapped in each case study
+  const [prepFirst, setPrepFirst] = useState<Record<string, boolean>>({}); // and whether the first tap in each was a fit
+  const prepFound = pack.areas.cases.filter((k) => k.options.every((o, i) => !o.fit || (prepPicked[k.id] ?? []).includes(i))).length;
+  const prep = { done: prepFound === pack.areas.cases.length, n: prepFound, right: Object.values(prepFirst).filter(Boolean).length };
   const rp = pack.scenarios[scen];
   const popping = useRef(false);
 
@@ -63,7 +66,7 @@ export function RebuildApp() {
   if (view === "land") return <Landing onLogin={() => setView(user ? "home" : "login")} />;
   if (view === "login" || !user) return <Login onBack={() => setView("land")} onIn={(u) => { setUser(u); setView("home"); }} />;
   if (view === "brief") return <Brief rp={rp} edits={edits} level={level} setLevel={setLevel} onBack={home} onGo={begin} onOne={(i) => { setState(retry(start(rp), i, rp)); setRun((n) => n + 1); setView("door"); }} />;
-  if (view === "door" && !state.over) return <Door key={run} rp={rp} name={user.name} level={level} edits={edits} state={state} setState={setState} onDone={finish} onQuit={home} />;
+  if (view === "door") return <Door key={run} rp={rp} name={user.name} level={level} edits={edits} state={state} setState={setState} onDone={finish} onQuit={home} />;
   if (view === "signoff" && results[rp.id]) {
     return <SignOff rp={rp} edits={edits} state={results[rp.id]} onAgain={() => { unlock(); begin(); }} onHome={home}
       onRetry={(round) => { unlock(); setState(retry(results[rp.id], round, rp)); setRun((n) => n + 1); setView("door"); }} />;
@@ -78,7 +81,7 @@ export function RebuildApp() {
     prep: prep.done,
     signed: done.filter((d) => d?.signed).length,
     firstTry: Object.values(results).reduce((n, r) => n + r.rounds.filter((x) => x.won && (x.slips ?? 0) === 0).length, 0),
-    areas: prep.right,
+    areas: prep.n,
   };
 
   return (
@@ -101,7 +104,7 @@ export function RebuildApp() {
       {view === "modules" ? <Modules results={results} onOpen={open} onFm={openFm} />
         : view === "rules" ? <Rules name={user.name} declared={declared} onSign={setDeclared} result={signedIn(results)[scenIndex(pack.compliance.drill)]} onDrill={() => open(pack.compliance.drill)} />
         : view === "plays" ? <RolePlays results={results} onOpen={open} />
-        : view === "prep" ? <Prep name={user.name} onDone={(right) => setPrep({ done: true, right })} />
+        : view === "prep" ? <Prep name={user.name} picked={prepPicked} setPicked={setPrepPicked} first={prepFirst} setFirst={setPrepFirst} />
         : view === "board" ? <Board name={user.name} p={progress} />
         : view === "manual" ? <Manual focus={fm} />
         : view === "content" && user.role === "owner" ? <Content name={user.name} edits={edits} onSave={setEdits} />
@@ -202,7 +205,7 @@ function RepHome({ name, results, declared, onGo, progress }: { name: string; re
   // One short status line for each training area, from this session.
   const status: Record<string, string> = {
     plays: `${p.done.filter((d) => d?.signed).length} of ${pack.scenarios.length} signed off`,
-    prep: `${pack.areas.cases.length} case studies${progress.prep ? " · finished" : ""}`,
+    prep: `${progress.areas} of ${pack.areas.cases.length} case studies done`,
     rules: declared && p.drill?.signed ? "Complete" : declared || p.drill ? "In progress" : "Not started",
     modules: `Day ${TODAY} of ${pack.week.length} · ${p.pct}% signed off`,
     manual: `${pack.fieldmanual.sections.length} sections`,
@@ -211,7 +214,7 @@ function RepHome({ name, results, declared, onGo, progress }: { name: string; re
   const signedPlays = p.done.filter((d) => d?.signed).length;
   const rings = [
     { to: "plays", label: h.rings.plays, n: signedPlays, of: pack.scenarios.length, unit: "signed off" },
-    { to: "prep", label: h.rings.prep, n: progress.prep ? pack.areas.cases.length : progress.areas, of: pack.areas.cases.length, unit: "case studies" },
+    { to: "prep", label: h.rings.prep, n: progress.areas, of: pack.areas.cases.length, unit: "case studies" },
     { to: "rules", label: h.rings.rules, n: (declared ? 1 : 0) + (p.drill?.signed ? 1 : 0), of: 2, unit: "steps" },
     { to: "modules", label: h.rings.week, n: p.modsDone, of: pack.modules.modules.length, unit: "modules" },
   ];
@@ -229,7 +232,7 @@ function RepHome({ name, results, declared, onGo, progress }: { name: string; re
             <dl className="rr-chips">
               <div><dt>{h.chips.level}</dt><dd>{rankOf(progress)}</dd></div>
               <div><dt>{h.chips.pass}</dt><dd>{passN} of {pass.length}</dd></div>
-              <div><dt>{h.chips.board}</dt><dd>#{place}</dd></div>
+              <div><dt>{h.chips.doors}</dt><dd>{days.reduce((n, x) => n + x.n, 0)}</dd></div>
             </dl>
           </div>
 
@@ -255,17 +258,7 @@ function RepHome({ name, results, declared, onGo, progress }: { name: string; re
                 ))}
               </div>
             </div>
-            <div className="rr-ptiles">
-              <small className="rr-ptag">{b.dash.note}</small>
-              {b.dash.stats.map((st) => (
-                <div key={st.k}>
-                  <p>{st.k}<span>{st.sub}</span></p>
-                  <b>{st.from === "comm" ? `$${b.me.comm.toLocaleString("en-AU")}` : b.me.eng}</b>
-                  <i>▲ {st.trend}</i>
-                </div>
-              ))}
-              <button className="rr-link" onClick={() => onGo("board")}>{b.dash.cta} <span aria-hidden="true">→</span></button>
-            </div>
+            <FieldPass p={progress} />
           </div>
         </div>
       </section>
@@ -279,7 +272,6 @@ function RepHome({ name, results, declared, onGo, progress }: { name: string; re
             </button>
           ))}
         </div>
-        <FieldPass p={progress} compact />
         <p className="rr-foot">{pack.client.footer}</p>
       </div>
     </>

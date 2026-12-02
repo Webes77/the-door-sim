@@ -126,6 +126,7 @@ export function Brief({ rp, edits, level, setLevel, onBack, onGo, onOne }: { rp:
             </div>
             <button className="rr-btn teal rr-go wide" onClick={() => { unlock(); onGo(); }}>Go to the door <span aria-hidden="true">→</span></button>
             <p className="rr-foot">{pack.client.source}, module {rp.module}.</p>
+            <div className="rr-stickygo"><button className="rr-btn teal" onClick={() => { unlock(); onGo(); }}>Go to the door <span aria-hidden="true">→</span></button></div>
           </div>
         </div>
       </div>
@@ -296,7 +297,7 @@ export function Door({ rp, name, level, edits, state, setState, onDone, onQuit }
       <div className="rr-doortop">
         <button onClick={onQuit}>Leave</button>
         {smart && <i className="rr-ai" title="Your words are understood by AI">AI listening</i>}
-        <span>{beat >= 0 ? rp.name : state.single ? "Again" : `${rp.group === "compliance" ? "Question" : "Objection"} ${(pause ?? at) + 1} of ${total}`} · {rp.rounds[pause ?? at].kind}</span>
+        <span>{beat >= 0 ? rp.name : state.single ? rp.levels.one : `${rp.group === "compliance" ? "Question" : "Objection"} ${(pause ?? at) + 1} of ${total}`} · {rp.rounds[pause ?? at].kind}</span>
       </div>
       <div className="rr-sheet">
         <ol className="rr-phases" aria-label="Where you are in the door">
@@ -380,7 +381,7 @@ export function Door({ rp, name, level, edits, state, setState, onDone, onQuit }
         <p className="rr-who">{rp.who}{round.objection && <span className="rr-kind">{rp.group === "compliance" ? rp.levels.kindQ : rp.levels.kind} · {round.kind}</span>}</p>
         <p className="rr-cap" aria-live="polite">{caption || "…"}</p>
         {lastSaid && !busy && <p className="rr-you">You: {lastSaid.text}</p>}
-        {lastSaid && !busy && lastSaid.ids.length > 0 && !lastSaid.avoid.length && (
+        {lastSaid && !busy && lastSaid.round === at && lastSaid.ids.length > 0 && !lastSaid.avoid.length && (
           <p className="rr-frame"><b>{rp.levels.did}</b>{lastSaid.ids.map((id) => rp.actions.find((a) => a.id === id)?.label).filter(Boolean).map((l) => <span key={l}>{l}</span>)}</p>
         )}
         {state.log.length === 0 && <p className="rr-scene">{rp.scene}</p>}
@@ -446,7 +447,9 @@ function Anatomy({ r, edited }: { r: Round; edited?: string }) {
           <ul className="rr-more">{r.more.map((m) => <li key={m.text}><span>{clean(m.text)}</span><i>{m.src}</i></li>)}</ul>
         </div>
       ) : null}
-      {r.why && <div><p className="rr-label">Why it works</p><p>{clean(r.why.quote)}</p><p className="rr-src">{r.why.src}</p></div>}
+      {r.why && (r.why.quote.startsWith("What to avoid: ")
+        ? <div><p className="rr-label">What to avoid</p><p>{clean(r.why.quote.replace("What to avoid: ", ""))}</p><p className="rr-src">{r.why.src}</p></div>
+        : <div><p className="rr-label">Why it works</p><p>{clean(r.why.quote)}</p><p className="rr-src">{r.why.src}</p></div>)}
     </div>
   );
 }

@@ -214,7 +214,12 @@
         "properly assessed",
         "had it assessed",
         "already had it properly",
-        "not something youve thought about"
+        "not something youve thought about",
+        "checked the roof",
+        "check your roof",
+        "looked at the roof",
+        "been up on the roof",
+        "anyone independent"
       ],
       "review": "pending"
     },
@@ -453,8 +458,7 @@
         "ill leave it with you"
       ],
       "source": "4.1",
-      "review": "pending",
-      "hard": true
+      "review": "pending"
     }
   ],
   "remember": "Most homeowners who book do so on the second or third request, not the first. A first no is usually where the conversation starts. Learn the words, so you never have to think on your feet.",
@@ -983,7 +987,7 @@
       "they": "He",
       "them": "him",
       "review": "pending",
-      "blurb": "He wants a card, then he has no time, then he says no. Know when to stop.",
+      "blurb": "He wants a card, then he has no time, then he's not interested, then he means it. Know when to stop.",
       "art": "art/rebuild/homeowner2",
       "voice": "voice/rebuild/homeowner2",
       "scene": "You have introduced yourself, qualified him and presented. You asked: \"What's the best day to get someone out to you?\" That was an assumptive close.",
@@ -1881,12 +1885,13 @@
     "end": "End here and see my sign-off",
     "type": "Say it in my own words",
     "hint": "Try this next: {step}. For example: {line}",
-    "hintPlain": "Not quite. Open the manual's words below, or pick an answer.",
+    "hintPlain": "Not quite. Pick the closest answer, or say it another way.",
     "slip": "That cooled it: {what}. The manual rules that out. Try the manual's response: {line}",
     "same": "That was the same kind of close as your first ask. Ask again a different way. For example: {line}",
     "kind": "Kind of objection",
     "kindQ": "Kind of question",
-    "did": "What you just did"
+    "did": "What you just did",
+    "one": "One objection"
   },
   "pause": {
     "review": "pending",

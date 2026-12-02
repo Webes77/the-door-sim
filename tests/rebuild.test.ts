@@ -98,6 +98,20 @@ describe("Rebuild Relief day four role play", () => {
     const gatton = [old.intel.brief!, ...pack.areas.cases.filter((c) => c.place === "Gatton").map((c) => c.brief)];
     for (const g of gatton) expect(g).toMatch(/six months/);
   });
+  it("gives a slip no credit and never quotes it as proof", () => {
+    const one = run(["No worries, I can come back at four o'clock."]);
+    expect(one.rounds[0].ack).toBe(false);
+    expect(one.rounds[0].closes).toEqual([]);
+    const done = run(["No worries, I can come back at four o'clock.", manual[0], manual[1], manual[2]]);
+    for (const c of signoff(done, rp).checks) for (const e of c.evidence) expect(e).not.toMatch(/come back at four/);
+  });
+  it("treats handing over a card as a slip to coach, not a closed door", () => {
+    const sc = pack.scenarios.find((x) => x.id === "genuine-no")!;
+    const t = "Sure, here's my card. Give us a call.";
+    const s1 = reduce(start(sc), t, classify(t, sc), sc);
+    expect(s1.rounds[0].lost).toBe(false);
+    expect(s1.log[0].slip).toBe(true);
+  });
   it("pushes back when the rep repeats the close that drew the objection", () => {
     expect(run(["Fair enough. So which day suits you best?"]).log[0].reply).toBe(rp.lines.same);
   });
