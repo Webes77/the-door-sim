@@ -269,6 +269,8 @@ Updated at the end of every session.
     - The Role plays and Area prep pages each open by saying what they are.
     - 82 tests and six headless runs pass.
 
+41. 2 December 2026, James asked to drop the password so Rhys gets straight in. The gate stays, because the site carries Rhys's brand and the AI endpoint runs on James's key, but it now takes a private link: opening the site with `?key=` set to the site password signs the visitor in and removes the key from the address, so there is nothing to type. Done in `netlify/edge-functions/gate.ts` on `claude/rebuild-day-one` and redeployed. The password itself is still only in Netlify. Not checked live from the build sandbox, which cannot reach the site.
+
 ## Known issues
 
 Rebuild Relief concept:
