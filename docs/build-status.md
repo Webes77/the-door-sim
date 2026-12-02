@@ -236,6 +236,14 @@ Updated at the end of every session.
     - The front page is now "Rep Hub": onboarding, the field week, area prep, the Field Manual and the leaderboard in one place. The field week is one programme inside it. The name is a working choice for James to confirm.
     - 80 tests and six headless runs pass.
 
+37. 2 December 2026, James asked for the front page to be called the Rebuild Relief Training Hub, for much fuller briefings, and for the dashboard to read logically: it said "Continue: The first no" and then briefed a different area. Done on `claude/rebuild-day-one` and redeployed:
+    - Front page: "Rebuild Relief Training Hub".
+    - All nine briefings rewritten at about 90 to 100 words and re-recorded: where the rep is, when the storm was, who has been through, what to expect at the door, what not to say, how to open, and the job for the day.
+    - The rep dashboard opens on today: "Today you're in Gatton", three steps (hear the briefing, practise the door, go and knock), the briefing player, the street intel and one button to the Gatton door. The field week progress moved lower down as its own section.
+    - Each role play card shows its town and the age of the storm. The weatherboard door is Hatton Vale; the brick door is Gatton.
+    - 80 tests and six headless runs pass.
+    - `git push` was refused by the session's safety check on 2 December (flagged as possible sensitive content). Commits from 45985f2 on are local only until James approves the push.
+
 ## Known issues
 
 Rebuild Relief concept:

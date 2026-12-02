@@ -751,3 +751,21 @@ html:has(.rr), body:has(.rr) { background: #FAF9F6; margin: 0; }
 .rr-intelc > div > div > p { display: flex; flex-direction: column; gap: 3px; }
 @media (max-width: 599px) { .rr-case-brief { padding: 20px 16px; } .rr-brieftext { font-size: 17px; } .rr-playbtn { width: 58px; height: 58px; } .rr-player-cta { font-size: 16px; flex-wrap: wrap; } }
 @media (max-width: 999px) { .rr-case-art { min-height: 0; width: 100%; } }
+
+/* The dashboard opens on today: the area, the briefing, then the door for that area */
+.rr-todayhero > .rr-wrap { align-items: start; }
+@media (min-width: 1000px) { .rr-todayhero > .rr-wrap { grid-template-columns: 1.1fr 1fr; gap: 44px; } }
+.rr-todayhero h1 em { display: inline; }
+.rr-run { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.rr-run li { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; color: #FFFFFF; }
+.rr-run li b { width: 26px; height: 26px; display: grid; place-items: center; background: var(--teal); color: var(--navy-deep); font-size: 13px; }
+.rr-todayhero .rr-briefing { margin: 4px 0 0; background: var(--navy-deep); align-self: stretch; }
+.rr-todaycta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
+.rr-todayart { display: flex; flex-direction: column; gap: 0; }
+.rr-todayart img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-bottom: 5px solid var(--teal); }
+.rr-todayart .rr-intelc { max-width: none; border: 0; }
+.rr-todayart .rr-intelc > div { grid-template-columns: 1fr !important; }
+.rr-fw { display: grid; gap: 16px; grid-template-columns: 1fr; margin-bottom: 8px; align-items: start; }
+@media (min-width: 1000px) { .rr-fw { grid-template-columns: 340px 1fr; } }
+.rr-fw .rr-track { margin: 0; }
+.rr-fw .rr-prog, .rr-fw .rr-prog b, .rr-fw .rr-prog dd { color: #FFFFFF; }

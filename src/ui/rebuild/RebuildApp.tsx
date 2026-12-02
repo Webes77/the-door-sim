@@ -6,7 +6,7 @@ import { hush, unlock } from "../sound";
 import { Brief, Door, SignOff, type Edits, type Level } from "./Roleplay";
 import { Prep } from "./Prep";
 import { Board, FieldPass, type Progress } from "./Board";
-import { Briefing } from "./Briefing";
+import { Briefing, Intel } from "./Briefing";
 import "./rebuild.css";
 
 type Role = "rep" | "owner";
@@ -198,45 +198,30 @@ function useProgress(results: Results) {
 function RepHome({ name, results, declared, onOpen, onGo, progress }: { name: string; results: Results; declared: Signed; onOpen: (id: string) => void; onGo: (v: View) => void; progress: Progress }) {
   const p = useProgress(results);
   const today = pack.week.find((d) => d.day === TODAY)!;
-  const next = p.day4.find((x) => !x.d?.signed)?.s ?? (p.drill?.signed ? null : pack.scenarios[scenIndex(pack.compliance.drill)]);
   return (
     <>
-      <section className="rr-band rr-dash">
-        <div className="rr-wrap">
-          <div className="rr-dash-text">
-            <p className="rr-kicker">Field week · Day {TODAY} of {pack.week.length} · {today.title}</p>
-            <h1>Welcome back, <em>{name}</em></h1>
-            <p className="rr-lead">{today.line}</p>
-            {next
-              ? <button className="rr-btn teal" data-next onClick={() => { unlock(); onOpen(next.id); }}>Continue: {next.name}</button>
-              : <p className="rr-tag good">Everything open today is signed off</p>}
-          </div>
-          <aside className="rr-prog" aria-label="Where you are at">
-            <p className="rr-kicker">Where you are at</p>
-            <div className="rr-prog-top"><b>{p.pct}%</b><span>of the field week signed off</span></div>
-            <i className="rr-meter"><i style={{ width: `${p.pct}%` }} /></i>
-            <dl>
-              <dt>Modules signed off</dt><dd>{p.modsDone} of {pack.modules.modules.length}</dd>
-              <dt>Non-negotiables applied</dt><dd>{p.applied} of {pack.nonnegotiables.items.length}</dd>
-              <dt>Onboarding compliance</dt><dd>{declared && p.drill?.signed ? "Complete" : declared || p.drill ? "In progress" : "Not started"}</dd>
-            </dl>
-          </aside>
-        </div>
-      </section>
+      {(() => {
+        const t = pack.areas.today, door = pack.scenarios[scenIndex(t.door)];
+        return (
+          <section className="rr-band rr-dash rr-todayhero" id="today">
+            <div className="rr-wrap">
+              <div className="rr-dash-text">
+                <p className="rr-kicker">{t.kicker} · Welcome back, {name}</p>
+                <h1>{t.headline} <em>{door.intel.place}</em></h1>
+                <ol className="rr-run">{t.steps.map((st, i) => <li key={st}><b>{i + 1}</b>{st}</li>)}</ol>
+                {door.intel.brief && door.intel.audio && <Briefing label={`${t.label} · ${door.intel.place}`} text={door.intel.brief} src={door.intel.audio} hear={pack.areas.hear} />}
+                <div className="rr-todaycta">
+                  <button className="rr-btn teal" data-next onClick={() => { unlock(); onOpen(door.id); }}>{t.cta}: {door.name} <span aria-hidden="true">→</span></button>
+                  <button className="rr-link" onClick={() => onGo("prep")}>{t.more}</button>
+                </div>
+              </div>
+              <div className="rr-todayart"><img src={asset(t.art)} alt="" /><Intel title={door.intel.title} items={door.intel.items} dark /></div>
+            </div>
+          </section>
+        );
+      })()}
 
       <div className="rr-wrap rr-body">
-        {(() => {
-          const a = pack.areas, c = a.cases.find((k) => k.id === a.today.case)!;
-          return (
-            <section className="rr-today" id="today">
-              <Briefing label={`${a.today.label} · ${c.place}`} text={c.brief} src={c.audio} hear={a.hear} />
-              <div className="rr-today-side">
-                <p>{a.today.more}</p>
-                <button className="rr-btn teal" onClick={() => onGo("prep")}>{a.today.cta} <span aria-hidden="true">→</span></button>
-              </div>
-            </section>
-          );
-        })()}
         <div className="rr-h"><h2>{pack.areas.tiles.title}</h2></div>
         <div className="rr-tiles" id="tiles">
           {pack.areas.tiles.items.map((t) => (
@@ -245,20 +230,12 @@ function RepHome({ name, results, declared, onOpen, onGo, progress }: { name: st
             </button>
           ))}
         </div>
-        <ol className="rr-track" aria-label="Field week">
-          {pack.week.map((d) => (
-            <li key={d.day} className={d.day < TODAY ? "done" : d.day === TODAY ? "now" : ""}>
-              <b>Day {d.day}</b><span>{d.title}</span><i>{d.day < TODAY ? "Signed off" : d.day === TODAY ? "Today" : "To come"}</i>
-            </li>
-          ))}
-        </ol>
-
-        <div className="rr-h"><h2>Open today</h2><span>Spoken role plays. You talk, the homeowner answers.</span></div>
+        <div className="rr-h"><h2>Practise a door</h2><span>Spoken role plays. You talk, the homeowner answers.</span></div>
         <div className="rr-plays" id="plays">
           {pack.scenarios.map((s, i) => (
             <article key={s.id} className="rr-play">
               <div className="rr-play-art"><img src={asset(`${s.art}/${s.group === "compliance" ? "hesitate" : "open"}.jpg`)} alt="" />
-                <span className="rr-tag miss">{s.group === "compliance" ? "Compliance" : `Module ${pack.modules.modules.find((m) => m.play === s.id)?.id ?? ""}`}</span></div>
+                <span className="rr-tag miss">{s.group === "compliance" ? "Compliance" : `${s.intel.place} · ${s.intel.items[0].v.split(".")[0]}`}</span></div>
               <div className="rr-play-body">
                 <h3>{s.name}</h3>
                 <p>{s.blurb}</p>
@@ -269,6 +246,27 @@ function RepHome({ name, results, declared, onOpen, onGo, progress }: { name: st
               </div>
             </article>
           ))}
+        </div>
+
+        <div className="rr-h"><h2>Field week</h2><span>Day {TODAY} of {pack.week.length} · {today.title}</span></div>
+        <div className="rr-fw">
+          <aside className="rr-prog" aria-label="Where you are at">
+            <div className="rr-prog-top"><b>{p.pct}%</b><span>of the field week signed off</span></div>
+            <i className="rr-meter"><i style={{ width: `${p.pct}%` }} /></i>
+            <dl>
+              <dt>Modules signed off</dt><dd>{p.modsDone} of {pack.modules.modules.length}</dd>
+              <dt>Non-negotiables applied</dt><dd>{p.applied} of {pack.nonnegotiables.items.length}</dd>
+              <dt>Onboarding compliance</dt><dd>{declared && p.drill?.signed ? "Complete" : declared || p.drill ? "In progress" : "Not started"}</dd>
+            </dl>
+          </aside>
+          <ol className="rr-track" aria-label="Field week">
+          {pack.week.map((d) => (
+            <li key={d.day} className={d.day < TODAY ? "done" : d.day === TODAY ? "now" : ""}>
+              <b>Day {d.day}</b><span>{d.title}</span><i>{d.day < TODAY ? "Signed off" : d.day === TODAY ? "Today" : "To come"}</i>
+            </li>
+          ))}
+          </ol>
+
         </div>
 
         <section className="rr-gate">
