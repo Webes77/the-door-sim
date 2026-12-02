@@ -918,3 +918,76 @@ html:has(.rr), body:has(.rr) { background: #FAF9F6; margin: 0; }
   .rr-home-top { gap: 16px; }
   .rr-home + .rr-body > .rr-h { margin-top: 24px; margin-bottom: 16px; }
 }
+
+/* ---------- The phone app shell: a slim top bar, a bottom tab bar, a profile sheet ---------- */
+.rr-me, .rr-tabbar, .rr-mesheet { display: none; }
+.rr-enter { display: flex; flex-wrap: wrap; gap: 10px; }
+.rr-btn.line { background: transparent; color: #FFFFFF; border: 2px solid #FFFFFF; }
+.rr-btn.line:hover { background: #FFFFFF; color: var(--navy); }
+.rr-hero-panel .rr-link { align-self: flex-start; }
+@media (max-width: 639px) {
+  .rr-bar .rr-nav, .rr-bar .rr-switch, .rr-bar .rr-out, .rr-bar .rr-who { display: none; }
+  .rr-bar > .rr-wrap { min-height: 52px; justify-content: space-between; align-items: center; }
+  .rr-bar { position: sticky; top: 0; z-index: 30; }
+  .rr-bar .rr-me { display: grid; place-items: center; width: 36px; height: 36px; min-height: 0; padding: 0; margin-left: auto; background: var(--teal); color: var(--navy-deep); border: 0; font-weight: 800; font-size: 16px; }
+  .rr-bar .rr-mesheet { display: flex; flex-direction: column; gap: 8px; position: absolute; right: 12px; top: 56px; width: 220px; background: #FFFFFF; border: 1px solid var(--line); border-top: 4px solid var(--teal); padding: 14px; z-index: 40; color: var(--ink); }
+  .rr-bar .rr-mesheet p { margin: 0 0 2px; font-weight: 800; font-size: 16px; color: var(--navy); }
+  .rr-bar .rr-mesheet > div { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--navy); }
+  .rr-bar .rr-mesheet button { min-height: 44px; background: #FFFFFF; color: var(--navy); border: 1px solid var(--line); font-size: 15px; font-weight: 700; padding: 0 10px; }
+  .rr-bar .rr-mesheet > div button { border: 0; white-space: nowrap; font-size: 14px; }
+  .rr-bar .rr-mesheet > div button.on { background: var(--navy); color: #FFFFFF; }
+  .rr { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
+  .rr-tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: #FFFFFF; border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+  .rr-tabbar button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 62px; padding: 6px 2px 4px; background: transparent; border: 0; border-top: 3px solid transparent; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+  .rr-tabbar button.on { color: var(--teal-deep); border-top-color: var(--teal); }
+
+  /* One screen to get in */
+  .rr-hero > img { height: 30vh; }
+  .rr-hero-panel .rr-kicker { display: none; }
+  .rr-hero-panel .rr-tab { padding: 10px 12px 8px; margin-bottom: 0; }
+  .rr-hero-panel .rr-tab .rr-logo { height: 30px; }
+  .rr-hero-panel h1 { font-size: 32px; }
+  .rr-hero-panel { gap: 14px; padding-bottom: 24px; }
+  .rr-hero-panel .rr-lead { font-size: 16px; line-height: 1.4; }
+  .rr-enter { flex-direction: column; }
+  .rr-enter .rr-btn { align-self: stretch; min-height: 56px; font-size: 18px; }
+  .rr-points, .rr-inside, .rr-hero ~ .rr-wrap { display: none; }
+
+  /* Inner pages: a short title, then the thing itself */
+  .rr-band > div { padding-top: 16px; padding-bottom: 16px; gap: 6px; }
+  .rr-band .rr-kicker { display: none; }
+  .rr-band h1 { font-size: 26px; }
+  .rr-band .rr-lead { display: none; }
+  .rr-band + .rr-body { padding-top: 16px; }
+  .rr-how { display: none; }
+
+  /* Home */
+  .rr-ph { padding: 0 16px 8px; display: flex; flex-direction: column; }
+  .rr-ph-hi { padding: 18px 0 14px; }
+  .rr-ph-hi h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; color: var(--navy); line-height: 1.05; }
+  .rr-ph-hi p { margin: 4px 0 0; font-size: 16px; color: var(--muted); }
+  .rr-ph-next { background: var(--navy); color: #FFFFFF; }
+  .rr-ph-next img { display: block; width: 100%; height: 168px; object-fit: cover; object-position: 50% 22%; border-bottom: 5px solid var(--teal); }
+  .rr-ph-next > div { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px 16px; }
+  .rr-ph-next p { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); }
+  .rr-ph-next h2 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; color: #FFFFFF; }
+  .rr-ph-next span { font-size: 15px; color: #D5DCE3; }
+  .rr-ph-next .rr-btn { margin-top: 10px; align-self: stretch; min-height: 56px; font-size: 18px; }
+  .rr-ph-pass { margin-top: 14px; background: #FFFFFF; border: 1px solid var(--line); padding: 14px 8px 12px; }
+  .rr-ph-pass h2 { display: flex; justify-content: space-between; align-items: baseline; padding: 0 8px; font-size: 17px; font-weight: 800; color: var(--navy); }
+  .rr-ph-pass h2 b { font-size: 15px; color: var(--teal-deep); }
+  .rr-ph-pass > div { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 10px; }
+  .rr-ph-pass button { display: flex; flex-direction: column; align-items: center; gap: 6px; background: transparent; border: 0; padding: 4px 2px; min-height: 0; color: var(--ink); }
+  .rr-ph-pass button span { font-size: 13px; font-weight: 600; line-height: 1.2; text-align: center; }
+  .rr-ph-pass .rr-ring .track { stroke: var(--tint); }
+  .rr-ph-pass .rr-ring-in b { font-size: 15px; color: var(--navy); letter-spacing: 0; }
+  .rr .rr-ph-h { margin: 22px 0 10px; font-size: 17px; font-weight: 800; color: var(--navy); }
+  .rr-ph-rows { display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid var(--line); }
+  .rr-ph-rows button { display: grid; grid-template-columns: 56px 1fr 20px; align-items: center; gap: 14px; min-height: 76px; padding: 10px 12px 10px 10px; background: transparent; border: 0; border-bottom: 1px solid var(--line); text-align: left; color: var(--muted); }
+  .rr-ph-rows button:last-child { border-bottom: 0; }
+  .rr-ph-rows img { width: 56px; height: 56px; object-fit: cover; display: block; }
+  .rr-ph-rows span { display: flex; flex-direction: column; gap: 2px; }
+  .rr-ph-rows b { font-size: 17px; font-weight: 800; color: var(--navy); }
+  .rr-ph-rows i { font-style: normal; font-size: 14px; color: var(--muted); }
+  .rr-ph .rr-foot { margin: 16px 0 8px; }
+}

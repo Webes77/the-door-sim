@@ -61,5 +61,10 @@
     "note": "In this mockup a change lasts until you log out, and the answer buttons in the role play keep the original line. In the full build the change is saved and the role play uses the new line.",
     "saved": "Updated today by",
     "field": "What the rep should say"
+  },
+  "enter": {
+    "rep": "See it as a rep",
+    "owner": "See it as the owner",
+    "name": "Log in with your own name"
   }
 }

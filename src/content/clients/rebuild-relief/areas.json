@@ -600,7 +600,31 @@
         "art": "art/rebuild/areas/wrapping.jpg",
         "pos": "50% 30%"
       }
-    ]
+    ],
+    "phone": {
+      "hi": "Hi",
+      "day": "Day {d} of your first week",
+      "next": "Next up",
+      "nextNote": "You talk. A pretend homeowner pushes back.",
+      "start": "Start role play",
+      "all": "See all role plays",
+      "pass": "Field pass",
+      "passCount": "{n} of {t}",
+      "rings": {
+        "declared": "Rules signed",
+        "drill": "Rules check",
+        "plays": "Doors",
+        "prep": "Area prep"
+      },
+      "more": "More training",
+      "tabs": {
+        "home": "Home",
+        "plays": "Role plays",
+        "prep": "Area prep",
+        "board": "Leaderboard",
+        "manual": "Manual"
+      }
+    }
   },
   "plays": {
     "nav": "Role plays",

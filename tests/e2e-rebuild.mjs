@@ -31,13 +31,18 @@ async function run(w, h, scen, lines, want, shots, guided = false) {
   await page.goto(BASE);
   await page.locator(".rr-hero").waitFor({ timeout: 15000 });
   await shot("land"); await wide("landing");
-  await page.getByRole("button", { name: "Log in", exact: true }).click();
-  await page.fill("#name", "Sam");
-  await shot("login", false);
-  await page.getByRole("button", { name: "Log in", exact: true }).click();
+  await page.getByRole("button", { name: "See it as a rep", exact: true }).click();
+  // On a phone the sections sit in the bottom bar, on Home, or in the account sheet. On a desktop they are in the top menu.
+  const phone = w < 640;
+  const section = async (name, area) => {
+    if (!phone || (await page.locator(".rr-tabbar").getByRole("button", { name, exact: true }).count())) return page.getByRole("button", { name, exact: true }).first().click();
+    await page.locator(".rr-tabbar button").first().click();
+    if (area) await page.locator(`[data-area="${area}"]`).click();
+  };
+  const account = async () => { if (phone) await page.locator(".rr-me").click(); };
   await shot("home"); await wide("rep home");
   // Modules link into the Field Manual, and the manual answers with a module.
-  await page.getByRole("button", { name: "First week", exact: true }).click();
+  await section("First week", "modules");
   await shot("modules"); await wide("modules");
   await page.getByRole("button", { name: /A2 The Three Tens/ }).click();
   await page.locator("#fm-A2.hit").waitFor({ timeout: 5000 });
@@ -47,13 +52,13 @@ async function run(w, h, scen, lines, want, shots, guided = false) {
   await shot("manual"); await wide("field manual");
   if (await page.getByText("Belfort").count()) fail("an author is named on the Field Manual page");
   // Area prep: read the street, pick an opener, see why it fits.
-  await page.getByRole("button", { name: "Area prep", exact: true }).click();
+  await section("Area prep", "prep");
   if (!(await page.locator("[data-briefing]").count())) fail("area prep has no spoken briefing");
   await page.locator(".rr-pick button").first().click();
   await page.locator(".rr-pick p .rr-tag").first().waitFor({ timeout: 5000 });
   await shot("prep"); await wide("area prep");
   // The leaderboard: sample reps, the rep's own row, levels and the field pass.
-  await page.getByRole("button", { name: "Leaderboard", exact: true }).click();
+  await section("Leaderboard", "board");
   await page.locator("#ladder li.me").waitFor({ timeout: 5000 });
   if ((await page.locator("#board .rr-ring").count()) < 6) fail("the leaderboard has no progress rings");
   if (!(await page.locator("#fieldpass").count())) fail("the leaderboard has no field pass");
@@ -61,14 +66,14 @@ async function run(w, h, scen, lines, want, shots, guided = false) {
   await shot("board"); await wide("leaderboard");
   // The owner can change the manual's wording and the training shows the new words.
   if (await page.getByRole("button", { name: "Update training", exact: true }).count()) fail("a rep can see the page that edits the training");
-  await page.getByRole("radio", { name: "Owner view" }).click();
-  await page.getByRole("button", { name: "Update training", exact: true }).click();
+  await account(); await page.getByRole("radio", { name: "Owner view" }).click();
+  await account(); await page.getByRole("button", { name: "Update training", exact: true }).click();
   await page.locator('[data-round="partner"]').fill(`${one[0]} Either works for the inspector.`);
   await page.getByRole("button", { name: "Publish", exact: true }).first().click();
   await page.getByText("Updated today by Sam").waitFor({ timeout: 5000 });
   await shot("content"); await wide("content");
-  await page.getByRole("radio", { name: "Rep view" }).click();
-  await page.getByRole("button", { name: "Dashboard", exact: true }).first().click();
+  await account(); await page.getByRole("radio", { name: "Rep view" }).click();
+  await section("Dashboard");
   if ((await page.locator("#areas button").count()) !== 6) fail("the dashboard does not show six training areas");
   await page.locator('[data-area="plays"]').click();
   await page.locator(`[data-scen="${scen}"]`).click();
@@ -119,7 +124,7 @@ async function run(w, h, scen, lines, want, shots, guided = false) {
   await page.getByRole("button", { name: "Back to the dashboard" }).first().click();
   if (scen === "dont-answer") {
     // Read the rules, sign the declaration, then check the browser's back button returns to the dashboard.
-    await page.getByRole("button", { name: "The rules", exact: true }).click();
+    await section("The rules", "rules");
     for (const b of await page.locator(".rr-tick").all()) await b.click();
     await page.fill("#sign", "Sam");
     await page.getByRole("button", { name: "Sign", exact: true }).click();
@@ -129,7 +134,7 @@ async function run(w, h, scen, lines, want, shots, guided = false) {
     await page.locator('[data-area="rules"]').waitFor({ timeout: 5000 });
   }
   await shot("home-after");
-  await page.getByRole("radio", { name: "Owner view" }).click();
+  await account(); await page.getByRole("radio", { name: "Owner view" }).click();
   await page.getByText("Live from this session").waitFor({ timeout: 10000 });
   if (!(await page.getByText("Rep said:").count())) fail("the owner view shows none of the rep's words");
   await shot("owner"); await wide("owner");

@@ -275,6 +275,15 @@ Updated at the end of every session.
 
 43. 2 December 2026, James said the two-across phone tiles were still crammed and the homeowner's head was cut off. Done on `claude/rebuild-day-one` and redeployed: on a phone each tile is now one full-width row with a square picture on the left (the homeowner shown whole) and the name, one line and the progress line on the right. 82 tests and six headless runs pass.
 
+44. 2 December 2026, James asked what an outside app designer would change, then agreed to build it, noting reps work on phones and the owner view can stay a wider dashboard. An independent reviewer went through 13 phone screens cold and judged it "a shrunk website". Done on `claude/rebuild-day-one` and redeployed (phone width, under 640px, unless said):
+    - A fixed bottom tab bar: Home, Role plays, Area prep, Leaderboard, Manual. The top bar is the logo and an account button; Rep view, Owner view, Update training and Log out sit in its sheet. The rules and the first week open from Home.
+    - Home is rebuilt around one action: a greeting with the day of the week, a "Next up" picture card with a full-width "Start role play" button that opens the next unsigned role play, the field pass as four rings, then slim rows for every area.
+    - Inner pages open with a short title only. The lead paragraph and the "How it works" box are hidden on a phone.
+    - All sizes: the front page goes straight in with "See it as a rep" and "See it as the owner". The typed-name login is still there behind a link. On a phone the front page is one screen.
+    - The demo rep opens partway through: three of seven area prep case studies are already done, so the rings are not all empty.
+    - The headless runs were updated for the phone shell. 82 tests and six runs pass.
+    - Still to do from the review: the role play briefing on one screen, a larger mic button and a simpler stage strip at the door, and collapsing the long lists (manual, first week, rules, leaderboard podium).
+
 ## Known issues
 
 Rebuild Relief concept:

@@ -16,6 +16,21 @@ type Signed = { name: string; on: string } | null;
 const TODAY = 4; // the day this mockup opens on
 const NN_TODAY = 10; // the non-negotiable the day four role plays sign off
 
+// The phone's bottom bar: five places a thumb can reach. The rules and the first week open from Home.
+const TABS: [View, keyof typeof pack.areas.home.phone.tabs, string][] = [
+  ["home", "home", "M3 11.5 12 4l9 7.5M5.5 10v9.5h13V10"],
+  ["plays", "plays", "M4 5h16v11H10l-4.5 4v-4H4z"],
+  ["prep", "prep", "M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11zM12 12.2a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4z"],
+  ["board", "board", "M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v4M8.5 20h7"],
+  ["manual", "manual", "M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8.5h6"],
+];
+function usePhone() {
+  const q = "(max-width: 639px)";
+  const [is, setIs] = useState(() => typeof window !== "undefined" && window.matchMedia(q).matches);
+  useEffect(() => { const m = window.matchMedia(q), f = () => setIs(m.matches); m.addEventListener("change", f); return () => m.removeEventListener("change", f); }, []);
+  return is;
+}
+
 const Logo = () => <img className="rr-logo" src={asset("art/rebuild/logo-light.svg")} alt={pack.client.name} />;
 const scenIndex = (id: string) => pack.scenarios.findIndex((s) => s.id === id);
 const signedIn = (results: Results) => pack.scenarios.map((s) => (results[s.id] ? signoff(results[s.id], s) : null));
@@ -32,8 +47,10 @@ export function RebuildApp() {
   const [level, setLevel] = useState<Level>(1); // how much help the rep gets at the door
   const [fm, setFm] = useState(""); // the Field Manual section a module link opened
   const [passed, setPassed] = useState<Record<string, number>>({}); // the highest level each role play was signed off at
-  const [prepPicked, setPrepPicked] = useState<Record<string, number[]>>({}); // area prep: the openers tapped in each case study
-  const [prepFirst, setPrepFirst] = useState<Record<string, boolean>>({}); // and whether the first tap in each was a fit
+  // Area prep: the openers tapped in each case study. The demo rep opens partway through, with the last three already done.
+  const [prepPicked, setPrepPicked] = useState<Record<string, number[]>>(() => Object.fromEntries(pack.areas.cases.slice(-3).map((k) => [k.id, k.options.flatMap((o, i) => (o.fit ? [i] : []))])));
+  const [prepFirst, setPrepFirst] = useState<Record<string, boolean>>(() => Object.fromEntries(pack.areas.cases.slice(-3).map((k) => [k.id, true]))); // and whether the first tap in each was a fit
+  const [menu, setMenu] = useState(false); // the phone's profile sheet
   const prepFound = pack.areas.cases.filter((k) => k.options.every((o, i) => !o.fit || (prepPicked[k.id] ?? []).includes(i))).length;
   const prep = { done: prepFound === pack.areas.cases.length, n: prepFound, right: Object.values(prepFirst).filter(Boolean).length };
   const rp = pack.scenarios[scen];
@@ -63,7 +80,8 @@ export function RebuildApp() {
     setView("signoff");
   };
 
-  if (view === "land") return <Landing onLogin={() => setView(user ? "home" : "login")} />;
+  const enter = (role: Role) => { unlock(); setUser({ name: role === "rep" ? pack.client.demoRep : "Owner", role }); setView("home"); };
+  if (view === "land") return <Landing onLogin={() => setView(user ? "home" : "login")} onEnter={enter} />;
   if (view === "login" || !user) return <Login onBack={() => setView("land")} onIn={(u) => { setUser(u); setView("home"); }} />;
   if (view === "brief") return <Brief rp={rp} edits={edits} level={level} setLevel={setLevel} onBack={home} onGo={begin} onOne={(i) => { setState(retry(start(rp), i, rp)); setRun((n) => n + 1); setView("door"); }} />;
   if (view === "door") return <Door key={run} rp={rp} name={user.name} level={level} edits={edits} state={state} setState={setState} onDone={finish} onQuit={home} />;
@@ -97,9 +115,22 @@ export function RebuildApp() {
               <button key={r} role="radio" aria-checked={user.role === r} className={user.role === r ? "on" : ""} onClick={() => { setUser({ ...user, role: r }); setView("home"); }}>{r === "rep" ? "Rep view" : "Owner view"}</button>
             ))}
           </div>
-          <span>{user.name}</span>
+          <span className="rr-who">{user.name}</span>
           <button className="rr-out" onClick={() => { setUser(null); setView("land"); }}>Log out</button>
+          <button className="rr-me" aria-label="Your account" aria-expanded={menu} onClick={() => setMenu(!menu)}>{user.name.slice(0, 1).toUpperCase()}</button>
         </div>
+        {menu && (
+          <div className="rr-mesheet">
+            <p>{user.name}</p>
+            <div role="radiogroup" aria-label="View">
+              {(["rep", "owner"] as Role[]).map((r) => (
+                <button key={r} role="radio" aria-checked={user.role === r} className={user.role === r ? "on" : ""} onClick={() => { setMenu(false); setUser({ ...user, role: r }); setView("home"); }}>{r === "rep" ? "Rep view" : "Owner view"}</button>
+              ))}
+            </div>
+            {user.role === "owner" && <button onClick={() => { setMenu(false); setView("content"); }}>Update training</button>}
+            <button onClick={() => { setMenu(false); setUser(null); setView("land"); }}>Log out</button>
+          </div>
+        )}
       </header>
       {view === "modules" ? <Modules results={results} onOpen={open} onFm={openFm} />
         : view === "rules" ? <Rules name={user.name} declared={declared} onSign={setDeclared} result={signedIn(results)[scenIndex(pack.compliance.drill)]} onDrill={() => open(pack.compliance.drill)} />
@@ -110,11 +141,19 @@ export function RebuildApp() {
         : view === "content" && user.role === "owner" ? <Content name={user.name} edits={edits} onSave={setEdits} />
         : user.role === "rep" ? <RepHome name={user.name} results={results} declared={declared} onOpen={open} onGo={setView} progress={progress} />
         : <OwnerHome name={user.name} results={results} declared={declared} />}
+      <nav className="rr-tabbar" aria-label="Main">
+        {TABS.map(([v, k, icon]) => (
+          <button key={v} className={view === v || (v === "home" && !TABS.some(([x]) => x === view)) ? "on" : ""} onClick={() => { setMenu(false); if (v !== "manual") setFm(""); setView(v); }}>
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true"><path d={icon} /></svg>
+            {pack.areas.home.phone.tabs[k]}
+          </button>
+        ))}
+      </nav>
     </main>
   );
 }
 
-function Landing({ onLogin }: { onLogin: () => void }) {
+function Landing({ onLogin, onEnter }: { onLogin: () => void; onEnter: (r: Role) => void }) {
   const c = pack.client;
   return (
     <main className="rr">
@@ -125,7 +164,11 @@ function Landing({ onLogin }: { onLogin: () => void }) {
           <p className="rr-kicker">{c.programme}</p>
           <h1>{c.headline[0]} <em>{c.headline[1]}</em></h1>
           <p className="rr-lead">{c.landing}</p>
-          <button className="rr-btn teal" onClick={onLogin}>Log in</button>
+          <div className="rr-enter">
+            <button className="rr-btn teal" onClick={() => onEnter("rep")}>{c.enter.rep}</button>
+            <button className="rr-btn line" onClick={() => onEnter("owner")}>{c.enter.owner}</button>
+          </div>
+          <button className="rr-link" onClick={onLogin}>{c.enter.name}</button>
           <p className="rr-draft">{c.draftLabel}</p>
         </div>
       </section>
@@ -198,7 +241,7 @@ function useProgress(results: Results) {
   return { done, day4, stage, modDone, modsDone, applied: nn.items.filter((it) => stage(it.n) === 3).length, pct: Math.round((modsDone / mods.length) * 100), drill: done[scenIndex(pack.compliance.drill)] };
 }
 
-function RepHome({ name, results, declared, onGo, progress }: { name: string; results: Results; declared: Signed; onOpen: (id: string) => void; onGo: (v: View) => void; progress: Progress }) {
+function RepHome({ name, results, declared, onOpen, onGo, progress }: { name: string; results: Results; declared: Signed; onOpen: (id: string) => void; onGo: (v: View) => void; progress: Progress }) {
   const p = useProgress(results), h = pack.areas.home, b = pack.board;
   const pass = passItems(progress), passN = pass.filter((x) => x.done).length;
   const place = [...b.week.rows.map((r) => r.eng), b.me.eng].sort((x, y) => y - x).indexOf(b.me.eng) + 1;
@@ -219,6 +262,52 @@ function RepHome({ name, results, declared, onGo, progress }: { name: string; re
     rules: [(declared ? 1 : 0) + (p.drill?.signed ? 1 : 0), 2],
     modules: [p.modsDone, pack.modules.modules.length],
   };
+  const phone = usePhone();
+  if (phone) {
+    const t = h.phone, R = t.rings;
+    const next = pack.scenarios.find((_, i) => !p.done[i]?.signed) ?? pack.scenarios[0];
+    const doors = progress.plays.filter((x) => x.level >= 3).length;
+    const rings: [string, number, number, View][] = [[R.declared, declared ? 1 : 0, 1, "rules"], [R.drill, p.drill?.signed ? 1 : 0, 1, "rules"], [R.plays, doors, progress.plays.length, "plays"], [R.prep, progress.areas, pack.areas.cases.length, "prep"]];
+    return (
+      <div className="rr-ph" id="progress">
+        <header className="rr-ph-hi">
+          <h1>{t.hi} {name}</h1>
+          <p>{t.day.replace("{d}", String(TODAY))}</p>
+        </header>
+        <section className="rr-ph-next">
+          <img src={asset(`${next.art}/open.jpg`)} alt="" />
+          <div>
+            <p>{t.next}</p>
+            <h2>{next.name}</h2>
+            <span>{t.nextNote}</span>
+            <button className="rr-btn teal" data-next={next.id} onClick={() => { unlock(); onOpen(next.id); }}>{t.start}</button>
+          </div>
+        </section>
+        <section className="rr-ph-pass">
+          <h2>{t.pass}<b>{t.passCount.replace("{n}", String(passN)).replace("{t}", String(pass.length))}</b></h2>
+          <div>
+            {rings.map(([label, v, of, to]) => (
+              <button key={label} onClick={() => onGo(to)}>
+                <Ring value={v} of={of} size={60} stroke={7}><b>{of === 1 ? (v ? "✓" : "") : `${v}/${of}`}</b></Ring>
+                <span>{label}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+        <h2 className="rr-ph-h">{t.more}</h2>
+        <div className="rr-ph-rows" id="areas">
+          {h.areas.map((a) => (
+            <button key={a.to} data-area={a.to} onClick={() => onGo(a.to as View)}>
+              <img src={asset(a.art)} alt="" />
+              <span><b>{a.t}</b><i>{status[a.to]}</i></span>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+            </button>
+          ))}
+        </div>
+        <p className="rr-foot">{pack.client.footer}</p>
+      </div>
+    );
+  }
   return (
     <>
       <section className="rr-home" id="progress">
