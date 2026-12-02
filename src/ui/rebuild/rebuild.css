@@ -885,3 +885,28 @@ html:has(.rr), body:has(.rr) { background: #FAF9F6; margin: 0; }
 .rr-body > .rr-pass { border-top-width: 5px; }
 .rr-pass-state { font-size: 24px; }
 .rr-pass li { font-size: 17px; }
+
+/* ---------- Phone dashboard: one menu row, a short welcome, six tiles on one screen ---------- */
+@media (max-width: 639px) {
+  .rr-nav { flex-wrap: nowrap; overflow-x: auto; }
+  .rr-nav button { min-height: 42px; padding: 0 10px; }
+  .rr-home { padding: 16px 0 16px; border-bottom-width: 4px; }
+  .rr-home .rr-kicker { display: none; }
+  .rr-home h1 { font-size: 28px; margin-top: 0; }
+  .rr-home-top { gap: 12px; }
+  .rr-home .rr-chips { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .rr-home .rr-chips > div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 8px 10px; border-top-width: 3px; }
+  .rr-home .rr-chips dt { font-size: 10px; white-space: nowrap; letter-spacing: 0.06em; }
+  .rr-home + .rr-body { padding-top: 0; }
+  .rr-home .rr-chips dd { margin: 0; font-size: 15px; white-space: nowrap; }
+  .rr-home + .rr-body > .rr-h { margin-top: 16px; }
+  .rr-home + .rr-body > .rr-h h2 { font-size: 21px; }
+  .rr-home + .rr-body > .rr-h span { display: none; }
+  .rr-areagrid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .rr-areagrid-art { height: 84px; border-bottom-width: 4px; }
+  .rr-areagrid-body { padding: 10px 12px 12px; gap: 4px; }
+  .rr-areagrid-body b { font-size: 17px; }
+  .rr-areagrid-head em { font-size: 13px; line-height: 1.3; font-weight: 600; }
+  .rr-areagrid-head .rr-ring, .rr-areagrid-body > span:not(.rr-areagrid-head) { display: none; }
+  .rr-areagrid-body i { padding-top: 6px; font-size: 12px; letter-spacing: 0; }
+}
