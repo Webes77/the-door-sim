@@ -872,3 +872,16 @@ html:has(.rr), body:has(.rr) { background: #FAF9F6; margin: 0; }
 .rr-ladder .lb-bar { overflow: hidden; min-width: 0; }
 .rr-ladder .lb-bar i { max-width: calc(100% - 84px); }
 .rr-ladder li > * { min-width: 0; }
+
+/* ---------- The simple dashboard: a welcome, then six plain tiles ---------- */
+.rr-home { padding: 30px 0 28px; }
+.rr-home-top { margin-bottom: 0; }
+.rr-areagrid-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.rr-areagrid-head > span { display: flex; flex-direction: column; gap: 2px; }
+.rr-areagrid-head em { font-style: normal; font-size: 15px; font-weight: 700; color: var(--teal-deep); }
+.rr-areagrid-body > span:not(.rr-areagrid-head) { font-size: 16px; }
+.rr-areagrid .rr-ring .track { stroke: var(--tint); }
+.rr-areagrid .rr-ring-in b { font-size: 15px; color: var(--navy); letter-spacing: 0; }
+.rr-body > .rr-pass { border-top-width: 5px; }
+.rr-pass-state { font-size: 24px; }
+.rr-pass li { font-size: 17px; }

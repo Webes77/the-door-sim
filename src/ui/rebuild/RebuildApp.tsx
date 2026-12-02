@@ -10,7 +10,7 @@ import "./rebuild.css";
 
 type Role = "rep" | "owner";
 type View = "land" | "login" | "home" | "plays" | "modules" | "prep" | "board" | "rules" | "manual" | "content" | "brief" | "door" | "signoff";
-const NAV: [View, string][] = [["home", "Dashboard"], ["plays", pack.areas.plays.nav], ["modules", "Modules"], ["prep", pack.areas.nav], ["board", pack.board.nav], ["rules", "Compliance"], ["manual", "Field Manual"], ["content", "Update training"]];
+const NAV: [View, string][] = [["home", "Dashboard"], ["plays", pack.areas.plays.nav], ["modules", "First week"], ["prep", pack.areas.nav], ["board", pack.board.nav], ["rules", "The rules"], ["manual", "Field Manual"], ["content", "Update training"]];
 type Results = Record<string, RpState>;
 type Signed = { name: string; on: string } | null;
 const TODAY = 4; // the day this mockup opens on
@@ -212,14 +212,13 @@ function RepHome({ name, results, declared, onGo, progress }: { name: string; re
     board: `You are #${place}`,
   };
   const signedPlays = p.done.filter((d) => d?.signed).length;
-  const rings = [
-    { to: "plays", label: h.rings.plays, n: signedPlays, of: pack.scenarios.length, unit: "signed off" },
-    { to: "prep", label: h.rings.prep, n: progress.areas, of: pack.areas.cases.length, unit: "case studies" },
-    { to: "rules", label: h.rings.rules, n: (declared ? 1 : 0) + (p.drill?.signed ? 1 : 0), of: 2, unit: "steps" },
-    { to: "modules", label: h.rings.week, n: p.modsDone, of: pack.modules.modules.length, unit: "modules" },
-  ];
-  const days = [...h.week.days.map((x) => ({ ...x, today: false })), { d: h.week.today, n: Object.keys(results).length, today: true }];
-  const topDay = Math.max(1, ...days.map((x) => x.n));
+  // A ring on each area a rep can finish. The manual and the leaderboard have nothing to finish.
+  const ring: Record<string, [number, number]> = {
+    plays: [signedPlays, pack.scenarios.length],
+    prep: [progress.areas, pack.areas.cases.length],
+    rules: [(declared ? 1 : 0) + (p.drill?.signed ? 1 : 0), 2],
+    modules: [p.modsDone, pack.modules.modules.length],
+  };
   return (
     <>
       <section className="rr-home" id="progress">
@@ -232,33 +231,7 @@ function RepHome({ name, results, declared, onGo, progress }: { name: string; re
             <dl className="rr-chips">
               <div><dt>{h.chips.level}</dt><dd>{rankOf(progress)}</dd></div>
               <div><dt>{h.chips.pass}</dt><dd>{passN} of {pass.length}</dd></div>
-              <div><dt>{h.chips.doors}</dt><dd>{days.reduce((n, x) => n + x.n, 0)}</dd></div>
             </dl>
-          </div>
-
-          <div className="rr-prow">
-            {rings.map((r) => (
-              <button key={r.to} className="rr-pcard" onClick={() => onGo(r.to as View)}>
-                <Ring value={r.n} of={r.of} size={132} stroke={13}><b>{Math.round((r.n / r.of) * 100)}%</b></Ring>
-                <span><b>{r.label}</b><i>{r.n} {h.rings.of} {r.of} {r.unit}</i></span>
-              </button>
-            ))}
-          </div>
-
-          <div className="rr-prow2">
-            <div className="rr-weekchart">
-              <div className="rr-pc-h"><b>{h.week.title}</b><span>{h.week.note}</span></div>
-              <div className="rr-wkbars" role="img" aria-label={`${h.week.title}: ${days.map((x) => `${x.d} ${x.n}`).join(", ")}`}>
-                {days.map((x) => (
-                  <div key={x.d} className={x.today ? "today" : ""} title={`${x.d}: ${x.n}`}>
-                    <em>{x.n}</em>
-                    <i style={{ height: `${Math.max(4, (x.n / topDay) * 100)}%` }} />
-                    <span>{x.d}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <FieldPass p={progress} />
           </div>
         </div>
       </section>
@@ -268,10 +241,18 @@ function RepHome({ name, results, declared, onGo, progress }: { name: string; re
           {h.areas.map((a) => (
             <button key={a.to} data-area={a.to} onClick={() => onGo(a.to as View)}>
               <span className="rr-areagrid-art"><img src={asset(a.art)} alt="" style={{ objectPosition: a.pos }} /></span>
-              <span className="rr-areagrid-body"><b>{a.t}</b><span>{a.p}</span><i>{status[a.to]}</i></span>
+              <span className="rr-areagrid-body">
+                <span className="rr-areagrid-head">
+                  <span><b>{a.t}</b><em>{a.what}</em></span>
+                  {ring[a.to] && <Ring value={ring[a.to][0]} of={ring[a.to][1]} size={64} stroke={8}><b>{ring[a.to][0]}/{ring[a.to][1]}</b></Ring>}
+                </span>
+                <span>{a.p}</span>
+                <i>{status[a.to]}</i>
+              </span>
             </button>
           ))}
         </div>
+        <FieldPass p={progress} />
         <p className="rr-foot">{pack.client.footer}</p>
       </div>
     </>

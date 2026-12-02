@@ -2,7 +2,7 @@
   "review": "pending",
   "title": "Read the street",
   "kicker": "Advanced training · Area prep",
-  "lead": "Every area is different, and the opener comes from the intel. These are practice case studies. Each one sets a scene: when the storm was, who has been through, and what is true nearby.",
+  "lead": "Area prep is learning to read a street before you knock. You hear a short briefing about a made-up area, then pick the opening line that suits it.",
   "how": "Some openers fit this area and some do not. Tap a line to see why.",
   "pick": "Which openers fit this area?",
   "fits": "Fits",
@@ -15,7 +15,7 @@
   "nav": "Area prep",
   "card": {
     "title": "Area prep: read the street",
-    "p": "Seven practice case studies, read out, from a storm two weeks old to a street worked for six months. Pick the opener the intel calls for.",
+    "p": "Seven made-up areas, read out, from a storm two weeks old to a street worked for six months. Pick the opener that suits each one.",
     "cta": "Open area prep"
   },
   "note": "These are examples for practice, not real intel. The lines are the manual's, Rhys's and James's own.",
@@ -538,115 +538,80 @@
   "listen": "Listen first",
   "stepsTitle": "How it works",
   "steps": [
-    "Pick a case study",
+    "Pick an area",
     "Listen to the briefing",
     "Read the street intel",
-    "Pick every opener that fits"
+    "Tap the openers that fit"
   ],
   "home": {
     "kicker": "Rebuild Relief Training Hub",
-    "title": "Training areas",
-    "lead": "Pick where you want to work.",
+    "title": "What do you want to practise?",
+    "lead": "Tap one to start.",
     "chips": {
       "level": "Your level",
-      "pass": "Field pass",
-      "board": "On the board",
-      "doors": "Doors practised"
+      "pass": "Field pass"
     },
     "areas": [
       {
         "to": "plays",
         "t": "Role plays",
-        "p": "Practise a door out loud. The homeowner answers back.",
+        "what": "Practise at the door",
+        "p": "Talk to a pretend homeowner. They push back, like a real one. Try it as many times as you like.",
         "art": "art/rebuild/homeowner1/open.jpg",
         "pos": "50% 12%"
       },
       {
         "to": "prep",
         "t": "Area prep",
-        "p": "Case studies for every kind of area. Hear the briefing, pick the opener.",
+        "what": "Know the street before you knock",
+        "p": "Every street is different. Listen to a short briefing, then choose how you would start the chat.",
         "art": "art/rebuild/areas/old-worked.jpg",
         "pos": "50% 50%"
       },
       {
         "to": "rules",
-        "t": "Onboarding compliance",
-        "p": "The ten rules, your declaration and a spoken check.",
+        "t": "The rules",
+        "what": "What you must never say",
+        "p": "Ten rules. Read them, sign them, then show you know them out loud.",
         "art": "art/rebuild/line.jpg",
         "pos": "50% 40%"
       },
       {
         "to": "modules",
-        "t": "Field week",
-        "p": "The first week, day by day, with what is signed off.",
+        "t": "Your first week",
+        "what": "What you learn each day",
+        "p": "Day by day, with a tick on everything you have passed.",
         "art": "art/rebuild/areas/new-near.jpg",
         "pos": "50% 40%"
       },
       {
         "to": "manual",
         "t": "Field Manual",
-        "p": "Every section, linked from the training.",
+        "what": "Look it up",
+        "p": "Stuck on what to say? Find the words for any situation.",
         "art": "art/rebuild/roof.jpg",
         "pos": "50% 40%"
       },
       {
         "to": "board",
         "t": "Leaderboard",
-        "p": "Engagements signed, commission and records.",
+        "what": "See where you sit",
+        "p": "Who is signing the most, and how far you are from the top.",
         "art": "art/rebuild/areas/wrapping.jpg",
         "pos": "50% 30%"
       }
-    ],
-    "progress": "Your progress",
-    "rings": {
-      "plays": "Role plays",
-      "prep": "Area prep",
-      "rules": "Compliance",
-      "week": "Field week",
-      "of": "of"
-    },
-    "week": {
-      "title": "Doors practised this week",
-      "note": "Sample week. Today counts this session.",
-      "today": "Today",
-      "days": [
-        {
-          "d": "Mon",
-          "n": 4
-        },
-        {
-          "d": "Tue",
-          "n": 6
-        },
-        {
-          "d": "Wed",
-          "n": 3
-        },
-        {
-          "d": "Thu",
-          "n": 7
-        },
-        {
-          "d": "Fri",
-          "n": 5
-        },
-        {
-          "d": "Sat",
-          "n": 2
-        }
-      ]
-    }
+    ]
   },
   "plays": {
     "nav": "Role plays",
     "kicker": "Training · Role plays",
     "title": "Practise a door",
-    "lead": "Each door is a practice case study: a town, a storm and a homeowner who answers back. You hear the briefing first, then you knock.",
+    "lead": "A role play is practice. You talk to a pretend homeowner at their door and they push back, like a real one would. Nobody is watching. Try it as many times as you like.",
     "steps": [
       "Pick a door",
-      "Listen to the case study",
-      "Practise the conversation",
-      "Get signed off"
+      "Listen to the briefing",
+      "Have the conversation",
+      "See how you went"
     ]
   }
 }

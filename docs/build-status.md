@@ -262,6 +262,13 @@ Updated at the end of every session.
     - Not changed, for James to decide: sample commission figures on the leaderboard; whether "I'll come back when you're both home" should count as a slip; the long lead-up before the first objection; Field Manual sections that do not open.
     - 82 tests and six headless runs pass.
 
+40. 2 December 2026, James pointed out that "one lead, one inspection, one engagement" does not belong in a practice briefing, and that the dashboard was too busy and too clever for young reps: "doors practised this week" made no sense, and nothing said what a role play or area prep is. Done on `claude/rebuild-day-one` and redeployed:
+    - Six area briefings re-recorded to end on the job for the case study ("pick the opener that fits the street"). Rhys's daily target now appears only on the leaderboard.
+    - The dashboard is a welcome, two chips (level and field pass) and six tiles. The bar chart, the ring row and the sales figures are gone. Each tile has a plain name, a line saying what it is in everyday words, and a small ring where there is something to finish.
+    - Plain words throughout: "The rules" for compliance, "Your first week" for the field week, and the field pass reads "Tick all four and you are ready to go out and knock". The menu labels match the tiles.
+    - The Role plays and Area prep pages each open by saying what they are.
+    - 82 tests and six headless runs pass.
+
 ## Known issues
 
 Rebuild Relief concept:

@@ -77,15 +77,15 @@
   },
   "pass": {
     "title": "Field pass",
-    "lead": "Every item must be complete before your first day in the field.",
-    "cleared": "Cleared for the field",
-    "not": "Not cleared yet",
+    "lead": "Tick all four and you are ready to go out and knock.",
+    "cleared": "Ready for the field",
+    "not": "Not ready for the field yet",
     "open": "Open the field pass",
     "items": {
-      "declared": "Compliance declaration signed",
-      "drill": "Spoken compliance check passed",
-      "plays": "Every objection role play signed off on your own (Level 3)",
-      "prep": "Area prep finished"
+      "declared": "Sign the rules",
+      "drill": "Pass the rules check out loud",
+      "plays": "Pass every door on your own (Level 3)",
+      "prep": "Finish area prep"
     },
     "count": "{n} of {t} done"
   },
