@@ -273,6 +273,8 @@ Updated at the end of every session.
 
 42. 2 December 2026, James said the dashboard looked ugly on a phone, which is where reps will do most of their work. Done on `claude/rebuild-day-one` and redeployed: under 640px the menu is one row that scrolls sideways, the welcome is one line with two slim chips, and the six tiles sit two across with a short picture, the name, one line and the progress line. The first four tiles now show without scrolling on a phone. iPad and desktop are unchanged. 82 tests and six headless runs pass.
 
+43. 2 December 2026, James said the two-across phone tiles were still crammed and the homeowner's head was cut off. Done on `claude/rebuild-day-one` and redeployed: on a phone each tile is now one full-width row with a square picture on the left (the homeowner shown whole) and the name, one line and the progress line on the right. 82 tests and six headless runs pass.
+
 ## Known issues
 
 Rebuild Relief concept:

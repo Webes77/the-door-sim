@@ -902,11 +902,19 @@ html:has(.rr), body:has(.rr) { background: #FAF9F6; margin: 0; }
   .rr-home + .rr-body > .rr-h { margin-top: 16px; }
   .rr-home + .rr-body > .rr-h h2 { font-size: 21px; }
   .rr-home + .rr-body > .rr-h span { display: none; }
-  .rr-areagrid { grid-template-columns: 1fr 1fr; gap: 10px; }
-  .rr-areagrid-art { height: 84px; border-bottom-width: 4px; }
-  .rr-areagrid-body { padding: 10px 12px 12px; gap: 4px; }
-  .rr-areagrid-body b { font-size: 17px; }
-  .rr-areagrid-head em { font-size: 13px; line-height: 1.3; font-weight: 600; }
+  /* One tile per row: a square picture, then the name, what it is and where you are up to. */
+  .rr-areagrid { grid-template-columns: 1fr; gap: 12px; }
+  .rr-areagrid button { flex-direction: row; align-items: stretch; min-height: 112px; }
+  .rr-areagrid-art { flex: 0 0 112px; height: auto; border-bottom: 0; border-right: 5px solid var(--teal); }
+  .rr-areagrid-art { position: relative; }
+  .rr-areagrid-art img { position: absolute; inset: 0; object-position: 50% 50% !important; }
+  .rr-areagrid [data-area="plays"] img { object-position: 50% 18% !important; }
+  .rr-areagrid-body { padding: 14px 16px; gap: 6px; justify-content: center; }
+  .rr-areagrid-body b { font-size: 20px; }
+  .rr-areagrid-head em { font-size: 15px; line-height: 1.3; font-weight: 600; }
   .rr-areagrid-head .rr-ring, .rr-areagrid-body > span:not(.rr-areagrid-head) { display: none; }
-  .rr-areagrid-body i { padding-top: 6px; font-size: 12px; letter-spacing: 0; }
+  .rr-areagrid-body i { margin-top: 0; padding-top: 2px; font-size: 13px; letter-spacing: 0; color: var(--muted); font-weight: 600; }
+  .rr-home { padding: 22px 0 22px; }
+  .rr-home-top { gap: 16px; }
+  .rr-home + .rr-body > .rr-h { margin-top: 24px; margin-bottom: 16px; }
 }
