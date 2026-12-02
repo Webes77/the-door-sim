@@ -57,8 +57,8 @@
   "demoRep": "Sam",
   "content": {
     "title": "Update the training",
-    "lead": "When a script line changes, change it here once. Reps get the new line the next time they practise.",
-    "note": "In this mockup a change lasts until you log out, and the role play still listens for the original line. In the full build the change is saved and the role play listens for the new line.",
+    "lead": "When a script line changes, change it here once. The new wording shows in the teaching, the help and the sign-off straight away.",
+    "note": "In this mockup a change lasts until you log out, and the answer buttons in the role play keep the original line. In the full build the change is saved and the role play uses the new line.",
     "saved": "Updated today by",
     "field": "What the rep should say"
   }

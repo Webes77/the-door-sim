@@ -55,13 +55,7 @@ export function reduce(state: RpState, text: string, heard: { ids: string[]; avo
   if (!heard.ids.length && !heard.avoid.length) { say(rp.lines.unclear, "open", { unclear: true }); return s; }
 
   r.turns += 1;
-  const closes = heard.ids.filter((id) => id in METHOD).map((id) => METHOD[id]);
-  const acked = heard.ids.includes("ack");
-  if (def.need.includes("ack") && !r.ack && !acked && heard.ids.length) r.ackFirst = false; // responded before acknowledging
-  if (acked) r.ack = true;
-  for (const id of heard.ids) if (!r.done.includes(id)) r.done.push(id);
-  r.closes.push(...closes);
-
+  // A slip is dealt with first: nothing else said in the same breath earns credit.
   if (heard.avoid.length) {
     // One slip in technique cools the homeowner and the objection comes back. A second, or anything the pack marks as hard, closes the door.
     r.slips = (r.slips ?? 0) + heard.avoid.length;
@@ -70,6 +64,13 @@ export function reduce(state: RpState, text: string, heard: { ids: string[]; avo
     say(def.repeat, "folded", { slip: true });
     return s;
   }
+  const closes = heard.ids.filter((id) => id in METHOD).map((id) => METHOD[id]);
+  const acked = heard.ids.includes("ack");
+  if (def.need.includes("ack") && !r.ack && !acked && heard.ids.length) r.ackFirst = false; // responded before acknowledging
+  if (acked) r.ack = true;
+  for (const id of heard.ids) if (!r.done.includes(id)) r.done.push(id);
+  r.closes.push(...closes);
+
   // A genuine no: asking again is pressing. The only way through is to thank them and go.
   if (def.genuine && closes.length) { r.lost = true; say(rp.lines.pressed, "folded", { pressed: true }); next(); return s; }
 
@@ -141,7 +142,8 @@ export interface Signoff { checks: CheckResult[]; avoided: { label: string; sour
 /** The sign-off sheet. Each item is shown, not yet, or not tested, with the rep's own words as the evidence. */
 export function signoff(s: RpState, rp: Roleplay): Signoff {
   const heard = s.log.filter((l) => !l.unclear);
-  const saying = (id: string) => heard.filter((l) => l.ids.includes(id)).map((l) => l.text);
+  // Evidence is the rep's clean words only. A line that also broke a rule is never quoted as proof.
+  const saying = (id: string) => heard.filter((l) => l.ids.includes(id) && !l.avoid.length).map((l) => l.text);
   const checks: CheckResult[] = rp.checklist.map((c) => {
     if (c.test === "not_tested") return { id: c.id, text: c.text, state: "not_tested", evidence: [] };
     let ok = false, evidence: string[] = [];
@@ -151,7 +153,7 @@ export function signoff(s: RpState, rp: Roleplay): Signoff {
       ok = met.length > 0 && met.every((r) => r.ack && r.ackFirst); evidence = saying("ack");
     }
     else if (c.test === "reclose_different") {
-      const lines = heard.filter((l) => l.ids.some((id) => id in METHOD));
+      const lines = heard.filter((l) => !l.avoid.length && l.ids.some((id) => id in METHOD));
       ok = s.rounds.some((r) => r.won && r.closes.length > 0); evidence = lines.map((l) => l.text);
     } else if (c.test === "good_terms") {
       const no = rp.rounds.findIndex((r) => r.genuine);

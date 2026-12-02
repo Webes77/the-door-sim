@@ -325,9 +325,6 @@ export function Door({ rp, name, level, edits, state, setState, onDone, onQuit }
                 ])}
               </div>
             )}
-            {rp.intel && (rp.leadup[beat] as { phase?: string }).phase === rp.phases.items[0] && (
-              <Intel title={rp.intel.title} items={rp.intel.items} dark />
-            )}
             <p className="rr-who">{rp.leadupLabels.title} · {beat + 1} of {rp.leadup.length} · {rp.leadup[beat].stage}</p>
             {way === null ? (
               <div className="rr-opts" id="ways">
@@ -336,7 +333,7 @@ export function Door({ rp, name, level, edits, state, setState, onDone, onQuit }
                 {miss.map((v) => <p key={v.you} className="rr-nudge" id="misfit"><b>{rp.leadupLabels.misfit}</b> {clean(v.whyNot ?? "")} <i>{v.whyNotSrc}</i></p>)}
               </div>
             ) : (<>
-            <p className="rr-yousaid"><b>You</b><span className="rr-type" aria-label={youLine}><span aria-hidden="true">{youLine.slice(0, typed)}</span>{typed < youLine.length && <em aria-hidden="true" />}<span className="rr-ghost" aria-hidden="true">{youLine.slice(typed)}</span></span><i>{ways[way ?? 0].cite}</i></p>
+            <p className="rr-yousaid"><b>You</b><span className="rr-type" aria-label={youLine}><span aria-hidden="true">{youLine.slice(0, typed)}</span>{typed < youLine.length && <em aria-hidden="true" />}<span className="rr-ghost" aria-hidden="true">{youLine.slice(typed)}</span></span><i>{ways[way ?? 0].cite}{ways.some((v) => v.fit === false) ? ` · ${rp.leadupLabels.fits}` : ""}</i></p>
             {rp.leadup[beat].why && typed >= youLine.length && <p className="rr-why"><b>{rp.leadupLabels.why}</b> {clean(rp.leadup[beat].why)} <i>{rp.leadup[beat].whySrc}</i></p>}
             <p className="rr-cap" aria-live="polite">{replied && rp.leadup[beat].they ? rp.leadup[beat].they : "\u00a0"}</p>
             </>)}
@@ -383,7 +380,7 @@ export function Door({ rp, name, level, edits, state, setState, onDone, onQuit }
         <p className="rr-who">{rp.who}{round.objection && <span className="rr-kind">{rp.group === "compliance" ? rp.levels.kindQ : rp.levels.kind} · {round.kind}</span>}</p>
         <p className="rr-cap" aria-live="polite">{caption || "…"}</p>
         {lastSaid && !busy && <p className="rr-you">You: {lastSaid.text}</p>}
-        {lastSaid && !busy && lastSaid.ids.length > 0 && (
+        {lastSaid && !busy && lastSaid.ids.length > 0 && !lastSaid.avoid.length && (
           <p className="rr-frame"><b>{rp.levels.did}</b>{lastSaid.ids.map((id) => rp.actions.find((a) => a.id === id)?.label).filter(Boolean).map((l) => <span key={l}>{l}</span>)}</p>
         )}
         {state.log.length === 0 && <p className="rr-scene">{rp.scene}</p>}

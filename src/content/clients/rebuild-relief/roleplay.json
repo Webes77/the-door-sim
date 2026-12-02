@@ -785,7 +785,7 @@
           "stage": "The introduction",
           "you": "Hi, my name is {name}. I'm here on behalf of Rebuild Relief. How has your day been?",
           "src": "",
-          "cite": "Training introduction, agreed 3 November 2026",
+          "cite": "Training introduction",
           "they": "Yeah, good thanks.",
           "pose": "open",
           "why": "Four seconds. Three things. WHO, WHAT, WHY. In that order, every time.",
@@ -813,13 +813,13 @@
           "alt": [
             {
               "you": "Now the reason I'm in your area today is we've just done a few roof inspections off that hail storm.",
-              "cite": "Training introduction, agreed 3 November 2026, and Rhys, team call, 1 December 2026"
+              "cite": "Training introduction, and Rhys, team call, 1 December 2026"
             },
             {
               "you": "Look, I know you've probably had a few companies knock lately, so I'll keep it quick.",
               "cite": "Field Manual B2",
               "fit": false,
-              "whyNot": "Nobody has knocked on this street. This line is for streets that have been worked: \"In areas that have been heavily worked, some homeowners have assembled their response before you arrive.\"",
+              "whyNot": "No other company has been through this street. This line is for streets that have been worked: \"In areas that have been heavily worked, some homeowners have assembled their response before you arrive.\"",
               "whyNotSrc": "Field Manual B7"
             }
           ]
@@ -889,7 +889,7 @@
         },
         {
           "stage": "The problem",
-          "you": "As you can imagine, hailstones like that cause dents on the sheets. The challenge here is most people believe their roof looks fine. Those dents lap the sheets, which cause water leaks. Those dents on the sheets can cause rust. Just out of curiosity, have you got solar?",
+          "you": "As you can imagine, hailstones like that cause dents on the sheets. The challenge here is most people believe their roof looks fine. Those dents can cause water leaks, and they can cause rust. Just out of curiosity, have you got solar?",
           "src": "",
           "cite": "Rhys, team call, 1 December 2026",
           "they": "Yeah, we've got solar.",
@@ -964,14 +964,14 @@
           },
           {
             "k": "This street",
-            "v": "Nobody has knocked here yet."
+            "v": "We started here yesterday. No other company has been through."
           },
           {
             "k": "Nearby",
             "v": "We completed an inspection around the corner this morning and found hail damage."
           }
         ],
-        "brief": "Training case study. Today you're in Hatton Vale. The hail came through two weeks ago, so it's fresh in everyone's mind. Metal roofs on this street. Nobody has knocked here yet, so there's no wall and no reason to mention other companies. This morning our inspector finished a roof around the corner and found hail damage, so you can say so, without naming the house. Expect her to tell you the roof looks fine from the driveway. Open with what's true, ask if she was home for the storm, and let her talk. Your job at this door is to book the inspection.",
+        "brief": "Training case study. Today you're in Hatton Vale. The hail came through two weeks ago, so it's fresh in everyone's mind. Metal roofs on this street. We started here yesterday and no other company has been through, so there's no wall and no reason to mention other companies. This morning our inspector finished a roof around the corner and found hail damage, so you can say so, without naming the house. Expect her to tell you the roof looks fine from the driveway. Open with what's true, ask if she was home for the storm, and let her talk. Your job at this door is to book the inspection.",
         "audio": "voice/rebuild/brief/door-first-no.mp3",
         "place": "Hatton Vale"
       }
@@ -1277,7 +1277,7 @@
           "stage": "The introduction",
           "you": "Hi, my name is {name}. I'm here on behalf of Rebuild Relief. How has your day been?",
           "src": "",
-          "cite": "Training introduction, agreed 3 November 2026",
+          "cite": "Training introduction",
           "they": "Yeah, not bad, mate.",
           "pose": "open",
           "why": "Four seconds. Three things. WHO, WHAT, WHY. In that order, every time.",
@@ -1357,7 +1357,7 @@
         },
         {
           "stage": "The problem",
-          "you": "As you can imagine, hailstones cause dents on the sheets. The challenge here is most people believe their roof looks fine. Those dents lap the sheets, which cause water leaks. Those dents on the sheets can cause rust. Just out of curiosity, have you got solar?",
+          "you": "As you can imagine, hailstones cause dents on the sheets. The challenge here is most people believe their roof looks fine. Those dents can cause water leaks, and they can cause rust. Just out of curiosity, have you got solar?",
           "src": "",
           "cite": "Rhys, team call, 1 December 2026",
           "they": "Yeah, got solar.",
@@ -1663,7 +1663,7 @@
           "stage": "The introduction",
           "you": "Hi, my name is {name}. I'm here on behalf of Rebuild Relief. How has your day been?",
           "src": "",
-          "cite": "Training introduction, agreed 3 November 2026",
+          "cite": "Training introduction",
           "they": "Yeah, good thanks.",
           "pose": "open",
           "why": "Four seconds. Three things. WHO, WHAT, WHY. In that order, every time.",
@@ -1849,7 +1849,8 @@
     "hear": "Hear the briefing",
     "case": "Case study",
     "knock": "Knock on the door",
-    "arrive": "Case study · Before you knock"
+    "arrive": "Case study · Before you knock",
+    "fits": "Fits this street"
   },
   "levels": {
     "review": "pending",

@@ -835,3 +835,15 @@ html:has(.rr), body:has(.rr) { background: #FAF9F6; margin: 0; }
 .rr-ptiles > div > i { font-style: normal; align-self: flex-start; background: var(--teal); color: var(--navy-deep); font-size: 12px; font-weight: 800; padding: 3px 8px; }
 .rr-ptiles .rr-link { grid-column: 1 / -1; }
 .rr-ptiles small { grid-column: 1 / -1; font-size: 12px; color: #A9B6C2; }
+
+/* ---------- Fixes from the cold reviews ---------- */
+@media (max-width: 899px) {
+  .rr-sheet { max-height: 58vh; }
+  .rr-podium .p1 { order: -1; }
+  .rr-chips { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
+  .rr-chips > div { min-width: 0; padding: 10px 12px; }
+  .rr-chips dd { font-size: 20px; }
+  .rr-grid, .rr-board { display: block; overflow-x: auto; white-space: nowrap; }
+}
+.rr-lb-hero .rr-sample { margin-bottom: 18px; }
+.rr-ptiles .rr-ptag { grid-column: 1 / -1; align-self: start; justify-self: start; background: var(--navy-deep); color: #D5DCE3; font-size: 12px; font-weight: 700; padding: 4px 9px; }

@@ -256,6 +256,7 @@ function RepHome({ name, results, declared, onGo, progress }: { name: string; re
               </div>
             </div>
             <div className="rr-ptiles">
+              <small className="rr-ptag">{b.dash.note}</small>
               {b.dash.stats.map((st) => (
                 <div key={st.k}>
                   <p>{st.k}<span>{st.sub}</span></p>
@@ -264,7 +265,6 @@ function RepHome({ name, results, declared, onGo, progress }: { name: string; re
                 </div>
               ))}
               <button className="rr-link" onClick={() => onGo("board")}>{b.dash.cta} <span aria-hidden="true">→</span></button>
-              <small>{b.dash.note}</small>
             </div>
           </div>
         </div>
@@ -589,7 +589,7 @@ function OwnerHome({ name, results, declared }: { name: string; results: Results
         <div className="rr-stat">
           <div><b>{people.length}</b><span>Reps in the field week</span></div>
           <div><b>{people.filter((pp) => pp.signed4).length}<small> of {people.length}</small></b><span>Signed off on day four</span></div>
-          <div><b>{s.cohort.filter((r) => r.declaration === "Signed").length}<small> of {s.cohort.length}</small></b><span>Compliance declarations signed</span></div>
+          <div><b>{s.cohort.filter((r) => r.declaration === "Signed").length + (declared ? 1 : 0)}<small> of {people.length}</small></b><span>Compliance declarations signed</span></div>
           <div><b>{s.cohort.reduce((n, r) => n + r.caught, 0)}</b><span>Ruled-out lines caught in practice</span></div>
         </div>
 

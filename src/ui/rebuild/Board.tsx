@@ -68,6 +68,7 @@ export function Board({ name, p }: { name: string; p: Progress }) {
     <div className="rr-lb" id="board">
       <section className="rr-lb-hero">
         <div className="rr-wrap">
+          <p className="rr-sample">{b.sample}</p>
           <p className="rr-kicker">{b.kicker} · {b.month}</p>
           <div className="rr-lb-me">
             <Ring value={me.eng} of={T} size={230} stroke={20}>
@@ -97,7 +98,6 @@ export function Board({ name, p }: { name: string; p: Progress }) {
       </section>
 
       <div className="rr-wrap rr-lb-body">
-        <p className="rr-sample">{b.sample}</p>
 
         <div className="rr-podium" id="podium">
           {[rows[1], rows[0], rows[2]].map((r, i) => {
