@@ -3,7 +3,7 @@ import { rebuild as pack, type Scenario } from "../../content/rebuildPack";
 import { asset, clean } from "../../content/text";
 import { classify, coachNote, optionsFor, reduce, retry, signoff, skipRound, type Round, type RpState } from "../../engine/roleplay/engine";
 import type { Reaction } from "../../engine/types";
-import { Briefing } from "./Briefing";
+import { Briefing, Intel } from "./Briefing";
 import { hush, setVoiceDir, speak, unlock, warm } from "../sound";
 import { aiOn, classifyAI } from "./ai";
 
@@ -122,7 +122,7 @@ export function Brief({ rp, edits, level, setLevel, onBack, onGo, onOne }: { rp:
             <div className="rr-callout warn">
               <p className="rr-label">Where you are</p>
               <p>{rp.scene}</p>
-              {rp.intel && <dl className="rr-intel light"><dt>{rp.intel.title}</dt>{rp.intel.items.map((it) => <dd key={it.k}><b>{it.k}</b>{it.v}</dd>)}</dl>}
+              {rp.intel && <Intel title={rp.intel.title} items={rp.intel.items} />}
             </div>
             <button className="rr-btn teal rr-go wide" onClick={() => { unlock(); onGo(); }}>Go to the door <span aria-hidden="true">→</span></button>
             <p className="rr-foot">{pack.client.source}, module {rp.module}.</p>
@@ -309,7 +309,7 @@ export function Door({ rp, name, level, edits, state, setState, onDone, onQuit }
           <div className="rr-lead-up" id="arrive">
             <p className="rr-who">{rp.leadupLabels.arrive}</p>
             <Briefing label={rp.leadupLabels.case} text={rp.intel.brief} src={rp.intel.audio} hear={rp.leadupLabels.hear} auto />
-            <dl className="rr-intel"><dt>{rp.intel.title}</dt>{rp.intel.items.map((it) => <dd key={it.k}><b>{it.k}</b>{it.v}</dd>)}</dl>
+            <Intel title={rp.intel.title} items={rp.intel.items} dark />
             <div className="rr-lead-foot">
               <button className="rr-btn teal" id="knock" onClick={() => { unlock(); setBriefed(true); }}>{rp.leadupLabels.knock} <span aria-hidden="true">→</span></button>
               <button className="rr-link" onClick={() => { unlock(); hush(); setBriefed(true); endLeadup(); }}>{rp.leadupLabels.skip}</button>
@@ -326,7 +326,7 @@ export function Door({ rp, name, level, edits, state, setState, onDone, onQuit }
               </div>
             )}
             {rp.intel && (rp.leadup[beat] as { phase?: string }).phase === rp.phases.items[0] && (
-              <dl className="rr-intel" id="intel"><dt>{rp.intel.title}</dt>{rp.intel.items.map((it) => <dd key={it.k}><b>{it.k}</b>{it.v}</dd>)}</dl>
+              <Intel title={rp.intel.title} items={rp.intel.items} dark />
             )}
             <p className="rr-who">{rp.leadupLabels.title} · {beat + 1} of {rp.leadup.length} · {rp.leadup[beat].stage}</p>
             {way === null ? (

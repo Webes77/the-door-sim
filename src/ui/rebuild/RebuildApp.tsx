@@ -204,7 +204,7 @@ function RepHome({ name, results, declared, onOpen, onGo, progress }: { name: st
       <section className="rr-band rr-dash">
         <div className="rr-wrap">
           <div className="rr-dash-text">
-            <p className="rr-kicker">Day {TODAY} of {pack.week.length} · {today.title}</p>
+            <p className="rr-kicker">Field week · Day {TODAY} of {pack.week.length} · {today.title}</p>
             <h1>Welcome back, <em>{name}</em></h1>
             <p className="rr-lead">{today.line}</p>
             {next

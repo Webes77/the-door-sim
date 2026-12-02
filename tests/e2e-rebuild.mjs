@@ -24,7 +24,8 @@ async function run(w, h, scen, lines, want, shots, guided = false) {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
-  page.on("requestfailed", (r) => errors.push("failed " + r.url()));
+  // A briefing still loading when the page moves on is cancelled by the browser. That is not a failure.
+  page.on("requestfailed", (r) => { if (!(r.failure()?.errorText === "net::ERR_ABORTED" && /\/voice\/rebuild\/brief\//.test(r.url()))) errors.push("failed " + r.url()); });
   const shot = async (name, full = true) => { if (shots) { await page.waitForTimeout(700); await page.screenshot({ path: `tests/shots/rebuild-${name}-${w}.png`, fullPage: full }); } };
   const wide = async (where) => { if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) fail(`${w} ${where} scrolls sideways`); };
   await page.goto(BASE);

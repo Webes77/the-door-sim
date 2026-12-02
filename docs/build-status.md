@@ -228,6 +228,14 @@ Updated at the end of every session.
     - A test now checks that each door's intel, lead-up and objections tell the same story.
     - 80 tests and six headless runs pass.
 
+36. 2 December 2026, James said the area prep page was sterile, the audio was not obvious, the street intel was hard to read, and the front page name narrowed the product to the field week. Done on `claude/rebuild-day-one` and redeployed:
+    - Seven illustrated street scenes, one per area, in the graphic novel style (`public/art/rebuild/areas/`). No homeowner portraits.
+    - Area prep rebuilt: picture cards to choose an area, the scene beside the case study, and the openers as lettered cards.
+    - The briefing player is now a large round button that pulses until pressed, with a moving level indicator, a progress bar and the running time. It tries to play when an area opens. Used on the dashboard, the role play pages and at the door as well.
+    - Street intel is a shared card with an icon for each line and larger, darker text. Used in area prep, on the role play pages and at the door.
+    - The front page is now "Rep Hub": onboarding, the field week, area prep, the Field Manual and the leaderboard in one place. The field week is one programme inside it. The name is a working choice for James to confirm.
+    - 80 tests and six headless runs pass.
+
 ## Known issues
 
 Rebuild Relief concept:

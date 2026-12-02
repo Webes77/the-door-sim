@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
 import { rebuild as pack } from "../../content/rebuildPack";
-import { clean } from "../../content/text";
-import { Briefing } from "./Briefing";
+import { asset, clean } from "../../content/text";
+import { Briefing, Intel } from "./Briefing";
 
 // Area prep: read the street intel, then pick every opener that fits it. No scoring against the rep's record.
 // The areas are made up. Every line and every reason is quoted from the pack.
 export function Prep({ name, onDone }: { name: string; onDone: (right: number) => void }) {
   const a = pack.areas;
   const [at, setAt] = useState(0);
-  const [moved, setMoved] = useState(false); // read the next briefing out once the rep has started moving through them
+  const [, setMoved] = useState(false);
   const [picked, setPicked] = useState<Record<string, number[]>>({});
   const [first, setFirst] = useState<Record<string, boolean>>({}); // was the first pick in each area a fit
   const c = a.cases[at];
@@ -34,41 +34,48 @@ export function Prep({ name, onDone }: { name: string; onDone: (right: number) =
         </div>
       </section>
       <div className="rr-wrap rr-body" id="prep">
+        <p className="rr-ev rr-choose">{a.choose}</p>
         <ol className="rr-areas">
           {a.cases.map((k, i) => (
-            <li key={k.id}><button className={i === at ? "on" : first[k.id] !== undefined ? "seen" : ""} onClick={() => { setMoved(true); setAt(i); }}><b>{i + 1}</b>{k.name}</button></li>
+            <li key={k.id}>
+              <button className={i === at ? "on" : first[k.id] !== undefined ? "seen" : ""} onClick={() => { setMoved(true); setAt(i); }} aria-current={i === at}>
+                <span className="rr-area-art"><img src={asset(k.art)} alt="" /><b>{i + 1}</b></span>
+                <span className="rr-area-name">{k.name}</span>
+                <span className="rr-area-place"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm12.5 3a3.500 3.500 0 0 0-2-3.150v6.300a3.500 3.500 0 0 0 2-3.150Z" fill="currentColor" /></svg>{k.place}</span>
+              </button>
+            </li>
           ))}
         </ol>
-        <div className="rr-cols">
-          <div className="rr-col">
-            <div className="rr-h"><h2>{c.name}</h2><span>{at + 1} of {a.cases.length}</span></div>
-            <Briefing label={`${a.case} · ${c.place}`} text={c.brief} src={c.audio} hear={a.hear} auto={moved} />
-            <dl className="rr-intel light wide"><dt>{a.intel}</dt>{c.intel.map((it) => <dd key={it.k}><b>{it.k}</b>{it.v}</dd>)}</dl>
-            <p className="rr-ev">{a.how}</p>
-            <p className="rr-src">{a.note}</p>
+
+        <section className="rr-case" key={c.id}>
+          <div className="rr-case-art"><img src={asset(c.art)} alt="" /><span>{at + 1} of {a.cases.length} · {c.place}</span></div>
+          <div className="rr-case-brief">
+            <h2>{c.name}</h2>
+            <Briefing label={`${a.case} · ${a.listen}`} text={c.brief} src={c.audio} hear={a.hear} auto />
           </div>
-          <div className="rr-col">
-            <div className="rr-h"><h2>{a.pick}</h2></div>
-            <div className="rr-picks">
-              {c.options.map((o, i) => {
-                const on = mine.includes(i);
-                return (
-                  <div key={o.text} className={`rr-pick ${on ? (o.fit ? "fit" : "no") : ""}`}>
-                    <button onClick={() => pick(i)} aria-pressed={on}>{clean(o.text.replace("{name}", name))}<i>{o.cite}</i></button>
-                    {on && <p><span className={`rr-tag ${o.fit ? "good" : "miss"}`}>{o.fit ? a.fits : a.not}</span>{clean(o.why)} <i>{o.whySrc}</i></p>}
-                  </div>
-                );
-              })}
-            </div>
-            {found && (
-              <div className="rr-callout" id="prepdone">
-                {last && <p className="rr-label">{a.done}</p>}
-                {last && <p>{a.score.replace("{n}", String(right)).replace("{t}", String(a.cases.length))}</p>}
-                <button className="rr-btn teal" id="nextarea" onClick={() => { if (last) { setPicked({}); setFirst({}); setAt(0); } else { setMoved(true); setAt(at + 1); } window.scrollTo(0, 0); }}>{last ? a.again : a.next} <span aria-hidden="true">→</span></button>
+        </section>
+        <Intel title={a.intel} items={c.intel} />
+
+        <div className="rr-h" style={{ marginTop: 30 }}><h2>{a.pick}</h2><span>{a.how}</span></div>
+        <div className="rr-picks two">
+          {c.options.map((o, i) => {
+            const on = mine.includes(i);
+            return (
+              <div key={o.text} className={`rr-pick ${on ? (o.fit ? "fit" : "no") : ""}`}>
+                <button onClick={() => pick(i)} aria-pressed={on}><em>{"ABCD"[i]}</em><span>{clean(o.text.replace("{name}", name))}<i>{o.cite}</i></span></button>
+                {on && <p><span className={`rr-tag ${o.fit ? "good" : "miss"}`}>{o.fit ? a.fits : a.not}</span>{clean(o.why)} <i>{o.whySrc}</i></p>}
               </div>
-            )}
-          </div>
+            );
+          })}
         </div>
+        {found && (
+          <div className="rr-callout" id="prepdone" style={{ marginTop: 16 }}>
+            {last && <p className="rr-label">{a.done}</p>}
+            {last && <p>{a.score.replace("{n}", String(right)).replace("{t}", String(a.cases.length))}</p>}
+            <button className="rr-btn teal" id="nextarea" onClick={() => { if (last) { setPicked({}); setFirst({}); setAt(0); } else { setMoved(true); setAt(at + 1); } window.scrollTo(0, 0); }}>{last ? a.again : a.next} <span aria-hidden="true">→</span></button>
+          </div>
+        )}
+        <p className="rr-src" style={{ marginTop: 14 }}>{a.note}</p>
         <div className="rr-h" style={{ marginTop: 36 }}><h2>{a.calls.title}</h2><span>{a.calls.lead}</span></div>
         <div className="rr-calls" id="calls">
           {a.calls.items.map((k) => (

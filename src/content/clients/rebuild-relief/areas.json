@@ -69,7 +69,8 @@
       ],
       "place": "Laidley",
       "brief": "You've just driven into Laidley. The hail came through two weeks ago, so it's fresh in everyone's mind. Nobody has knocked on this street yet, and we have no inspection nearby today. Your job is to pick the opener that fits a fresh storm on a fresh street.",
-      "audio": "voice/rebuild/brief/new-fresh.mp3"
+      "audio": "voice/rebuild/brief/new-fresh.mp3",
+      "art": "art/rebuild/areas/new-fresh.jpg"
     },
     {
       "id": "new-near",
@@ -120,7 +121,8 @@
       ],
       "place": "Plainland",
       "brief": "You're in Plainland. The storm was two weeks ago. One other company started here yesterday. This morning we completed an inspection around the corner and found hail damage. Your job is to use what is true, and open with it.",
-      "audio": "voice/rebuild/brief/new-near.mp3"
+      "audio": "voice/rebuild/brief/new-near.mp3",
+      "art": "art/rebuild/areas/new-near.jpg"
     },
     {
       "id": "old-worked",
@@ -171,7 +173,8 @@
       ],
       "place": "Gatton",
       "brief": "You've just gone to Gatton. The storm is six months old. There are lots of other providers in there right now, and three companies have been down this street this fortnight. Your job is to get past the wall before it goes up.",
-      "audio": "voice/rebuild/brief/old-worked.mp3"
+      "audio": "voice/rebuild/brief/old-worked.mp3",
+      "art": "art/rebuild/areas/old-worked.jpg"
     },
     {
       "id": "old-checked",
@@ -226,7 +229,8 @@
       ],
       "place": "Gatton",
       "brief": "You're still in Gatton, six months on, on a heavily worked street. The homeowner opens the door and says: we've already had it checked, no damage. Your job is to open a second door without arguing.",
-      "audio": "voice/rebuild/brief/old-checked.mp3"
+      "audio": "voice/rebuild/brief/old-checked.mp3",
+      "art": "art/rebuild/areas/old-checked.jpg"
     },
     {
       "id": "old-quiet",
@@ -277,7 +281,8 @@
       ],
       "place": "Helidon",
       "brief": "You're in Helidon. The storm was seven months ago. It's out of the way and nobody has worked it. Your job is to open for an old storm, on a street that has not heard the pitch.",
-      "audio": "voice/rebuild/brief/old-quiet.mp3"
+      "audio": "voice/rebuild/brief/old-quiet.mp3",
+      "art": "art/rebuild/areas/old-quiet.jpg"
     },
     {
       "id": "wrapping",
@@ -328,7 +333,8 @@
       ],
       "place": "Withcott",
       "brief": "You're in Withcott. The storm was four months ago and most of the street has been assessed. The crew finishes this area this week, and a roof was finished up the street yesterday. Your job is to say what is true about why you are here.",
-      "audio": "voice/rebuild/brief/wrapping.mp3"
+      "audio": "voice/rebuild/brief/wrapping.mp3",
+      "art": "art/rebuild/areas/wrapping.jpg"
     },
     {
       "id": "social",
@@ -379,7 +385,8 @@
           "why": "\"Use this only when it is true.\" There is no inspection of ours nearby today.",
           "whySrc": "Module 1.2"
         }
-      ]
+      ],
+      "art": "art/rebuild/areas/social.jpg"
     }
   ],
   "hear": "Hear the briefing",
@@ -516,5 +523,7 @@
         "p": "Every section, linked from the training."
       }
     ]
-  }
+  },
+  "choose": "Seven areas. Each one opens with a spoken briefing.",
+  "listen": "Listen first"
 }

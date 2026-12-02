@@ -1,30 +1,30 @@
 {
   "id": "rebuild-relief",
   "name": "Rebuild Relief",
-  "programme": "Rebuild Ready",
+  "programme": "Rep Hub",
   "title": "Field week",
   "source": "Rebuild Ready field week manual",
   "draftLabel": "Concept mockup. Draft content.",
   "footer": "Concept mockup for Rebuild Relief. Draft content, not yet reviewed. Every homeowner is fictional.",
   "review": "pending",
-  "landing": "New reps practise every door in the Rebuild Ready field week with a homeowner who answers back. Each day ends in a sign-off, with the rep's own words as the record.",
+  "landing": "Onboarding, the field week, area prep, the Field Manual and the leaderboard, all in one hub. Reps practise out loud on a homeowner who answers back, and nobody goes into the field until they pass.",
   "points": [
     {
       "h": "Say it out loud",
-      "p": "The rep speaks. The homeowner answers and reacts. No multiple choice."
+      "p": "The rep speaks. The homeowner answers and reacts, in your words and your pitch."
     },
     {
-      "h": "Signed off on evidence",
-      "p": "Each checklist item is shown or not yet, with the words the rep used."
+      "h": "Know the street first",
+      "p": "A spoken briefing for every area: when the storm was, who has been through, and what is true nearby."
     },
     {
-      "h": "The manual's words only",
-      "p": "Every response and every rule comes from the Rebuild Ready field week manual."
+      "h": "Earn the field",
+      "p": "Three levels and a field pass. The leaderboard runs on engagements signed and commission."
     }
   ],
   "headline": [
-    "Field week,",
-    "practised out loud"
+    "Train, practise and",
+    "compete in one place"
   ],
   "loginNote": "Mockup: any name works. There is no password.",
   "loginArt": "Our inspector chalks every dent so nothing is missed, photographs it, and writes a report covering every fixture on the roof.",
@@ -34,23 +34,23 @@
     "items": [
       {
         "h": "Spoken role plays",
-        "p": "A homeowner who answers back and reacts. Three are built for day four.",
+        "p": "A homeowner who answers back and objects. Three are built.",
         "art": "art/rebuild/homeowner2/sceptical.jpg"
       },
       {
-        "h": "Sign-off with evidence",
-        "p": "The day's checklist, each item backed by the rep's own words, with the psychology behind each response.",
-        "art": "art/rebuild/day5.jpg"
+        "h": "Area prep",
+        "p": "Seven case studies read out, then pick the opener the intel calls for.",
+        "art": "art/rebuild/areas/old-worked.jpg"
       },
       {
         "h": "Onboarding compliance",
-        "p": "Ten rules, a signed declaration and a spoken check on the questions a rep must not answer.",
+        "p": "Ten rules, a signed declaration and a spoken check.",
         "art": "art/rebuild/line.jpg"
       },
       {
-        "h": "The owner's view",
-        "p": "Who is signed off, where the intake slips, and a compliance register.",
-        "art": "art/rebuild/roof.jpg"
+        "h": "Leaderboard and the owner's view",
+        "p": "Engagements signed, commission and records. Who is ready for the field.",
+        "art": "art/rebuild/areas/wrapping.jpg"
       }
     ]
   },
