@@ -1,13 +1,13 @@
 {
   "id": "rebuild-relief",
   "name": "Rebuild Relief",
-  "programme": "Rep Hub",
+  "programme": "Training Hub",
   "title": "Field week",
   "source": "Rebuild Ready field week manual",
   "draftLabel": "Concept mockup. Draft content.",
   "footer": "Concept mockup for Rebuild Relief. Draft content, not yet reviewed. Every homeowner is fictional.",
   "review": "pending",
-  "landing": "Onboarding, the field week, area prep, the Field Manual and the leaderboard, all in one hub. Reps practise out loud on a homeowner who answers back, and nobody goes into the field until they pass.",
+  "landing": "Onboarding, the field week, area prep, the Field Manual and the leaderboard, all in one place. Reps practise out loud on a homeowner who answers back, and nobody goes into the field until they pass.",
   "points": [
     {
       "h": "Say it out loud",
@@ -23,8 +23,8 @@
     }
   ],
   "headline": [
-    "Train, practise and",
-    "compete in one place"
+    "Rebuild Relief",
+    "Training Hub"
   ],
   "loginNote": "Mockup: any name works. There is no password.",
   "loginArt": "Our inspector chalks every dent so nothing is missed, photographs it, and writes a report covering every fixture on the roof.",
