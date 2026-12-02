@@ -73,6 +73,7 @@ async function run(w, h, scen, lines, want, shots, guided = false) {
   if (!guided) await page.getByRole("radio", { name: /Level 2/ }).click();
   await page.getByRole("button", { name: "Go to the door" }).first().click();
   // The lead-up: step through the conversation so far, then the first objection arrives.
+  if (await page.locator("#knock").count()) { await shot("arrive", false); await page.locator("#knock").click(); }
   await page.getByText("So far at this door").waitFor({ timeout: 10000 });
   await shot("leadup", false);
   // Some stages offer two ways to say the line. Take the first, then step on.

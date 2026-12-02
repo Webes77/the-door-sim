@@ -82,6 +82,22 @@ describe("Rebuild Relief day four role play", () => {
     for (const k of pack.areas.calls.items) expect(k.options.filter((o) => o.fit), k.id).toHaveLength(1);
     expect(JSON.stringify([b, pack.areas.calls])).not.toContain("\u2014");
   });
+  it("keeps each door's intel, lead-up and objections telling the same story", () => {
+    const door = (id: string) => pack.scenarios.find((x) => x.id === id)!;
+    const fresh = door("first-no"), old = door("genuine-no");
+    // A line marked as not fitting a door is never offered as a fitting line later at the same door.
+    for (const sc of [fresh, old]) {
+      const bad = sc.leadup.flatMap((b) => ((b as { alt?: { you: string; fit?: boolean }[] }).alt ?? []).filter((v) => v.fit === false).map((v) => v.you));
+      const good = sc.leadup.flatMap((b) => [b.you, ...((b as { alt?: { you: string; fit?: boolean }[] }).alt ?? []).filter((v) => v.fit !== false).map((v) => v.you)]);
+      for (const g of good) for (const x of bad) expect(x.endsWith(g) || g.endsWith(x), `${sc.id}: ${g}`).toBe(false);
+    }
+    // She saw big hail, so she cannot then say the storm was mild. He had a roofer up there, so he cannot say nobody has looked.
+    expect(JSON.stringify(fresh.rounds)).not.toMatch(/wasn't that bad/);
+    expect(JSON.stringify(old.leadup)).not.toMatch(/Haven't had anyone/);
+    // Gatton is the same age wherever it is briefed.
+    const gatton = [old.intel.brief!, ...pack.areas.cases.filter((c) => c.place === "Gatton").map((c) => c.brief)];
+    for (const g of gatton) expect(g).toMatch(/six months/);
+  });
   it("pushes back when the rep repeats the close that drew the objection", () => {
     expect(run(["Fair enough. So which day suits you best?"]).log[0].reply).toBe(rp.lines.same);
   });

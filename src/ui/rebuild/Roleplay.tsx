@@ -51,6 +51,7 @@ export function Brief({ rp, edits, level, setLevel, onBack, onGo, onOne }: { rp:
           <p className="rr-kicker">Role play · {rp.who}</p>
           <h1>{rp.name}</h1>
           <p className="rr-lead">{rp.group === "compliance" ? rp.blurb : clean(rp.pull)}</p>
+          {rp.intel?.brief && rp.intel.audio && <div className="rr-topbrief"><Briefing label={rp.leadupLabels.case} text={rp.intel.brief} src={rp.intel.audio} hear={rp.leadupLabels.hear} /></div>}
           <p className="rr-kicker" style={{ marginTop: 10 }}>{rp.levels.title}</p>
           <div className="rr-levels" role="radiogroup" aria-label={rp.levels.title}>
             {rp.levels.items.map((l) => (
@@ -121,7 +122,6 @@ export function Brief({ rp, edits, level, setLevel, onBack, onGo, onOne }: { rp:
             <div className="rr-callout warn">
               <p className="rr-label">Where you are</p>
               <p>{rp.scene}</p>
-              {rp.intel?.brief && rp.intel.audio && <Briefing label={rp.leadupLabels.case} text={rp.intel.brief} src={rp.intel.audio} hear={rp.leadupLabels.hear} />}
               {rp.intel && <dl className="rr-intel light"><dt>{rp.intel.title}</dt>{rp.intel.items.map((it) => <dd key={it.k}><b>{it.k}</b>{it.v}</dd>)}</dl>}
             </div>
             <button className="rr-btn teal rr-go wide" onClick={() => { unlock(); onGo(); }}>Go to the door <span aria-hidden="true">→</span></button>
@@ -163,6 +163,7 @@ export function Door({ rp, name, level, edits, state, setState, onDone, onQuit }
     return all.map((_, i) => all[(i + b) % all.length]);
   };
   const [miss, setMiss] = useState<Way[]>([]); // lines the rep picked that do not fit this street
+  const [briefed, setBriefed] = useState(!(beat >= 0 && rp.intel?.brief && rp.intel.audio)); // the case study is heard before the first knock
   const [way, setWay] = useState<number | null>(beat >= 0 && waysOf(beat).length > 1 ? null : 0);
   const [said, setSaid] = useState<string[]>([]); // what the rep chose at each beat, for the running conversation
   const ways = beat >= 0 ? waysOf(beat) : [];
@@ -178,7 +179,7 @@ export function Door({ rp, name, level, edits, state, setState, onDone, onQuit }
     else if (b + 1 >= rp.leadup.length) timers.current.push(window.setTimeout(endLeadup, 900));
   };
   useEffect(() => {
-    if (beat < 0 || way === null) return;
+    if (beat < 0 || way === null || !briefed) return;
     const b = beat; const len = youLine.length;
     setTyped(0); setReplied(false);
     const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
@@ -191,7 +192,7 @@ export function Door({ rp, name, level, edits, state, setState, onDone, onQuit }
       timers.current.push(iv);
     }, b === 0 ? 1400 : 500));
     return stopBeat;
-  }, [beat, way]); // eslint-disable-line
+  }, [beat, way, briefed]); // eslint-disable-line
   const rec = useRef<any>(null);
   const canListen = useRef(!!makeRecognition()).current;
   const at = Math.min(state.round, rp.rounds.length - 1);
@@ -304,7 +305,17 @@ export function Door({ rp, name, level, edits, state, setState, onDone, onQuit }
         <div className="rr-log" aria-hidden="true">
           {state.log.slice(-4).flatMap((l, i) => [<p key={`m${i}`} className="me">You: {l.text}</p>, <p key={`t${i}`}>{rp.they}: {l.reply}</p>])}
         </div>
-        {beat >= 0 ? (
+        {beat >= 0 && !briefed && rp.intel?.brief && rp.intel.audio ? (
+          <div className="rr-lead-up" id="arrive">
+            <p className="rr-who">{rp.leadupLabels.arrive}</p>
+            <Briefing label={rp.leadupLabels.case} text={rp.intel.brief} src={rp.intel.audio} hear={rp.leadupLabels.hear} auto />
+            <dl className="rr-intel"><dt>{rp.intel.title}</dt>{rp.intel.items.map((it) => <dd key={it.k}><b>{it.k}</b>{it.v}</dd>)}</dl>
+            <div className="rr-lead-foot">
+              <button className="rr-btn teal" id="knock" onClick={() => { unlock(); setBriefed(true); }}>{rp.leadupLabels.knock} <span aria-hidden="true">→</span></button>
+              <button className="rr-link" onClick={() => { unlock(); hush(); setBriefed(true); endLeadup(); }}>{rp.leadupLabels.skip}</button>
+            </div>
+          </div>
+        ) : beat >= 0 ? (
           <div className="rr-lead-up">
             {beat > 0 && (
               <div className="rr-sofar" aria-label={rp.leadupLabels.sofar}>

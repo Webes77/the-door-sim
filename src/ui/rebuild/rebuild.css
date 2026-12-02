@@ -658,3 +658,20 @@ html:has(.rr), body:has(.rr) { background: #FAF9F6; margin: 0; }
 .rr-lb-mine dd small { display: block; margin-top: 2px; }
 .rr-lb-mine dl { align-items: start; }
 .rr-lb-mine dt { min-height: 2.6em; display: flex; align-items: flex-end; max-width: 14ch; }
+
+/* The briefing up front: on the dashboard, on each role play, and at the door */
+.rr-today { display: grid; gap: 0; grid-template-columns: 1fr; margin-bottom: 30px; background: var(--navy); }
+@media (min-width: 900px) { .rr-today { grid-template-columns: 1fr auto; align-items: stretch; } }
+.rr-today .rr-briefing { margin: 0; padding: 24px 26px; }
+.rr-today .rr-brieftext { font-size: 20px; }
+.rr-today-side { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 20px 26px; color: #D5DCE3; font-size: 14px; max-width: 280px; }
+.rr-tiles { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; margin-bottom: 30px; }
+@media (min-width: 900px) { .rr-tiles { grid-template-columns: repeat(6, 1fr); } }
+.rr-tiles button { position: relative; text-align: left; background: #FFFFFF; border: 1px solid var(--line); border-top: 4px solid var(--teal); color: var(--ink); font: inherit; padding: 14px 14px 34px; display: flex; flex-direction: column; gap: 6px; min-height: 118px; }
+.rr-tiles button:hover { border-color: var(--navy); border-top-color: var(--navy); }
+.rr-tiles b { font-size: 16px; font-weight: 800; color: var(--navy); }
+.rr-tiles span { font-size: 13px; line-height: 1.4; color: var(--muted); }
+.rr-tiles i { position: absolute; left: 14px; bottom: 10px; font-style: normal; font-weight: 800; color: var(--teal-deep); }
+.rr-topbrief { margin: 16px 0 6px; max-width: 760px; }
+.rr-topbrief .rr-briefing { background: var(--navy-deep); margin: 0; }
+.rr-door .rr-briefing { background: var(--navy-deep); max-width: 760px; margin: 0; }

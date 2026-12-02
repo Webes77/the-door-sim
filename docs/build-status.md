@@ -221,6 +221,13 @@ Updated at the end of every session.
     - Every figure is a sample and the page says so. Commission amounts are invented placeholders; the yearly $150K is Rhys's own figure from the team call. The test that keeps dollar figures out of the pack now exempts the leaderboard only.
     - 79 tests and six headless runs pass.
 
+35. 2 December 2026, before sending the link to Rhys, James could not find the spoken briefings and said the brief and the intel are the main part of the presentation and must make complete sense. Done on `claude/rebuild-day-one` and redeployed:
+    - The briefings are up front: "Today's briefing" with a play button at the top of the rep dashboard, a briefing at the top of each role play's page, and a "Before you knock" screen at the door that reads the briefing out before the conversation starts.
+    - Six tiles on the dashboard, "Everything in the hub", so each section is one tap from the first screen.
+    - Three contradictions fixed, with new recordings. The weatherboard homeowner no longer says the storm was mild after saying the hail was big. The brick homeowner no longer says nobody has looked at the roof before mentioning his brother-in-law. Gatton is six months old everywhere.
+    - A test now checks that each door's intel, lead-up and objections tell the same story.
+    - 80 tests and six headless runs pass.
+
 ## Known issues
 
 Rebuild Relief concept:

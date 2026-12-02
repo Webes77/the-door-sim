@@ -475,5 +475,46 @@
         ]
       }
     ]
+  },
+  "today": {
+    "label": "Today's briefing",
+    "case": "old-worked",
+    "cta": "Open area prep",
+    "more": "Seven areas, each with its own briefing."
+  },
+  "tiles": {
+    "title": "Everything in the hub",
+    "items": [
+      {
+        "to": "plays",
+        "t": "Role plays",
+        "p": "Talk to a homeowner at the door. They object back."
+      },
+      {
+        "to": "prep",
+        "t": "Area prep",
+        "p": "A spoken briefing for each area, then pick the opener that fits."
+      },
+      {
+        "to": "board",
+        "t": "Leaderboard",
+        "p": "Engagements signed, commission and records."
+      },
+      {
+        "to": "rules",
+        "t": "Compliance",
+        "p": "Ten rules, a declaration and a spoken check."
+      },
+      {
+        "to": "modules",
+        "t": "Modules",
+        "p": "The field week, day by day."
+      },
+      {
+        "to": "manual",
+        "t": "Field Manual",
+        "p": "Every section, linked from the training."
+      }
+    ]
   }
 }

@@ -557,7 +557,7 @@
         {
           "id": "noneed",
           "kind": "No need",
-          "objection": "Mind you, I don't think we've got any damage. The storm wasn't that bad here.",
+          "objection": "Mind you, I don't think we've got any damage. I had a look from the driveway and it seems fine.",
           "repeat": "I really don't think there's any damage.",
           "win": "Well. I suppose a second look can't hurt.",
           "need": [
@@ -877,7 +877,7 @@
         },
         {
           "stage": "Qualifying",
-          "you": "Have you had your roof inspected since the storms?",
+          "you": "Have you had your roof inspected since the storm?",
           "src": "",
           "cite": "Field Manual B3",
           "they": "No, not since the storm.",
@@ -885,13 +885,7 @@
           "why": "Genuine curiosity tone. Warm, conversational. Not interrogating, gathering.",
           "whySrc": "Field Manual B5",
           "review": "pending",
-          "phase": "Qualification",
-          "alt": [
-            {
-              "you": "Just out of curiosity, have you had anyone independent and professionally trained to check your roof?",
-              "cite": "Rhys, team call, 1 December 2026"
-            }
-          ]
+          "phase": "Qualification"
         },
         {
           "stage": "The problem",
@@ -1327,7 +1321,7 @@
           "you": "We've just done a few inspections in the area for the hail storm. Just out of curiosity, have you had anyone independent and professionally trained to check your roof?",
           "src": "",
           "cite": "Rhys, team call, 1 December 2026",
-          "they": "Nah. Haven't had anyone up there.",
+          "they": "Not professionally, no.",
           "pose": "open",
           "why": "If it's more than say two months old, three months old, people don't remember as much.",
           "whySrc": "Rhys, team call, 1 December 2026",
@@ -1337,7 +1331,7 @@
               "you": "We've just done a few roof inspections in the area off that hail storm. Just out of curiosity, were you home at the time of the hail storm?",
               "cite": "Rhys, team call, 1 December 2026",
               "fit": false,
-              "whyNot": "This storm was seven months ago. Rhys: \"If it's more than say two months old, three months old, people don't remember as much. So I wouldn't be opening with that question.\"",
+              "whyNot": "This storm was six months ago. Rhys: \"If it's more than say two months old, three months old, people don't remember as much. So I wouldn't be opening with that question.\"",
               "whyNotSrc": "Rhys, team call, 1 December 2026"
             }
           ]
@@ -1433,7 +1427,7 @@
         "items": [
           {
             "k": "The storm",
-            "v": "Seven months ago. Hail."
+            "v": "Six months ago. Hail."
           },
           {
             "k": "This street",
@@ -1444,7 +1438,7 @@
             "v": "No inspection of ours near here today."
           }
         ],
-        "brief": "You've just gone to Gatton. The storm is seven months old. There are lots of other providers in there right now, and three companies have been down this street this fortnight. Your job is to name that before he does, and to ask the question that suits an old storm.",
+        "brief": "You've just gone to Gatton. The storm is six months old. There are lots of other providers in there right now, and three companies have been down this street this fortnight. Your job is to name that before he does, and to ask the question that suits an old storm.",
         "audio": "voice/rebuild/brief/door-genuine-no.mp3"
       }
     },
@@ -1850,7 +1844,9 @@
     "fit": "Check the street intel. Which line fits this door?",
     "misfit": "That line does not fit this street.",
     "hear": "Hear the briefing",
-    "case": "Case study"
+    "case": "Case study",
+    "knock": "Knock on the door",
+    "arrive": "Before you knock"
   },
   "levels": {
     "review": "pending",

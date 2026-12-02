@@ -6,6 +6,7 @@ import { hush, unlock } from "../sound";
 import { Brief, Door, SignOff, type Edits, type Level } from "./Roleplay";
 import { Prep } from "./Prep";
 import { Board, FieldPass, type Progress } from "./Board";
+import { Briefing } from "./Briefing";
 import "./rebuild.css";
 
 type Role = "rep" | "owner";
@@ -224,6 +225,26 @@ function RepHome({ name, results, declared, onOpen, onGo, progress }: { name: st
       </section>
 
       <div className="rr-wrap rr-body">
+        {(() => {
+          const a = pack.areas, c = a.cases.find((k) => k.id === a.today.case)!;
+          return (
+            <section className="rr-today" id="today">
+              <Briefing label={`${a.today.label} · ${c.place}`} text={c.brief} src={c.audio} hear={a.hear} />
+              <div className="rr-today-side">
+                <p>{a.today.more}</p>
+                <button className="rr-btn teal" onClick={() => onGo("prep")}>{a.today.cta} <span aria-hidden="true">→</span></button>
+              </div>
+            </section>
+          );
+        })()}
+        <div className="rr-h"><h2>{pack.areas.tiles.title}</h2></div>
+        <div className="rr-tiles" id="tiles">
+          {pack.areas.tiles.items.map((t) => (
+            <button key={t.to} onClick={() => (t.to === "plays" ? document.getElementById("plays")?.scrollIntoView({ behavior: "smooth" }) : onGo(t.to as View))}>
+              <b>{t.t}</b><span>{t.p}</span><i aria-hidden="true">→</i>
+            </button>
+          ))}
+        </div>
         <ol className="rr-track" aria-label="Field week">
           {pack.week.map((d) => (
             <li key={d.day} className={d.day < TODAY ? "done" : d.day === TODAY ? "now" : ""}>
@@ -233,7 +254,7 @@ function RepHome({ name, results, declared, onOpen, onGo, progress }: { name: st
         </ol>
 
         <div className="rr-h"><h2>Open today</h2><span>Spoken role plays. You talk, the homeowner answers.</span></div>
-        <div className="rr-plays">
+        <div className="rr-plays" id="plays">
           {pack.scenarios.map((s, i) => (
             <article key={s.id} className="rr-play">
               <div className="rr-play-art"><img src={asset(`${s.art}/${s.group === "compliance" ? "hesitate" : "open"}.jpg`)} alt="" />
