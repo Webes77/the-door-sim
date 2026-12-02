@@ -158,7 +158,8 @@ function Landing({ onLogin, onEnter }: { onLogin: () => void; onEnter: (r: Role)
           <div className="rr-tab"><Logo /></div>
           <p className="rr-kicker">{c.programme}</p>
           <h1>{c.headline[0]} <em>{c.headline[1]}</em></h1>
-          <p className="rr-lead">{c.landing}</p>
+          <p className="rr-lead rr-lead-long">{c.landing}</p>
+          <p className="rr-lead rr-lead-short">{c.landingShort}</p>
           <div className="rr-enter">
             <button className="rr-btn teal" onClick={() => onEnter("rep")}>{c.enter.rep}</button>
             <button className="rr-btn line" onClick={() => onEnter("owner")}>{c.enter.owner}</button>

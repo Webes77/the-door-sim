@@ -1062,3 +1062,20 @@ html:has(.rr), body:has(.rr) { background: #FAF9F6; margin: 0; }
   .rr-lb-mine dd { font-size: 22px; }
   .rr-lb-mine dd small { font-size: 12px; }
 }
+
+/* ---------- Phone front cover: the picture fills the screen, the words sit at the thumb ---------- */
+.rr-lead-short { display: none; }
+@media (max-width: 639px) {
+  .rr-hero { min-height: 100vh; min-height: 100dvh; }
+  .rr-hero > img { flex: 1 1 0; height: auto; min-height: 38vh; object-position: 22% 55%; }
+  .rr-hero-panel { flex: none; position: static; border-top: 5px solid var(--teal); padding: 22px 20px calc(18px + env(safe-area-inset-bottom)); gap: 0; }
+  .rr-hero-panel .rr-tab { position: absolute; top: 0; left: 20px; margin: 0; padding: 12px 14px 10px; }
+  .rr-hero-panel .rr-tab .rr-logo { height: 32px; }
+  .rr .rr-hero-panel h1 { font-size: 38px; line-height: 1; letter-spacing: -0.035em; }
+  .rr-hero-panel h1 em { display: block; }
+  .rr-lead-long { display: none; }
+  .rr-hero-panel .rr-lead-short { display: block; margin: 12px 0 20px; font-size: 17px; line-height: 1.4; color: #D5DCE3; max-width: 30ch; }
+  .rr-enter { gap: 10px; }
+  .rr-hero-panel .rr-link { align-self: center; margin-top: 14px; min-height: 40px; font-size: 15px; border-bottom-width: 1px; color: #C9D2DA; }
+  .rr-hero-panel .rr-draft { align-self: center; margin-top: 6px; background: transparent; border: 0; padding: 0; font-size: 12px; color: #8A97A5; }
+}
