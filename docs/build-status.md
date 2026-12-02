@@ -284,6 +284,14 @@ Updated at the end of every session.
     - The headless runs were updated for the phone shell. 82 tests and six runs pass.
     - Still to do from the review: the role play briefing on one screen, a larger mic button and a simpler stage strip at the door, and collapsing the long lists (manual, first week, rules, leaderboard podium).
 
+45. 2 December 2026, James asked to keep going on the phone review. Done on `claude/rebuild-day-one` and redeployed (phone width only):
+    - The role play briefing page fits one screen: title, one line, three slim level buttons, "Go to the door", and the reading behind a "Read up first" link. The spoken briefing plays once, at the door, not on both screens.
+    - The stage strip at the door is five thin bars with the current stage named underneath.
+    - The first week shows one day at a time, picked from a Day 1 to 5 strip that opens on today.
+    - The leaderboard podium is hidden on a phone because the ladder repeats it.
+    - 82 tests and six headless runs pass.
+    - Left from the review: the Field Manual and the rules are still long lists on a phone; the leaderboard still opens on its sample note and its three figures are tight; the owner view has no phone layout.
+
 ## Known issues
 
 Rebuild Relief concept:

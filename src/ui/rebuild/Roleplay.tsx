@@ -1,3 +1,4 @@
+import { usePhone } from "./usePhone";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { rebuild as pack, type Scenario } from "../../content/rebuildPack";
 import { asset, clean } from "../../content/text";
@@ -43,8 +44,10 @@ export type Level = 1 | 2 | 3;
 
 export function Brief({ rp, edits, level, setLevel, onBack, onGo, onOne }: { rp: Scenario; edits: Edits; level: Level; setLevel: (l: Level) => void; onBack: () => void; onGo: () => void; onOne: (round: number) => void }) {
   useEffect(() => { setVoiceDir(rp.voice); void warm(); }, [rp]);
+  const phone = usePhone();
+  const [more, setMore] = useState(false); // on a phone the reading sits behind one tap, so the door is one screen away
   return (
-    <main className="rr">
+    <main className="rr rr-briefpage">
       <Top onBack={onBack} label={rp.group === "compliance" ? "Onboarding compliance" : `Day ${rp.day} · Module ${rp.module}`} />
       <section className="rr-band">
         <div className="rr-wrap">
@@ -61,9 +64,10 @@ export function Brief({ rp, edits, level, setLevel, onBack, onGo, onOne }: { rp:
             ))}
           </div>
           <button className="rr-btn teal rr-go" onClick={() => { unlock(); onGo(); }}>Go to the door <span aria-hidden="true">→</span></button>
+          {phone && <button className="rr-link rr-readfirst" aria-expanded={more} onClick={() => setMore(!more)}>{more ? "Hide the reading" : "Read up first"}</button>}
         </div>
       </section>
-      <div className="rr-wrap rr-body">
+      {(!phone || more) && <div className="rr-wrap rr-body">
         <div className="rr-cols">
           <div className="rr-col">
             {rp.group === "compliance" ? (
@@ -129,7 +133,7 @@ export function Brief({ rp, edits, level, setLevel, onBack, onGo, onOne }: { rp:
             <div className="rr-stickygo"><button className="rr-btn teal" onClick={() => { unlock(); onGo(); }}>Go to the door <span aria-hidden="true">→</span></button></div>
           </div>
         </div>
-      </div>
+      </div>}
     </main>
   );
 }
@@ -301,7 +305,7 @@ export function Door({ rp, name, level, edits, state, setState, onDone, onQuit }
       </div>
       <div className="rr-sheet">
         <ol className="rr-phases" aria-label="Where you are in the door">
-          {rp.phases.items.map((ph) => <li key={ph} className={(beat >= 0 ? (rp.leadup[beat] as { phase?: string }).phase : rp.phases.items.at(-1)) === ph ? "on" : ""}>{ph}</li>)}
+          {rp.phases.items.map((ph) => <li key={ph} className={(beat >= 0 ? (rp.leadup[beat] as { phase?: string }).phase : rp.phases.items.at(-1)) === ph ? "on" : ""}><span>{ph}</span></li>)}
         </ol>
         <div className="rr-log" aria-hidden="true">
           {state.log.slice(-4).flatMap((l, i) => [<p key={`m${i}`} className="me">You: {l.text}</p>, <p key={`t${i}`}>{rp.they}: {l.reply}</p>])}

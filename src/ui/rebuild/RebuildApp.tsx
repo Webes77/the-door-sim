@@ -6,6 +6,7 @@ import { hush, unlock } from "../sound";
 import { Brief, Door, SignOff, type Edits, type Level } from "./Roleplay";
 import { Prep } from "./Prep";
 import { Board, FieldPass, Ring, passItems, rankOf, type Progress } from "./Board";
+import { usePhone } from "./usePhone";
 import "./rebuild.css";
 
 type Role = "rep" | "owner";
@@ -24,12 +25,6 @@ const TABS: [View, keyof typeof pack.areas.home.phone.tabs, string][] = [
   ["board", "board", "M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5M12 14v4M8.5 20h7"],
   ["manual", "manual", "M5 4.5h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11M9 8.5h6"],
 ];
-function usePhone() {
-  const q = "(max-width: 639px)";
-  const [is, setIs] = useState(() => typeof window !== "undefined" && window.matchMedia(q).matches);
-  useEffect(() => { const m = window.matchMedia(q), f = () => setIs(m.matches); m.addEventListener("change", f); return () => m.removeEventListener("change", f); }, []);
-  return is;
-}
 
 const Logo = () => <img className="rr-logo" src={asset("art/rebuild/logo-light.svg")} alt={pack.client.name} />;
 const scenIndex = (id: string) => pack.scenarios.findIndex((s) => s.id === id);
@@ -385,6 +380,8 @@ function RolePlays({ results, onOpen }: { results: Results; onOpen: (id: string)
 function Modules({ results, onOpen, onFm }: { results: Results; onOpen: (id: string) => void; onFm: (id: string) => void }) {
   const p = useProgress(results);
   const [mock, setMock] = useState("");
+  const phone = usePhone();
+  const [day, setDay] = useState(TODAY);
   const nn = pack.nonnegotiables, mods = pack.modules;
   const fmTitle = (id: string) => pack.fieldmanual.sections.find((x) => x.id === id)?.title ?? id;
   return (
@@ -397,7 +394,12 @@ function Modules({ results, onOpen, onFm }: { results: Results; onOpen: (id: str
         </div>
       </section>
       <div className="rr-wrap rr-body">
-        {pack.week.map((d) => (
+        {phone && (
+          <div className="rr-daypick" role="radiogroup" aria-label="Day">
+            {pack.week.map((d) => <button key={d.day} role="radio" aria-checked={day === d.day} className={day === d.day ? "on" : ""} onClick={() => setDay(d.day)}>Day {d.day}{d.day === TODAY && <i>Today</i>}</button>)}
+          </div>
+        )}
+        {pack.week.filter((d) => !phone || d.day === day).map((d) => (
           <section key={d.day} className={`rr-day ${d.day === TODAY ? "now" : d.day > TODAY ? "later" : ""}`}>
             <div className="rr-day-art"><img src={asset((mods.art as Record<string, string>)[String(d.day)])} alt="" /><b>Day {d.day}{d.day === TODAY ? " · Today" : ""}</b></div>
             <div className="rr-day-body">

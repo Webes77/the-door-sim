@@ -991,3 +991,32 @@ html:has(.rr), body:has(.rr) { background: #FAF9F6; margin: 0; }
   .rr-ph-rows i { font-style: normal; font-size: 14px; color: var(--muted); }
   .rr-ph .rr-foot { margin: 16px 0 8px; }
 }
+
+/* ---------- Phone, round two: the briefing on one screen, a quiet stage strip, shorter lists ---------- */
+.rr-daypick { display: none; }
+@media (max-width: 639px) {
+  .rr-briefpage .rr-topbrief, .rr-briefpage .rr-stickygo { display: none; }
+  .rr-briefpage .rr-band .rr-lead { display: block; font-size: 16px; line-height: 1.4; }
+  .rr-briefpage .rr-band .rr-kicker { display: block; }
+  .rr-briefpage .rr-band > div { padding-bottom: 22px; gap: 10px; }
+  .rr-levels { gap: 6px; }
+  .rr-levels button { padding: 10px 14px; min-height: 48px; justify-content: center; }
+  .rr-levels button i { display: none; }
+  .rr-levels button:not(.on) span { display: none; }
+  .rr-briefpage .rr-go { align-self: stretch; margin-top: 6px; }
+  .rr-readfirst { align-self: center; min-height: 44px; font-size: 15px; }
+
+  .rr-phases { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; position: relative; padding-bottom: 24px; }
+  .rr-phases li { height: 4px; padding: 0; border: 0; background: #4A5B6C; }
+  .rr-phases li.on { background: var(--teal); }
+  .rr-phases li span { display: none; }
+  .rr-phases li.on span { display: block; position: absolute; left: 0; top: 11px; font-size: 13px; letter-spacing: 0.06em; white-space: nowrap; color: #FFFFFF; }
+
+  .rr-podium { display: none !important; }
+
+  .rr-daypick { display: grid; grid-template-columns: repeat(5, 1fr); border: 1px solid var(--navy); background: #FFFFFF; }
+  .rr-daypick button { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 52px; padding: 4px 0; background: transparent; border: 0; border-right: 1px solid var(--line); color: var(--navy); font-size: 15px; font-weight: 700; }
+  .rr-daypick button:last-child { border-right: 0; }
+  .rr-daypick button.on { background: var(--navy); color: #FFFFFF; }
+  .rr-daypick i { font-style: normal; font-size: 11px; font-weight: 700; color: var(--teal); }
+}
