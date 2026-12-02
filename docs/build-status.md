@@ -292,6 +292,13 @@ Updated at the end of every session.
     - 82 tests and six headless runs pass.
     - Left from the review: the Field Manual and the rules are still long lists on a phone; the leaderboard still opens on its sample note and its three figures are tight; the owner view has no phone layout.
 
+46. 2 December 2026, James asked for the rest of the phone review and for the desktop to work for senior people. Done on `claude/rebuild-day-one` and redeployed:
+    - Owner view, all sizes: a new "In the field this month" row under the headline figures, with a ring per rep for engagements signed against the monthly target, commission under each, gold on first place, and a team total with a link to the leaderboard. Sample figures from `board.json`, labelled as sample.
+    - Field Manual on a phone: the three section groups are folded rows that open on a tap, and each section is a one-line row. A link from a module still opens the right group and section.
+    - The rules on a phone: tighter cards, and the "Say" and "Never" lines sit under their labels at full width.
+    - Leaderboard on a phone: it opens on the ring and the rep's place; the sample note sits under the figures; the three figures fit in one row.
+    - 82 tests and six headless runs pass.
+
 ## Known issues
 
 Rebuild Relief concept:

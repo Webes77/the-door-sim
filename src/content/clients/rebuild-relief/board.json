@@ -202,5 +202,13 @@
     ],
     "note": "Sample figures.",
     "cta": "See the leaderboard"
+  },
+  "owner": {
+    "title": "In the field this month",
+    "note": "Engagements signed against a target of {t} each. Sample figures.",
+    "team": "Team total",
+    "signed": "signed",
+    "comm": "commission",
+    "cta": "Open the leaderboard"
   }
 }

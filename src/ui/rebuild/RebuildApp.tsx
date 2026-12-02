@@ -135,7 +135,7 @@ export function RebuildApp() {
         : view === "manual" ? <Manual focus={fm} />
         : view === "content" && user.role === "owner" ? <Content name={user.name} edits={edits} onSave={setEdits} />
         : user.role === "rep" ? <RepHome name={user.name} results={results} declared={declared} onOpen={open} onGo={setView} progress={progress} />
-        : <OwnerHome name={user.name} results={results} declared={declared} />}
+        : <OwnerHome name={user.name} results={results} declared={declared} onBoard={() => setView("board")} />}
       <nav className="rr-tabbar" aria-label="Main">
         {TABS.map(([v, k, icon]) => (
           <button key={v} className={view === v || (v === "home" && !TABS.some(([x]) => x === view)) ? "on" : ""} onClick={() => { setMenu(false); if (v !== "manual") setFm(""); setView(v); }}>
@@ -549,7 +549,10 @@ function Content({ name, edits, onSave }: { name: string; edits: Edits; onSave: 
 
 function Manual({ focus }: { focus: string }) {
   const f = pack.fieldmanual;
-  useEffect(() => { if (focus) document.getElementById(`fm-${focus}`)?.scrollIntoView({ block: "center" }); }, [focus]);
+  const phone = usePhone();
+  const groupOf = (id: string) => f.groups.find((g) => id.startsWith(g.id))?.id ?? "";
+  const [openG, setOpenG] = useState(() => (focus ? groupOf(focus) : ""));
+  useEffect(() => { if (focus) { setOpenG(groupOf(focus)); window.setTimeout(() => document.getElementById(`fm-${focus}`)?.scrollIntoView({ block: "center" }), 60); } }, [focus]);
   return (
     <>
       <section className="rr-band">
@@ -563,15 +566,17 @@ function Manual({ focus }: { focus: string }) {
         <AskManual />
         {f.groups.map((g) => (
           <div key={g.id} className="rr-col">
-            <div className="rr-h"><h2>Section {g.id}: {g.title}</h2><span>{f.sections.filter((x) => x.id.startsWith(g.id)).length} sections</span></div>
-            <div className="rr-lib">
+            {phone
+              ? <button className={`rr-fold ${openG === g.id ? "on" : ""}`} aria-expanded={openG === g.id} onClick={() => setOpenG(openG === g.id ? "" : g.id)}><b>{g.id}</b><span>{g.title}</span><i>{f.sections.filter((x) => x.id.startsWith(g.id)).length}</i></button>
+              : <div className="rr-h"><h2>Section {g.id}: {g.title}</h2><span>{f.sections.filter((x) => x.id.startsWith(g.id)).length} sections</span></div>}
+            {(!phone || openG === g.id) && <div className="rr-lib">
               {f.sections.filter((x) => x.id.startsWith(g.id)).map((x) => (
                 <article key={x.id} id={`fm-${x.id}`} className={x.id === focus ? "hit" : ""}>
                   <b>{x.id}</b><h3>{clean(x.title)}</h3>
                   {x.summary && <p>{clean(x.summary)}</p>}
                 </article>
               ))}
-            </div>
+            </div>}
           </div>
         ))}
         <p className="rr-foot">{f.note}</p>
@@ -619,7 +624,9 @@ function AskManual() {
   );
 }
 
-function OwnerHome({ name, results, declared }: { name: string; results: Results; declared: Signed }) {
+function OwnerHome({ name, results, declared, onBoard }: { name: string; results: Results; declared: Signed; onBoard: () => void }) {
+  const fb = pack.board, field = [...fb.week.rows].sort((x, y) => y.eng - x.eng || y.comm - x.comm);
+  const dollars = (n: number) => `$${n.toLocaleString("en-AU")}`;
   const s = pack.sample, rp = pack.scenarios[0];
   const live = useProgress(results), mods = pack.modules.modules, days = pack.week.map((w) => w.day);
   // One row per person: each module is done, open or locked. Sample reps are worked out from their day and day four result.
@@ -655,6 +662,23 @@ function OwnerHome({ name, results, declared }: { name: string; results: Results
           <div><b>{people.filter((pp) => pp.signed4).length}<small> of {people.length}</small></b><span>Signed off on day four</span></div>
           <div><b>{s.cohort.filter((r) => r.declaration === "Signed").length + (declared ? 1 : 0)}<small> of {people.length}</small></b><span>Compliance declarations signed</span></div>
           <div><b>{s.cohort.reduce((n, r) => n + r.caught, 0)}</b><span>Ruled-out lines caught in practice</span></div>
+        </div>
+
+        <div className="rr-h"><h2>{fb.owner.title}</h2><span>{fb.owner.note.replace("{t}", String(fb.target.month))}</span></div>
+        <div className="rr-field" id="field">
+          {field.map((r, i) => (
+            <div key={r.rep} className={i === 0 ? "top" : ""}>
+              <Ring value={r.eng} of={fb.target.month} size={104} stroke={11} tone={i === 0 ? "gold" : "teal"}><b>{r.eng}</b><span>{fb.owner.signed}</span></Ring>
+              <b>{r.rep}</b>
+              <span>{dollars(r.comm)} {fb.owner.comm}</span>
+            </div>
+          ))}
+          <div className="team">
+            <p className="rr-label">{fb.owner.team}</p>
+            <b>{field.reduce((n, r) => n + r.eng, 0)}<small> {fb.owner.signed}</small></b>
+            <b>{dollars(field.reduce((n, r) => n + r.comm, 0))}<small> {fb.owner.comm}</small></b>
+            <button className="rr-link dark" onClick={onBoard}>{fb.owner.cta}</button>
+          </div>
         </div>
 
         {(mine.length > 0 || declared) && (

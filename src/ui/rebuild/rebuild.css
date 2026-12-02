@@ -1020,3 +1020,45 @@ html:has(.rr), body:has(.rr) { background: #FAF9F6; margin: 0; }
   .rr-daypick button.on { background: var(--navy); color: #FFFFFF; }
   .rr-daypick i { font-style: normal; font-size: 11px; font-weight: 700; color: var(--teal); }
 }
+
+/* ---------- Owner: the sales picture, then the training picture ---------- */
+.rr-field { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; background: #FFFFFF; border: 1px solid var(--line); --gold: #F2B544; }
+.rr-field > div { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 20px 10px 18px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: center; }
+.rr-field > div > b { font-size: 18px; font-weight: 800; color: var(--navy); margin-top: 6px; }
+.rr-field > div > span { font-size: 14px; color: var(--muted); }
+.rr-field .rr-ring .track { stroke: var(--tint); }
+.rr-field .rr-ring-in b { font-size: 30px; color: var(--navy); }
+.rr-field .rr-ring-in span { font-size: 11px; color: var(--muted); }
+.rr-field > div.top { border-top: 4px solid var(--gold); padding-top: 16px; }
+.rr-field > div.team { align-items: flex-start; justify-content: center; text-align: left; background: var(--navy); color: #FFFFFF; padding: 20px 22px; gap: 8px; border: 0; }
+.rr-field > div.team .rr-label { color: var(--teal); }
+.rr-field > div.team > b { font-size: 30px; color: #FFFFFF; margin: 0; letter-spacing: -0.02em; }
+.rr-field > div.team small { font-size: 14px; font-weight: 600; color: #C9D2DA; letter-spacing: 0; }
+.rr-field > div.team .rr-link { color: #FFFFFF; margin-top: 6px; }
+@media (min-width: 1000px) { .rr-field { grid-template-columns: repeat(5, 1fr) 1.5fr; } .rr-field > div { border-bottom: 0; } }
+
+/* ---------- Phone, round three: the manual, the rules, the leaderboard ---------- */
+@media (max-width: 639px) {
+  .rr-fold { display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 10px; width: 100%; min-height: 60px; padding: 8px 14px 8px 10px; background: #FFFFFF; border: 1px solid var(--line); border-left: 4px solid var(--navy); text-align: left; color: var(--navy); }
+  .rr-fold.on { border-left-color: var(--teal); }
+  .rr-fold b { font-size: 20px; font-weight: 800; color: var(--teal-deep); text-align: center; }
+  .rr-fold span { font-size: 16px; font-weight: 700; line-height: 1.25; }
+  .rr-fold i { font-style: normal; font-size: 14px; font-weight: 700; color: var(--muted); }
+  .rr-fold + .rr-lib { margin-top: -18px; border-top: 0; }
+  .rr-lib article { grid-template-columns: 44px 1fr; padding: 12px 14px; min-height: 52px; align-items: center; }
+  .rr-lib article p { display: none; }
+  .rr-lib article h3 { font-size: 16px; }
+  .rr-body:has(.rr-fold) { gap: 10px; }
+
+  .rr-rule { padding: 14px 14px 14px 12px; gap: 8px; }
+  .rr-rule > div { gap: 8px; }
+  .rr-never, .rr-saythis { grid-template-columns: 1fr; gap: 2px; padding: 8px 10px; font-size: 15px; }
+
+  .rr-lb-hero { padding-top: 18px; }
+  .rr-lb-hero > .rr-wrap { display: flex; flex-direction: column; }
+  .rr-lb-hero .rr-sample { order: 9; margin: 18px 0 0; font-size: 13px; font-weight: 500; }
+  .rr-lb-mine dl { grid-template-columns: repeat(3, 1fr); gap: 8px 12px; }
+  .rr-lb-mine dt { font-size: 11px; letter-spacing: 0.04em; min-height: 2.6em; }
+  .rr-lb-mine dd { font-size: 22px; }
+  .rr-lb-mine dd small { font-size: 12px; }
+}
