@@ -35,6 +35,13 @@ export default async (req: Request, context: { next: () => Promise<Response> }):
     }
     return new Response(page(true), { status: 401, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
   }
+  // A private link: the password rides in the address, so one tap opens the site with nothing to type.
+  // The key is taken out of the address straight away and the visitor carries the same cookie as a typed sign-in.
+  const key = url.searchParams.get("key");
+  if (req.method === "GET" && key && same(key, password)) {
+    url.searchParams.delete("key");
+    return new Response(null, { status: 303, headers: { location: url.pathname + url.search, "cache-control": "no-store", "set-cookie": `gate=${pass}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=1209600` } });
+  }
   if (url.pathname.startsWith("/api/")) return new Response(JSON.stringify({ error: "sign_in" }), { status: 401, headers: { "content-type": "application/json" } });
   return new Response(page(false), { status: 401, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
 };
