@@ -262,8 +262,8 @@ function RepHome({ name, results, declared, onOpen, onGo, progress }: { name: st
   if (phone) {
     const t = h.phone, R = t.rings;
     const next = pack.scenarios.find((_, i) => !p.done[i]?.signed) ?? pack.scenarios[0];
-    const doors = progress.plays.filter((x) => x.level >= 3).length;
-    const rings: [string, number, number, View][] = [[R.declared, declared ? 1 : 0, 1, "rules"], [R.drill, p.drill?.signed ? 1 : 0, 1, "rules"], [R.plays, doors, progress.plays.length, "plays"], [R.prep, progress.areas, pack.areas.cases.length, "prep"]];
+    // The same count as the Role plays row below, so the two never disagree.
+    const rings: [string, number, number, View][] = [[R.declared, declared ? 1 : 0, 1, "rules"], [R.drill, p.drill?.signed ? 1 : 0, 1, "rules"], [R.plays, signedPlays, pack.scenarios.length, "plays"], [R.prep, progress.areas, pack.areas.cases.length, "prep"]];
     return (
       <div className="rr-ph" id="progress">
         <header className="rr-ph-hi">
@@ -612,7 +612,7 @@ function AskManual() {
     <section className="rr-card" id="ask">
       <h2>Ask the field week manual</h2>
       <form className="rr-ask" onSubmit={(e) => { e.preventDefault(); setAsked(q); }}>
-        <input id="askq" value={q} onChange={(e) => setQ(e.target.value)} placeholder="What did the homeowner say?" autoComplete="off" />
+        <input id="askq" value={q} onChange={(e) => setQ(e.target.value)} placeholder="What did they say?" autoComplete="off" />
         <button className="rr-btn small" type="submit" disabled={!q.trim()}>Ask</button>
       </form>
       <div className="rr-chips">

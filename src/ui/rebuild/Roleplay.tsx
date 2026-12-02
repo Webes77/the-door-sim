@@ -22,7 +22,7 @@ export function Top({ onBack, label }: { onBack: () => void; label: string }) {
   return (
     <header className="rr-top">
       <div className="rr-wrap">
-        <button onClick={onBack} aria-label="Back to the dashboard">Dashboard</button>
+        <button onClick={onBack} aria-label="Back to the dashboard">Back</button>
         <span>{label}</span>
       </div>
     </header>
@@ -332,7 +332,7 @@ export function Door({ rp, name, level, edits, state, setState, onDone, onQuit }
             )}
             <p className="rr-who">{rp.leadupLabels.title} · {beat + 1} of {rp.leadup.length} · {rp.leadup[beat].stage}</p>
             {way === null ? (
-              <div className="rr-opts" id="ways">
+              <div className="rr-opts" id="ways" key={beat}>
                 <p className="rr-label">{ways.some((v) => v.fit === false) ? rp.leadupLabels.fit : rp.leadupLabels.ways}</p>
                 {ways.map((v, i) => <button key={v.you} disabled={miss.includes(v)} onClick={() => { unlock(); if (v.fit === false) setMiss([...miss, v]); else setWay(i); }}>{clean(v.you.replace("{name}", name))}<i>{v.cite}</i></button>)}
                 {miss.map((v) => <p key={v.you} className="rr-nudge" id="misfit"><b>{rp.leadupLabels.misfit}</b> {clean(v.whyNot ?? "")} <i>{v.whyNotSrc}</i></p>)}

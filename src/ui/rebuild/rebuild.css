@@ -625,7 +625,7 @@ html:has(.rr), body:has(.rr) { background: #FAF9F6; margin: 0; }
 .rr-ladder li.me .lb-eng span, .rr-ladder li.me .lb-sm span { color: var(--muted); }
 .rr-ladder .lb-bar { position: relative; height: 34px; background: #33455A; }
 .rr-ladder li.me .lb-bar { background: var(--tint); }
-.rr-ladder .lb-bar i { position: absolute; inset: 0 auto 0 0; background: var(--teal); border-radius: 0 4px 4px 0; }
+.rr-ladder .lb-bar i { position: absolute; inset: 0 auto 0 0; background: var(--teal); }
 .rr-ladder li:first-child .lb-bar i { background: var(--gold); }
 .rr-ladder .lb-bar em { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-style: normal; font-weight: 800; font-size: 15px; color: var(--navy-deep); }
 .rr-ladder .lb-sm b { display: block; font-size: 20px; font-weight: 800; }
@@ -936,7 +936,7 @@ html:has(.rr), body:has(.rr) { background: #FAF9F6; margin: 0; }
   .rr-bar .rr-mesheet button { min-height: 44px; background: #FFFFFF; color: var(--navy); border: 1px solid var(--line); font-size: 15px; font-weight: 700; padding: 0 10px; }
   .rr-bar .rr-mesheet > div button { border: 0; white-space: nowrap; font-size: 14px; }
   .rr-bar .rr-mesheet > div button.on { background: var(--navy); color: #FFFFFF; }
-  .rr { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
+  .rr:has(> .rr-tabbar) { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
   .rr-tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: #FFFFFF; border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
   .rr-tabbar button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 62px; padding: 6px 2px 4px; background: transparent; border: 0; border-top: 3px solid transparent; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
   .rr-tabbar button.on { color: var(--teal-deep); border-top-color: var(--teal); }
@@ -1046,7 +1046,7 @@ html:has(.rr), body:has(.rr) { background: #FAF9F6; margin: 0; }
   .rr-fold i { font-style: normal; font-size: 14px; font-weight: 700; color: var(--muted); }
   .rr-fold + .rr-lib { margin-top: -18px; border-top: 0; }
   .rr-lib article { grid-template-columns: 44px 1fr; padding: 12px 14px; min-height: 52px; align-items: center; }
-  .rr-lib article p { display: none; }
+  .rr-lib article p { font-size: 14px; }
   .rr-lib article h3 { font-size: 16px; }
   .rr-body:has(.rr-fold) { gap: 10px; }
 
@@ -1078,4 +1078,20 @@ html:has(.rr), body:has(.rr) { background: #FAF9F6; margin: 0; }
   .rr-enter { gap: 10px; }
   .rr-hero-panel .rr-link { align-self: center; margin-top: 14px; min-height: 40px; font-size: 15px; border-bottom-width: 1px; color: #C9D2DA; }
   .rr-hero-panel .rr-draft { align-self: center; margin-top: 6px; background: transparent; border: 0; padding: 0; font-size: 12px; color: #8A97A5; }
+}
+
+/* ---------- Fixes from the second cold review ---------- */
+@media (max-width: 639px) {
+  /* The door: the picture keeps one height and the panel keeps one height, so nothing jumps between taps. */
+  .rr-door .rr-sheet { height: 62dvh; max-height: none; overflow-y: auto; }
+  .rr-door #arrive .rr-brieftext { display: none; }
+  .rr-door #arrive .rr-lead-foot { position: sticky; bottom: -16px; z-index: 3; background: var(--navy); padding: 10px 0 14px; margin-top: 0; }
+  .rr-door #arrive .rr-lead-foot #knock { flex: 1; min-height: 54px; white-space: nowrap; padding-left: 12px; padding-right: 12px; }
+  .rr-briefpage .rr-band { min-height: calc(100dvh - 56px); }
+  .rr-briefpage .rr-band:has(+ .rr-body) { min-height: 0; }
+  /* Headings stack, so a note never squeezes its title into a column. */
+  .rr-h { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .rr-areas { grid-auto-columns: 44%; }
+  #ask .rr-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -18px; padding-right: 18px; }
+  #ask .rr-chips button { flex: none; white-space: nowrap; }
 }
