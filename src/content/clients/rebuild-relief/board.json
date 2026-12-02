@@ -184,5 +184,23 @@
     "record": "Record",
     "away": "{n} away",
     "held": "You hold this"
+  },
+  "dash": {
+    "stats": [
+      {
+        "k": "Engagements signed",
+        "sub": "This month",
+        "trend": "2 up on last week",
+        "from": "eng"
+      },
+      {
+        "k": "Commission",
+        "sub": "This month",
+        "trend": "$2,600 up on last week",
+        "from": "comm"
+      }
+    ],
+    "note": "Sample figures.",
+    "cta": "See the leaderboard"
   }
 }

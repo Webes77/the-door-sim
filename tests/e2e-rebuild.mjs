@@ -69,6 +69,8 @@ async function run(w, h, scen, lines, want, shots, guided = false) {
   await shot("content"); await wide("content");
   await page.getByRole("radio", { name: "Rep view" }).click();
   await page.getByRole("button", { name: "Dashboard", exact: true }).first().click();
+  if ((await page.locator("#areas button").count()) !== 6) fail("the dashboard does not show six training areas");
+  await page.locator('[data-area="plays"]').click();
   await page.locator(`[data-scen="${scen}"]`).click();
   await shot("brief");
   if (!guided) await page.getByRole("radio", { name: /Level 2/ }).click();
@@ -124,7 +126,7 @@ async function run(w, h, scen, lines, want, shots, guided = false) {
     await page.locator(".rr-signed").waitFor({ timeout: 5000 });
     await shot("rules"); await wide("compliance");
     await page.goBack();
-    await page.locator("#rules").waitFor({ timeout: 5000 });
+    await page.locator('[data-area="rules"]').waitFor({ timeout: 5000 });
   }
   await shot("home-after");
   await page.getByRole("radio", { name: "Owner view" }).click();

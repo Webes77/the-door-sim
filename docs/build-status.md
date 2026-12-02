@@ -244,6 +244,14 @@ Updated at the end of every session.
     - 80 tests and six headless runs pass.
     - `git push` was refused by the session's safety check on 2 December (flagged as possible sensitive content). Commits from 45985f2 on are local only until James approves the push.
 
+38. 2 December 2026, James said "Today you're in Gatton" made the training read as a real roster, that the dashboard had become too heavy, and that reps respond to circular progress charts (he sent a reference dashboard). Done on `claude/rebuild-day-one` and redeployed:
+    - Every briefing is framed as a practice case study. Each recording now opens with the words "Training case study", and the screens say "Case study" with numbered steps.
+    - The dashboard is a dashboard again: a welcome, three status chips, a "Your progress" panel and six training areas with pictures. The case study and the doors moved off it.
+    - Progress panel: four rings (role plays, area prep, compliance, field week) that fill as the rep signs things off, a bar chart of doors practised this week, and two figures with a trend (engagements signed, commission). The week and the figures are samples and say so.
+    - New page, "Role plays": the three doors, each tagged as a case study with its town and storm age, and four numbered steps.
+    - 80 tests and six headless runs pass.
+    - Still not pushed: `git push` is refused by the session's safety check. Commits from 45985f2 on are local only until James approves.
+
 ## Known issues
 
 Rebuild Relief concept:

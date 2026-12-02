@@ -769,3 +769,69 @@ html:has(.rr), body:has(.rr) { background: #FAF9F6; margin: 0; }
 @media (min-width: 1000px) { .rr-fw { grid-template-columns: 340px 1fr; } }
 .rr-fw .rr-track { margin: 0; }
 .rr-fw .rr-prog, .rr-fw .rr-prog b, .rr-fw .rr-prog dd { color: #FFFFFF; }
+
+/* Case studies are practice: say so, and number the steps */
+.rr-practice { font-size: 16px; max-width: 52ch; border-left: 4px solid var(--teal); padding-left: 12px; }
+.rr-how { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; background: #FFFFFF; border: 1px solid var(--line); border-left: 5px solid var(--teal); padding: 14px 18px; margin-bottom: 18px; }
+.rr-how > b { font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); }
+.rr-run.dark li { color: var(--ink); }
+.rr-run.dark li b { background: var(--navy); color: #FFFFFF; }
+
+/* ---------- The dashboard: a welcome, where you are up to, and the training areas ---------- */
+.rr-home > .rr-wrap { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 22px 40px; }
+.rr-home h1 { margin-top: 8px; }
+.rr-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.rr-chips > div { background: var(--navy-deep); border-top: 4px solid var(--teal); padding: 12px 18px; min-width: 128px; }
+.rr-chips dt { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #A9B6C2; }
+.rr-chips dd { margin: 4px 0 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: #FFFFFF; }
+.rr-areagrid { display: grid; gap: 16px; grid-template-columns: 1fr; margin-bottom: 26px; }
+@media (min-width: 640px) { .rr-areagrid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1000px) { .rr-areagrid { grid-template-columns: repeat(3, 1fr); } }
+.rr-areagrid button { display: flex; flex-direction: column; padding: 0; text-align: left; background: #FFFFFF; border: 1px solid var(--line); color: var(--ink); font: inherit; overflow: hidden; }
+.rr-areagrid button:hover { border-color: var(--navy); }
+.rr-areagrid button:hover img { transform: scale(1.04); }
+.rr-areagrid-art { display: block; height: 170px; overflow: hidden; background: var(--navy-deep); border-bottom: 5px solid var(--teal); }
+.rr-areagrid-art img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+.rr-areagrid-body { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px 20px; flex: 1; }
+.rr-areagrid-body b { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: var(--navy); }
+.rr-areagrid-body > span { font-size: 15px; line-height: 1.45; color: var(--muted); }
+.rr-areagrid-body i { font-style: normal; margin-top: auto; padding-top: 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; color: var(--teal-deep); }
+.rr-body > .rr-pass { margin: 0 0 20px; }
+.rr-home > .rr-wrap > div:first-child { flex: 1 1 420px; }
+
+/* ---------- Dashboard progress: rings, a week of bars, and two figures ---------- */
+.rr-home { background: var(--navy-deep); color: #FFFFFF; padding: 34px 0 34px; border-bottom: 5px solid var(--teal); --gold: #F2B544; }
+.rr-home > .rr-wrap { display: block; }
+.rr-home-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 40px; margin-bottom: 24px; }
+.rr-home h1 { color: #FFFFFF; font-size: clamp(34px, 4.6vw, 56px); letter-spacing: -0.03em; line-height: 1.02; }
+.rr-home h1 em { font-style: normal; color: var(--teal); }
+.rr-home .rr-chips > div { background: var(--navy); }
+.rr-prow { display: grid; gap: 12px; grid-template-columns: 1fr 1fr; }
+@media (min-width: 1000px) { .rr-prow { grid-template-columns: repeat(4, 1fr); } }
+.rr-pcard { display: flex; flex-direction: column; align-items: center; gap: 14px; background: var(--navy); border: 0; padding: 22px 16px 20px; color: #FFFFFF; font: inherit; text-align: center; }
+.rr-pcard:hover { outline: 2px solid var(--teal); outline-offset: -2px; }
+.rr-pcard > span { display: flex; flex-direction: column; gap: 3px; }
+.rr-pcard > span b { font-size: 18px; font-weight: 800; }
+.rr-pcard > span i { font-style: normal; font-size: 13px; color: #A9B6C2; }
+.rr-pcard .rr-ring-in b { font-size: 30px; }
+.rr-prow2 { display: grid; gap: 12px; grid-template-columns: 1fr; margin-top: 12px; }
+@media (min-width: 1000px) { .rr-prow2 { grid-template-columns: 1.6fr 1fr; } }
+.rr-weekchart, .rr-ptiles { background: var(--navy); padding: 20px 22px; }
+.rr-pc-h { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px; margin-bottom: 14px; }
+.rr-pc-h b { font-size: 17px; font-weight: 800; }
+.rr-pc-h span { font-size: 12px; color: #A9B6C2; }
+.rr-wkbars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; height: 170px; align-items: end; }
+.rr-wkbars > div { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%; }
+.rr-wkbars em { font-style: normal; font-size: 13px; font-weight: 700; color: #C9D2DA; }
+.rr-wkbars i { display: block; width: 100%; max-width: 46px; background: #4D6E86; border-radius: 4px 4px 0 0; }
+.rr-wkbars span { font-size: 12px; font-weight: 600; color: #A9B6C2; }
+.rr-wkbars .today i { background: var(--teal); }
+.rr-wkbars .today span, .rr-wkbars .today em { color: #FFFFFF; }
+.rr-ptiles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; align-content: start; }
+.rr-ptiles > div { display: flex; flex-direction: column; gap: 6px; }
+.rr-ptiles p { font-size: 14px; font-weight: 700; display: flex; flex-direction: column; }
+.rr-ptiles p span { font-size: 12px; font-weight: 500; color: #A9B6C2; }
+.rr-ptiles > div > b { font-size: clamp(30px, 3.4vw, 44px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+.rr-ptiles > div > i { font-style: normal; align-self: flex-start; background: var(--teal); color: var(--navy-deep); font-size: 12px; font-weight: 800; padding: 3px 8px; }
+.rr-ptiles .rr-link { grid-column: 1 / -1; }
+.rr-ptiles small { grid-column: 1 / -1; font-size: 12px; color: #A9B6C2; }

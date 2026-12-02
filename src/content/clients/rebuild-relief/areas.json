@@ -1,8 +1,8 @@
 {
   "review": "pending",
   "title": "Read the street",
-  "kicker": "Advanced · Area prep",
-  "lead": "Every area is different, and the opener comes from the intel. When was the storm? Has the street been worked? Is there a job of ours nearby? Listen to each case study, then pick every opener that fits it.",
+  "kicker": "Advanced training · Area prep",
+  "lead": "Every area is different, and the opener comes from the intel. These are practice case studies. Each one sets a scene: when the storm was, who has been through, and what is true nearby.",
   "how": "Each area has more than one opener that fits and more than one that does not. Tap a line to see why.",
   "pick": "Which openers fit this area?",
   "fits": "Fits",
@@ -15,7 +15,7 @@
   "nav": "Area prep",
   "card": {
     "title": "Area prep: read the street",
-    "p": "Seven case studies, read out, from a storm two weeks old to a street worked for six months. Pick the opener the intel calls for.",
+    "p": "Seven practice case studies, read out, from a storm two weeks old to a street worked for six months. Pick the opener the intel calls for.",
     "cta": "Open area prep"
   },
   "note": "These are examples for practice, not real intel. The lines are the manual's, Rhys's and James's own.",
@@ -68,7 +68,7 @@
         }
       ],
       "place": "Laidley",
-      "brief": "Today you're in Laidley. The hail came through two weeks ago, so it's fresh in everyone's mind and people will talk about it. Metal roofs on most of these streets. Nobody has knocked here yet, so there's no wall to get past and no reason to mention other companies. We have no inspection nearby today, so don't say we do. Expect people to tell you the roof looks fine from the ground. Open by asking if they were home when the storm hit, and let them talk. Your job today is one lead, one inspection, one engagement.",
+      "brief": "Training case study. Today you're in Laidley. The hail came through two weeks ago, so it's fresh in everyone's mind and people will talk about it. Metal roofs on most of these streets. Nobody has knocked here yet, so there's no wall to get past and no reason to mention other companies. We have no inspection nearby today, so don't say we do. Expect people to tell you the roof looks fine from the ground. Open by asking if they were home when the storm hit, and let them talk. Your job today is one lead, one inspection, one engagement.",
       "audio": "voice/rebuild/brief/new-fresh.mp3",
       "art": "art/rebuild/areas/new-fresh.jpg"
     },
@@ -120,7 +120,7 @@
         }
       ],
       "place": "Plainland",
-      "brief": "Today you're in Plainland. The storm was two weeks ago, so it's fresh. One other company started here yesterday, so you won't be the first knock at every door, but it hasn't been worked hard. This morning our inspector finished a roof around the corner and found hail damage. That's true, so use it: the neighbours will want to know. Expect questions about what was found. Don't name the house or the owner. Open with what's true, or ask if they were home for the storm. Your job today is one lead, one inspection, one engagement.",
+      "brief": "Training case study. Today you're in Plainland. The storm was two weeks ago, so it's fresh. One other company started here yesterday, so you won't be the first knock at every door, but it hasn't been worked hard. This morning our inspector finished a roof around the corner and found hail damage. That's true, so use it: the neighbours will want to know. Expect questions about what was found. Don't name the house or the owner. Open with what's true, or ask if they were home for the storm. Your job today is one lead, one inspection, one engagement.",
       "audio": "voice/rebuild/brief/new-near.mp3",
       "art": "art/rebuild/areas/new-near.jpg"
     },
@@ -172,7 +172,7 @@
         }
       ],
       "place": "Gatton",
-      "brief": "Today you're in Gatton. The hail came through six months ago, so nobody is talking about it any more and most people think their roof is fine. Metal roofs right through these streets. It has been heavily worked: three companies have been down this street in the last fortnight. Expect a wall before you finish your first sentence, and expect to hear, we've already had it checked. That's predictable, so it's preventable. Name it before they do, keep it quick, and ask whether anyone independent and professionally trained has been up there. Your job today is one lead, one inspection, one engagement.",
+      "brief": "Training case study. Today you're in Gatton. The hail came through six months ago, so nobody is talking about it any more and most people think their roof is fine. Metal roofs right through these streets. It has been heavily worked: three companies have been down this street in the last fortnight. Expect a wall before you finish your first sentence, and expect to hear, we've already had it checked. That's predictable, so it's preventable. Name it before they do, keep it quick, and ask whether anyone independent and professionally trained has been up there. Your job today is one lead, one inspection, one engagement.",
       "audio": "voice/rebuild/brief/old-worked.mp3",
       "art": "art/rebuild/areas/old-worked.jpg"
     },
@@ -228,7 +228,7 @@
         }
       ],
       "place": "Gatton",
-      "brief": "You're still in Gatton, six months after the storm, on a street that's been worked hard. The homeowner opens the door and says straight away: we've already had it checked, no damage. They've said it out loud now, so they'll defend it. Don't argue and don't correct them. Most checks out here were a quick look, not someone on the roof with a checklist. Your job is to open a second door: agree with them first, then ask how thorough the check was.",
+      "brief": "Training case study. You're still in Gatton, six months after the storm, on a street that's been worked hard. The homeowner opens the door and says straight away: we've already had it checked, no damage. They've said it out loud now, so they'll defend it. Don't argue and don't correct them. Most checks out here were a quick look, not someone on the roof with a checklist. Your job is to open a second door: agree with them first, then ask how thorough the check was.",
       "audio": "voice/rebuild/brief/old-checked.mp3",
       "art": "art/rebuild/areas/old-checked.jpg"
     },
@@ -280,7 +280,7 @@
         }
       ],
       "place": "Helidon",
-      "brief": "Today you're in Helidon. The storm was seven months ago, so people have stopped thinking about it. It's out of the way and nobody has worked it, so they haven't heard the pitch and there's no wall. Don't talk about other companies, because there haven't been any. Expect to hear, it was ages ago, we're fine. Don't ask if they were home for the storm. They won't remember it well. Ask whether anyone independent and professionally trained has checked the roof. Your job today is one lead, one inspection, one engagement.",
+      "brief": "Training case study. Today you're in Helidon. The storm was seven months ago, so people have stopped thinking about it. It's out of the way and nobody has worked it, so they haven't heard the pitch and there's no wall. Don't talk about other companies, because there haven't been any. Expect to hear, it was ages ago, we're fine. Don't ask if they were home for the storm. They won't remember it well. Ask whether anyone independent and professionally trained has checked the roof. Your job today is one lead, one inspection, one engagement.",
       "audio": "voice/rebuild/brief/old-quiet.mp3",
       "art": "art/rebuild/areas/old-quiet.jpg"
     },
@@ -332,7 +332,7 @@
         }
       ],
       "place": "Withcott",
-      "brief": "Today you're in Withcott. The storm was four months ago and most of this street has already been assessed. Our crew finishes this area this week, and yesterday a roof was finished just up the street. Both of those are true, so you can say them. Expect people who've watched the work going on and wondered about their own roof. Tell them why you're here: you're checking the last few homes before the crew moves on. Your job today is one lead, one inspection, one engagement.",
+      "brief": "Training case study. Today you're in Withcott. The storm was four months ago and most of this street has already been assessed. Our crew finishes this area this week, and yesterday a roof was finished just up the street. Both of those are true, so you can say them. Expect people who've watched the work going on and wondered about their own roof. Tell them why you're here: you're checking the last few homes before the crew moves on. Your job today is one lead, one inspection, one engagement.",
       "audio": "voice/rebuild/brief/wrapping.mp3",
       "art": "art/rebuild/areas/wrapping.jpg"
     },
@@ -340,7 +340,7 @@
       "id": "social",
       "name": "Fresh storm, crowded, and a post going round",
       "place": "An hour inland",
-      "brief": "Today you're an hour inland. The storm is a week old and the hail was big, so every company knows about it. You'll be the fourth or fifth through, and there's a post on the local community page warning about door knockers. Expect to have it shown to you. Don't panic, and don't message the team about it. Name it at the door with a light touch, keep going, and count how many doors actually raise it. After a couple of hours, give your team leader the count. Your job today is one lead, one inspection, one engagement.",
+      "brief": "Training case study. Today you're an hour inland. The storm is a week old and the hail was big, so every company knows about it. You'll be the fourth or fifth through, and there's a post on the local community page warning about door knockers. Expect to have it shown to you. Don't panic, and don't message the team about it. Name it at the door with a light touch, keep going, and count how many doors actually raise it. After a couple of hours, give your team leader the count. Your job today is one lead, one inspection, one engagement.",
       "audio": "voice/rebuild/brief/social.mp3",
       "intel": [
         {
@@ -484,18 +484,20 @@
     ]
   },
   "today": {
-    "kicker": "Today",
-    "headline": "Today you're in",
+    "kicker": "Training",
+    "headline": "Case study:",
     "door": "genuine-no",
     "art": "art/rebuild/areas/old-worked.jpg",
-    "label": "Today's briefing",
+    "label": "Case study briefing",
     "steps": [
-      "Hear the briefing",
+      "Listen to the case study",
+      "Read the street intel",
       "Practise the door",
-      "Go and knock"
+      "Get signed off"
     ],
-    "cta": "Practise today's door",
-    "more": "All seven areas"
+    "cta": "Practise this door",
+    "more": "All seven case studies",
+    "note": "This is a practice scenario, not today's territory. Each case study gives you an area, its street intel and a door to practise."
   },
   "tiles": {
     "title": "Everything in the hub",
@@ -532,6 +534,118 @@
       }
     ]
   },
-  "choose": "Seven areas. Each one opens with a spoken briefing.",
-  "listen": "Listen first"
+  "choose": "Seven case studies. Each one opens with a spoken briefing.",
+  "listen": "Listen first",
+  "stepsTitle": "How it works",
+  "steps": [
+    "Pick a case study",
+    "Listen to the briefing",
+    "Read the street intel",
+    "Pick every opener that fits"
+  ],
+  "home": {
+    "kicker": "Rebuild Relief Training Hub",
+    "title": "Training areas",
+    "lead": "Pick where you want to work.",
+    "chips": {
+      "level": "Your level",
+      "pass": "Field pass",
+      "board": "On the board"
+    },
+    "areas": [
+      {
+        "to": "plays",
+        "t": "Role plays",
+        "p": "Practise a door out loud. The homeowner answers back.",
+        "art": "art/rebuild/homeowner1/open.jpg",
+        "pos": "50% 12%"
+      },
+      {
+        "to": "prep",
+        "t": "Area prep",
+        "p": "Case studies for every kind of area. Hear the briefing, pick the opener.",
+        "art": "art/rebuild/areas/old-worked.jpg",
+        "pos": "50% 50%"
+      },
+      {
+        "to": "rules",
+        "t": "Onboarding compliance",
+        "p": "The ten rules, your declaration and a spoken check.",
+        "art": "art/rebuild/line.jpg",
+        "pos": "50% 40%"
+      },
+      {
+        "to": "modules",
+        "t": "Field week",
+        "p": "The first week, day by day, with what is signed off.",
+        "art": "art/rebuild/areas/new-near.jpg",
+        "pos": "50% 40%"
+      },
+      {
+        "to": "manual",
+        "t": "Field Manual",
+        "p": "Every section, linked from the training.",
+        "art": "art/rebuild/roof.jpg",
+        "pos": "50% 40%"
+      },
+      {
+        "to": "board",
+        "t": "Leaderboard",
+        "p": "Engagements signed, commission and records.",
+        "art": "art/rebuild/areas/wrapping.jpg",
+        "pos": "50% 30%"
+      }
+    ],
+    "progress": "Your progress",
+    "rings": {
+      "plays": "Role plays",
+      "prep": "Area prep",
+      "rules": "Compliance",
+      "week": "Field week",
+      "of": "of"
+    },
+    "week": {
+      "title": "Doors practised this week",
+      "note": "Sample week. Today counts this session.",
+      "today": "Today",
+      "days": [
+        {
+          "d": "Mon",
+          "n": 4
+        },
+        {
+          "d": "Tue",
+          "n": 6
+        },
+        {
+          "d": "Wed",
+          "n": 3
+        },
+        {
+          "d": "Thu",
+          "n": 7
+        },
+        {
+          "d": "Fri",
+          "n": 5
+        },
+        {
+          "d": "Sat",
+          "n": 2
+        }
+      ]
+    }
+  },
+  "plays": {
+    "nav": "Role plays",
+    "kicker": "Training · Role plays",
+    "title": "Practise a door",
+    "lead": "Each door is a practice case study: a town, a storm and a homeowner who answers back. You hear the briefing first, then you knock.",
+    "steps": [
+      "Pick a door",
+      "Listen to the case study",
+      "Practise the conversation",
+      "Get signed off"
+    ]
+  }
 }

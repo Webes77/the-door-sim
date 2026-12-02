@@ -971,7 +971,7 @@
             "v": "We completed an inspection around the corner this morning and found hail damage."
           }
         ],
-        "brief": "Today you're in Hatton Vale. The hail came through two weeks ago, so it's fresh in everyone's mind. Metal roofs on this street. Nobody has knocked here yet, so there's no wall and no reason to mention other companies. This morning our inspector finished a roof around the corner and found hail damage, so you can say so, without naming the house. Expect her to tell you the roof looks fine from the driveway. Open with what's true, ask if she was home for the storm, and let her talk. Your job at this door is to book the inspection.",
+        "brief": "Training case study. Today you're in Hatton Vale. The hail came through two weeks ago, so it's fresh in everyone's mind. Metal roofs on this street. Nobody has knocked here yet, so there's no wall and no reason to mention other companies. This morning our inspector finished a roof around the corner and found hail damage, so you can say so, without naming the house. Expect her to tell you the roof looks fine from the driveway. Open with what's true, ask if she was home for the storm, and let her talk. Your job at this door is to book the inspection.",
         "audio": "voice/rebuild/brief/door-first-no.mp3",
         "place": "Hatton Vale"
       }
@@ -1439,7 +1439,7 @@
             "v": "No inspection of ours near here today."
           }
         ],
-        "brief": "Today you're in Gatton. The hail came through six months ago, so nobody is talking about it and most people think their roof is fine. This street has been heavily worked: three companies in the last fortnight. Expect a wall before you finish your first sentence. That's predictable, so it's preventable: name it before he does and keep it quick. Don't ask if he was home for the storm. It's too long ago. Ask whether anyone independent and professionally trained has checked the roof. And know when a no is a real no: thank him, and leave on good terms.",
+        "brief": "Training case study. Today you're in Gatton. The hail came through six months ago, so nobody is talking about it and most people think their roof is fine. This street has been heavily worked: three companies in the last fortnight. Expect a wall before you finish your first sentence. That's predictable, so it's preventable: name it before he does and keep it quick. Don't ask if he was home for the storm. It's too long ago. Ask whether anyone independent and professionally trained has checked the roof. And know when a no is a real no: thank him, and leave on good terms.",
         "audio": "voice/rebuild/brief/door-genuine-no.mp3",
         "place": "Gatton"
       }
@@ -1849,7 +1849,7 @@
     "hear": "Hear the briefing",
     "case": "Case study",
     "knock": "Knock on the door",
-    "arrive": "Before you knock"
+    "arrive": "Case study · Before you knock"
   },
   "levels": {
     "review": "pending",

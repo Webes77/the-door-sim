@@ -39,7 +39,7 @@ export function FieldPass({ p, compact = false }: { p: Progress; compact?: boole
 const money = (n: number) => `$${n.toLocaleString("en-AU")}`;
 
 /** A progress ring: one number against one target. The ring fills on arrival; the number is always written out. */
-function Ring({ value, of, size = 160, stroke = 14, tone = "teal", children }: { value: number; of: number; size?: number; stroke?: number; tone?: "teal" | "gold" | "white"; children: React.ReactNode }) {
+export function Ring({ value, of, size = 160, stroke = 14, tone = "teal", children }: { value: number; of: number; size?: number; stroke?: number; tone?: "teal" | "gold" | "white"; children: React.ReactNode }) {
   const [go, setGo] = useState(false);
   useEffect(() => { const t = window.setTimeout(() => setGo(true), 120); return () => window.clearTimeout(t); }, []);
   const r = (size - stroke) / 2, c = 2 * Math.PI * r, f = Math.max(0, Math.min(1, of ? value / of : 0));

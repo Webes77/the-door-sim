@@ -34,6 +34,7 @@ export function Prep({ name, onDone }: { name: string; onDone: (right: number) =
         </div>
       </section>
       <div className="rr-wrap rr-body" id="prep">
+        <div className="rr-how"><b>{a.stepsTitle}</b><ol className="rr-run dark">{a.steps.map((st, i) => <li key={st}><b>{i + 1}</b>{st}</li>)}</ol></div>
         <p className="rr-ev rr-choose">{a.choose}</p>
         <ol className="rr-areas">
           {a.cases.map((k, i) => (
