@@ -1,0 +1,71 @@
+{
+  "id": "rebuild-relief",
+  "name": "Rebuild Relief",
+  "programme": "Training Hub",
+  "title": "Field week",
+  "source": "Rebuild Ready field week manual",
+  "draftLabel": "Concept mockup. Draft content.",
+  "footer": "Concept mockup for Rebuild Relief. Draft content, not yet reviewed. Every homeowner is fictional.",
+  "review": "pending",
+  "landing": "Onboarding, the field week, area prep, the Field Manual and the leaderboard, all in one place. Reps practise out loud on a homeowner who answers back, and nobody goes into the field until they pass.",
+  "points": [
+    {
+      "h": "Say it out loud",
+      "p": "The rep speaks. The homeowner answers and reacts, in your words and your pitch."
+    },
+    {
+      "h": "Know the street first",
+      "p": "A spoken briefing for every area: when the storm was, who has been through, and what is true nearby."
+    },
+    {
+      "h": "Earn the field",
+      "p": "Three levels and a field pass. The leaderboard runs on engagements signed and commission."
+    }
+  ],
+  "headline": [
+    "Rebuild Relief",
+    "Training Hub"
+  ],
+  "loginNote": "Mockup: any name works. There is no password.",
+  "loginArt": "Our inspector chalks every dent so nothing is missed, photographs it, and writes a report covering every fixture on the roof.",
+  "loginArtSource": "3.1",
+  "inside": {
+    "title": "What is inside",
+    "items": [
+      {
+        "h": "Spoken role plays",
+        "p": "A homeowner who answers back and objects. Three are built.",
+        "art": "art/rebuild/homeowner2/sceptical.jpg"
+      },
+      {
+        "h": "Area prep",
+        "p": "Seven case studies read out, then pick the opener the intel calls for.",
+        "art": "art/rebuild/areas/old-worked.jpg"
+      },
+      {
+        "h": "Onboarding compliance",
+        "p": "Ten rules, a signed declaration and a spoken check.",
+        "art": "art/rebuild/line.jpg"
+      },
+      {
+        "h": "Leaderboard and the owner's view",
+        "p": "Engagements signed, commission and records. Who is ready for the field.",
+        "art": "art/rebuild/areas/wrapping.jpg"
+      }
+    ]
+  },
+  "demoRep": "Sam",
+  "content": {
+    "title": "Update the training",
+    "lead": "When a script line changes, change it here once. The new wording shows in the teaching, the help and the sign-off straight away.",
+    "note": "In this mockup a change lasts until you log out, and the answer buttons in the role play keep the original line. In the full build the change is saved and the role play uses the new line.",
+    "saved": "Updated today by",
+    "field": "What the rep should say"
+  },
+  "enter": {
+    "rep": "See it as a rep",
+    "owner": "See it as the owner",
+    "name": "Log in with your own name"
+  },
+  "landingShort": "Your reps practise the door out loud. Nobody goes into the field until they pass."
+}

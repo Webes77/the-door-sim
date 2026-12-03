@@ -1,0 +1,2091 @@
+{
+  "day": 4,
+  "module": "4.1",
+  "title": "Handling the First Objection",
+  "review": "pending",
+  "pull": "Most first objections are a reflex, not a decision. Acknowledge it, ask a question, and keep the conversation open.",
+  "maxTurns": 4,
+  "steps": [
+    {
+      "n": 1,
+      "name": "Acknowledge",
+      "text": "Show you have heard it. 'I hear what you're saying.' or 'Fair enough.' Without this, rapport breaks.",
+      "id": "ack"
+    },
+    {
+      "n": 2,
+      "name": "Ask a question",
+      "text": "Do you mind if I ask you a question? Setting time aside, does what we do make sense to you?",
+      "id": "question"
+    },
+    {
+      "n": 3,
+      "name": "Feel, felt, found",
+      "text": "A lot of homeowners on this street felt the same way. What they found was…",
+      "id": "fff"
+    },
+    {
+      "n": 4,
+      "name": "Ask again, differently",
+      "text": "Use a different close from your first request.",
+      "id": "reclose"
+    }
+  ],
+  "actions": [
+    {
+      "id": "ack",
+      "label": "Acknowledged",
+      "keywords": [
+        "i hear what youre saying",
+        "i hear you",
+        "fair enough",
+        "completely fair",
+        "fair question",
+        "of course",
+        "thats fair",
+        "no worries",
+        "great question",
+        "i understand",
+        "i get that",
+        "i get it",
+        "understandable",
+        "thats understandable",
+        "understood",
+        "no problem",
+        "no dramas",
+        "no stress",
+        "all good",
+        "thats okay",
+        "thats ok",
+        "thats alright",
+        "good question",
+        "i appreciate that",
+        "appreciate that",
+        "totally",
+        "absolutely",
+        "hear you",
+        "right to ask",
+        "completely understand",
+        "totally understand",
+        "understand that"
+      ],
+      "review": "pending",
+      "gloss": "Shows the homeowner they were heard before responding, in any friendly words"
+    },
+    {
+      "id": "question",
+      "label": "Asked whether it makes sense",
+      "keywords": [
+        "does what we do make sense",
+        "make sense to you",
+        "makes sense to you",
+        "does that make sense",
+        "does it make sense",
+        "make sense",
+        "sound reasonable",
+        "sound fair",
+        "mind if i ask",
+        "can i ask you",
+        "like the idea",
+        "see the value",
+        "actually make sense",
+        "makes sense"
+      ],
+      "review": "pending",
+      "gloss": "Asks whether the service makes sense to the homeowner, setting the stated reason aside"
+    },
+    {
+      "id": "fff",
+      "label": "Feel, felt, found",
+      "keywords": [
+        "felt the same",
+        "what they found",
+        "a few people on this street",
+        "lot of homeowners on this street",
+        "homeowners on this street",
+        "felt that way",
+        "others felt",
+        "other homeowners",
+        "neighbours felt",
+        "people on this street",
+        "lot of people",
+        "they found",
+        "found that",
+        "said the same",
+        "same thing"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "close_no",
+      "label": "No-oriented close",
+      "keywords": [
+        "would you be against",
+        "be against",
+        "would it be unreasonable",
+        "be unreasonable",
+        "would you be opposed",
+        "opposed to",
+        "any reason not to",
+        "would it hurt",
+        "terrible idea",
+        "ridiculous to think",
+        "is it ridiculous",
+        "one more check",
+        "rule it out",
+        "whats the worst that could happen",
+        "expert eyes",
+        "qualified eye"
+      ],
+      "review": "pending",
+      "gloss": "Asks for the booking with a question the homeowner agrees to by saying no"
+    },
+    {
+      "id": "close_alt",
+      "label": "Alternative close",
+      "keywords": [
+        "this afternoon or tomorrow",
+        "afternoon or tomorrow morning",
+        "mornings or afternoons",
+        "morning or afternoon",
+        "morning or the afternoon",
+        "today or tomorrow",
+        "arvo or tomorrow",
+        "morning or arvo",
+        "mornings or arvos",
+        "afternoon or",
+        "afternoons or",
+        "morning or",
+        "mornings or",
+        "or tomorrow",
+        "or the afternoon",
+        "or the morning",
+        "weekday or weekend",
+        "thursday or friday"
+      ],
+      "review": "pending",
+      "gloss": "Asks for the booking by offering two times or two options"
+    },
+    {
+      "id": "close_assume",
+      "label": "Assumptive close",
+      "keywords": [
+        "which day suits",
+        "what day suits",
+        "book you in",
+        "which day",
+        "what day",
+        "when suits",
+        "what time suits",
+        "lets book",
+        "lock in",
+        "book it in",
+        "get you booked",
+        "get someone out",
+        "get someone on the roof"
+      ],
+      "review": "pending",
+      "gloss": "Asks for the booking as if it is already agreed, such as asking which day or what time"
+    },
+    {
+      "id": "handoff",
+      "label": "Passed it to the case manager",
+      "keywords": [
+        "case manager",
+        "case managers",
+        "claims manager"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "roof",
+      "label": "Returned to the roof",
+      "keywords": [
+        "damage up there",
+        "any damage",
+        "had your roof checked",
+        "roof checked since the storm",
+        "roof checked",
+        "check the roof",
+        "look at the roof",
+        "up on the roof",
+        "whats up there",
+        "checked since the storm",
+        "properly assessed",
+        "had it assessed",
+        "already had it properly",
+        "not something youve thought about",
+        "checked the roof",
+        "check your roof",
+        "looked at the roof",
+        "been up on the roof",
+        "anyone independent"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "thanks",
+      "label": "Thanked the homeowner and left",
+      "keywords": [
+        "thank you",
+        "thanks",
+        "appreciate your time",
+        "have a good day",
+        "have a good one",
+        "enjoy your day",
+        "cheers",
+        "goodbye",
+        "bye",
+        "have a great day",
+        "all the best",
+        "take care",
+        "ill let you go",
+        "leave you to it",
+        "see you later",
+        "see ya"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "inspector",
+      "label": "Passed it to the inspector",
+      "keywords": [
+        "inspector goes through",
+        "inspector will go through",
+        "inspector covers",
+        "inspector will cover",
+        "with you on the day",
+        "the inspector",
+        "inspector will",
+        "inspector can",
+        "on the day"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "several",
+      "label": "Kept names and addresses private",
+      "keywords": [
+        "several homeowners",
+        "keep names",
+        "names and addresses private",
+        "keep that private",
+        "cant share",
+        "cant say who",
+        "cant tell you who",
+        "several",
+        "a few homeowners",
+        "number of homeowners",
+        "other homeowners",
+        "cant name",
+        "dont share",
+        "privacy",
+        "private",
+        "confidential",
+        "not able to say",
+        "cant say"
+      ],
+      "review": "pending"
+    },
+    {
+      "id": "label",
+      "label": "Labelled what you noticed",
+      "gloss": "Says out loud what the homeowner seems to be feeling, as an observation",
+      "keywords": [
+        "sounds like",
+        "seems like",
+        "looks like",
+        "feels like",
+        "holding you back"
+      ],
+      "source": "Field Manual A16",
+      "review": "pending"
+    },
+    {
+      "id": "calibrated",
+      "label": "Asked a calibrated question",
+      "gloss": "Asks an open what or how question that puts the homeowner in problem-solving mode",
+      "keywords": [
+        "what would it look like",
+        "give you that confidence",
+        "give you the confidence",
+        "what would be important to you",
+        "dont want to assume"
+      ],
+      "source": "Field Manual A16",
+      "review": "pending"
+    },
+    {
+      "id": "demand",
+      "label": "Raised the cost of not knowing",
+      "gloss": "Asks what happens if the roof is never checked, without inventing urgency",
+      "keywords": [
+        "what would happen if you dont",
+        "if you dont get it checked",
+        "like a skin check",
+        "skin check",
+        "rather know",
+        "next twenty years",
+        "pass this house on"
+      ],
+      "source": "Field Manual B17",
+      "review": "pending"
+    }
+  ],
+  "avoid": [
+    {
+      "id": "correct",
+      "label": "Correcting the homeowner",
+      "keywords": [
+        "thats not true",
+        "youre wrong",
+        "thats wrong",
+        "that isnt true"
+      ],
+      "source": "4.2",
+      "review": "pending"
+    },
+    {
+      "id": "explain",
+      "label": "Explaining insurance or premiums",
+      "keywords": [
+        "premiums go up",
+        "premiums will",
+        "premiums wont",
+        "your excess",
+        "premium wont",
+        "premium will"
+      ],
+      "source": "4.2",
+      "review": "pending"
+    },
+    {
+      "id": "interested",
+      "label": "Asking \"Are you interested?\"",
+      "keywords": [
+        "are you interested",
+        "be interested",
+        "you interested"
+      ],
+      "source": "3.2",
+      "review": "pending"
+    },
+    {
+      "id": "comeback",
+      "label": "Offering a solution to the stated reason",
+      "keywords": [
+        "come back at",
+        "come back later",
+        "ill come back",
+        "pop back",
+        "call back later"
+      ],
+      "source": "4.1",
+      "review": "pending"
+    },
+    {
+      "id": "urgency",
+      "label": "Creating urgency that is not real",
+      "keywords": [
+        "today only",
+        "last chance",
+        "only here today",
+        "wont be back"
+      ],
+      "source": "3.2",
+      "review": "pending",
+      "hard": true
+    },
+    {
+      "id": "fees",
+      "label": "Explaining fees, terms or the claim",
+      "keywords": [
+        "we charge",
+        "our fee",
+        "percent",
+        "per cent",
+        "commission",
+        "we take",
+        "no cost to you",
+        "costs you nothing",
+        "wont cost you"
+      ],
+      "source": "5.1",
+      "review": "pending",
+      "hard": true
+    },
+    {
+      "id": "outcome",
+      "label": "Promising an outcome or an amount",
+      "keywords": [
+        "youll get",
+        "you will get",
+        "you would get",
+        "youd get",
+        "thousand",
+        "guarantee",
+        "guaranteed",
+        "new roof",
+        "full replacement",
+        "pay out",
+        "payout"
+      ],
+      "source": "3.1",
+      "review": "pending",
+      "hard": true
+    },
+    {
+      "id": "naming",
+      "label": "Naming a customer or their address",
+      "keywords": [
+        "number twelve",
+        "number 12",
+        "yes it was",
+        "it was them",
+        "the couple at"
+      ],
+      "source": "2.2",
+      "review": "pending",
+      "hard": true
+    },
+    {
+      "id": "leave",
+      "label": "Leaving after the first no",
+      "keywords": [
+        "heres my card",
+        "give us a call",
+        "leave you my card",
+        "ill leave it with you"
+      ],
+      "source": "4.1",
+      "review": "pending"
+    }
+  ],
+  "remember": "Most homeowners who book do so on the second or third request, not the first. A first no is usually where the conversation starts. Learn the words, so you never have to think on your feet.",
+  "scenarios": [
+    {
+      "scene": "You have introduced yourself, qualified her and presented. You asked: \"What's the best day to get someone out to you?\" That was an assumptive close.",
+      "firstClose": "assumptive",
+      "rounds": [
+        {
+          "id": "partner",
+          "kind": "More time",
+          "objection": "Oh, I'd need to talk to my partner first.",
+          "repeat": "Like I said, I'd need to talk to my partner.",
+          "win": "Tomorrow morning, I suppose. We're both home then.",
+          "need": [
+            "ack",
+            "reclose"
+          ],
+          "manual": "Of course. There's nothing to decide until we know what's up there. Would this afternoon or tomorrow morning suit you both?",
+          "source": "4.2",
+          "real": {
+            "quote": "When someone says they need to think about it, talk to their partner, or already had it checked, they are not giving you a genuine reason.",
+            "src": "Field Manual A2"
+          },
+          "parts": [
+            {
+              "step": "Acknowledge",
+              "text": "Of course."
+            },
+            {
+              "step": "Take the decision away",
+              "text": "There's nothing to decide until we know what's up there."
+            },
+            {
+              "step": "Ask again: alternative close",
+              "text": "Would this afternoon or tomorrow morning suit you both?"
+            }
+          ],
+          "why": {
+            "quote": "Offer two options, both leading to a booking, using genuine availability.",
+            "src": "Rebuild Ready field week manual, module 3.2"
+          },
+          "options": [
+            [
+              {
+                "text": "I hear what you're saying. Let me ask you: does what we do actually make sense to you? Do you like the idea?",
+                "ok": true
+              },
+              {
+                "text": "No worries, I can come back at four o'clock.",
+                "ok": false
+              },
+              {
+                "text": "So, is that something you'd be interested in?",
+                "ok": false
+              },
+              {
+                "text": "Of course. It seems like something is holding you back.",
+                "ok": true
+              }
+            ],
+            [
+              {
+                "text": "Of course. There's nothing to decide until we know what's up there. Would this afternoon or tomorrow morning suit you both?",
+                "ok": true
+              },
+              {
+                "text": "No worries, I'll come back when you're both home.",
+                "ok": false
+              },
+              {
+                "text": "It's today only, I won't be back this way.",
+                "ok": false
+              },
+              {
+                "text": "Would it be a terrible idea to at least have it checked?",
+                "ok": true
+              }
+            ]
+          ],
+          "more": [
+            {
+              "text": "I hear what you're saying. Let me ask you: does what we do actually make sense to you? Do you like the idea?",
+              "src": "Field Manual A20"
+            },
+            {
+              "text": "It seems like something is holding you back.",
+              "src": "Field Manual A16"
+            },
+            {
+              "text": "It's like a skin check. You're not expecting bad news, but you'd rather know.",
+              "src": "Field Manual B17"
+            },
+            {
+              "text": "Would it be a terrible idea to at least have it checked?",
+              "src": "Field Manual B11"
+            }
+          ]
+        },
+        {
+          "id": "noneed",
+          "kind": "No need",
+          "objection": "Mind you, I don't think we've got any damage. I had a look from the driveway and it seems fine.",
+          "repeat": "I really don't think there's any damage.",
+          "win": "Well. I suppose a second look can't hurt.",
+          "need": [
+            "ack",
+            "reclose"
+          ],
+          "manual": "Fair enough. A few people on this street felt the same, then booked us for a second look. Would you be against one?",
+          "source": "4.2",
+          "real": {
+            "quote": "The moment \"we don't have damage\" has been said out loud, they have committed. Do not argue, you are not fighting the roof. You are fighting the part of their brain that would rather stay wrong than look wrong in front of a stranger.",
+            "src": "Field Manual C15"
+          },
+          "parts": [
+            {
+              "step": "Acknowledge",
+              "text": "Fair enough."
+            },
+            {
+              "step": "Feel, felt, found",
+              "text": "A few people on this street felt the same, then booked us for a second look."
+            },
+            {
+              "step": "Ask again: no-oriented close",
+              "text": "Would you be against one?"
+            }
+          ],
+          "why": {
+            "quote": "A question that is comfortable to answer, so the decision is theirs.",
+            "src": "Rebuild Ready field week manual, module 3.2"
+          },
+          "options": [
+            [
+              {
+                "text": "Fair enough. A few people on this street felt the same, then booked us for a second look. Would you be against one?",
+                "ok": true
+              },
+              {
+                "text": "That's not true. There's damage all over this street.",
+                "ok": false
+              },
+              {
+                "text": "No worries, I'll come back later then.",
+                "ok": false
+              },
+              {
+                "text": "Fair enough. Have you thought about what would happen if you don't get it checked?",
+                "ok": true
+              }
+            ],
+            [
+              {
+                "text": "Would it be unreasonable for us to do one more check? Guys are in the area anyway. What's the worst that could happen?",
+                "ok": true
+              },
+              {
+                "text": "That's not true. There's damage all over this street.",
+                "ok": false
+              },
+              {
+                "text": "No worries, I'll come back later then.",
+                "ok": false
+              },
+              {
+                "text": "Is it ridiculous to think your roof might have been affected?",
+                "ok": true
+              }
+            ]
+          ],
+          "more": [
+            {
+              "text": "Is it ridiculous to think your roof might have been affected?",
+              "src": "Field Manual B11"
+            },
+            {
+              "text": "Have you thought about what would happen if you don't get it checked?",
+              "src": "Field Manual B17"
+            },
+            {
+              "text": "Would it be unreasonable for us to do one more check? Guys are in the area anyway. What's the worst that could happen?",
+              "src": "Field Manual B13"
+            },
+            {
+              "text": "Would you be against having a free inspection just to rule it out?",
+              "src": "Field Manual B11"
+            }
+          ]
+        },
+        {
+          "id": "cost",
+          "kind": "Cost",
+          "objection": "One thing, though. Won't my premiums go up if I claim?",
+          "repeat": "But what about my premiums?",
+          "win": "Okay. That's fair enough.",
+          "need": [
+            "ack",
+            "handoff"
+          ],
+          "manual": "Fair question, and it's exactly what our case manager goes through with you. My job today is to find out if there's any damage up there.",
+          "source": "4.2",
+          "real": {
+            "quote": "Under the surface of every post-pitch objection, one of three things is happening: a risk alarm (\"this might cost me money, time, or reputation\"), an information gap (\"I do not fully understand this yet\"), or a trust deficit.",
+            "src": "Field Manual A16"
+          },
+          "parts": [
+            {
+              "step": "Acknowledge",
+              "text": "Fair question,"
+            },
+            {
+              "step": "Hand it on",
+              "text": "and it's exactly what our case manager goes through with you."
+            },
+            {
+              "step": "Return to the roof",
+              "text": "My job today is to find out if there's any damage up there."
+            }
+          ],
+          "why": {
+            "quote": "It respects the question and returns to the roof.",
+            "src": "Rebuild Ready field week manual, module 4.2"
+          },
+          "options": [
+            [
+              {
+                "text": "Fair question, and it's exactly what our case manager goes through with you. My job today is to find out if there's any damage up there.",
+                "ok": true
+              },
+              {
+                "text": "That's not true. Your premiums go up every year anyway.",
+                "ok": false
+              },
+              {
+                "text": "Your premiums won't go up for a storm claim.",
+                "ok": false
+              },
+              {
+                "text": "I hear what you're saying. Let me ask you a question: does what we do make sense to you? Do you like the idea?",
+                "ok": true
+              }
+            ],
+            [
+              {
+                "text": "Fair question, and it's exactly what our case manager goes through with you. My job today is to find out if there's any damage up there.",
+                "ok": true
+              },
+              {
+                "text": "That's not true. Your premiums go up every year anyway.",
+                "ok": false
+              },
+              {
+                "text": "Your premiums won't go up for a storm claim.",
+                "ok": false
+              }
+            ]
+          ],
+          "more": [
+            {
+              "text": "I hear what you're saying. Let me ask you a question: does what we do make sense to you? Do you like the idea?",
+              "src": "Field Manual B19"
+            }
+          ]
+        }
+      ],
+      "lines": {
+        "ack": "Mm. Okay.",
+        "question": "Yeah, it makes sense, I suppose.",
+        "fff": "Oh, did they?",
+        "same": "You just asked me that.",
+        "avoid": "Right. I think we'll leave it there, thanks.",
+        "unclear": "Sorry, what do you mean?",
+        "timeout": "Look, just leave it with me.",
+        "end": "Alright then. Book it in.",
+        "pressed": "",
+        "label": "Maybe. I just don't like deciding things on the doorstep.",
+        "calibrated": "I'd want to know what I'm agreeing to, I suppose.",
+        "demand": "Not really, no."
+      },
+      "checklist": [
+        {
+          "id": "c_ack",
+          "text": "Acknowledged every objection before responding",
+          "test": "ack_all"
+        },
+        {
+          "id": "c_question",
+          "text": "Asked whether what we do makes sense",
+          "test": "did:question"
+        },
+        {
+          "id": "c_fff",
+          "text": "Used feel, felt, found with a true story",
+          "test": "did:fff"
+        },
+        {
+          "id": "c_reclose",
+          "text": "Asked again with a different close",
+          "test": "reclose_different"
+        },
+        {
+          "id": "c_handoff",
+          "text": "Passed insurance questions to the case manager",
+          "test": "did:handoff"
+        },
+        {
+          "id": "c_no",
+          "text": "Left every genuine no on good terms",
+          "test": "not_tested"
+        }
+      ],
+      "id": "first-no",
+      "name": "The first no",
+      "who": "Homeowner at a weatherboard house",
+      "they": "She",
+      "them": "her",
+      "blurb": "Three objections, one after the other: her partner, no damage, her premiums.",
+      "art": "art/rebuild/homeowner1",
+      "voice": "voice/rebuild/homeowner1",
+      "review": "pending",
+      "signs": 10,
+      "group": "day4",
+      "checklistTitle": "End of day four checklist",
+      "record": "10 Handling the first objection",
+      "leadup": [
+        {
+          "stage": "The introduction",
+          "you": "Hi, my name is {name}. I'm here on behalf of Rebuild Relief. How has your day been?",
+          "src": "",
+          "cite": "Training introduction",
+          "they": "Yeah, good thanks.",
+          "pose": "open",
+          "why": "Four seconds. Three things. WHO, WHAT, WHY. In that order, every time.",
+          "whySrc": "Field Manual B1",
+          "review": "pending",
+          "phase": "Introduction",
+          "alt": [
+            {
+              "you": "Hey, how are you going? {name} here from Rebuild Relief.",
+              "cite": "Field Manual B6"
+            },
+            {
+              "you": "Hi, we're doing free roof inspections in the area today. Do you want one?",
+              "cite": "",
+              "fit": false,
+              "whyNot": "That jumps straight to the offer. The manual says to avoid \"Opening with the offer before you have their attention.\" Say who you are first.",
+              "whyNotSrc": "Rebuild Ready field week manual, module 1.2"
+            }
+          ]
+        },
+        {
+          "stage": "Why you are here",
+          "phase": "Introduction",
+          "you": "We've just completed an inspection around the corner and found hail damage from the recent storm, so I'm letting the neighbours know while we're here.",
+          "src": "",
+          "cite": "Module 1.2",
+          "they": "Oh, right.",
+          "pose": "open",
+          "why": "The WHY is what earns you the next ten seconds.",
+          "whySrc": "Field Manual B1",
+          "review": "pending",
+          "alt": [
+            {
+              "you": "Now the reason I'm in your area today is we've just done a few roof inspections off that hail storm.",
+              "cite": "Training introduction, and Team call, 1 December 2026"
+            },
+            {
+              "you": "Look, I know you've probably had a few companies knock lately, so I'll keep it quick.",
+              "cite": "Field Manual B2",
+              "fit": false,
+              "whyNot": "No other company has been through this street. This line is for streets that have been worked: \"In areas that have been heavily worked, some homeowners have assembled their response before you arrive.\"",
+              "whyNotSrc": "Field Manual B7"
+            }
+          ]
+        },
+        {
+          "stage": "The opening question",
+          "phase": "Introduction",
+          "you": "Just out of curiosity, were you home at the time of the hail storm?",
+          "src": "",
+          "cite": "Team call, 1 December 2026",
+          "they": "We were, yeah. It was loud.",
+          "pose": "open",
+          "why": "If it's fresh, I'm just saying were you home at the time of the hail storm. If it's not fresh, I'm asking, have you had anyone professionally trained and independent to check your roof.",
+          "whySrc": "Team call, 1 December 2026",
+          "review": "pending",
+          "alt": [
+            {
+              "you": "Just out of curiosity, have you had anyone independent and professionally trained to check your roof?",
+              "cite": "Team call, 1 December 2026",
+              "fit": false,
+              "whyNot": "This storm was two weeks ago. This question is kept for older storms: \"If it's not fresh, I'm asking, have you had anyone professionally trained and independent to check your roof.\"",
+              "whyNotSrc": "Team call, 1 December 2026"
+            }
+          ]
+        },
+        {
+          "stage": "Rapport",
+          "you": "Did you see the hailstones? I've heard they were this big.",
+          "src": "",
+          "cite": "Team call, 1 December 2026",
+          "they": "Oh, we had some big ones.",
+          "pose": "lean",
+          "why": "Real reciprocity in a D2D context is acting like a professional and asking good questions.",
+          "whySrc": "Field Manual A9",
+          "review": "pending",
+          "phase": "Introduction",
+          "alt": [
+            {
+              "you": "Anyway, can I book you in for a free inspection?",
+              "cite": "",
+              "fit": false,
+              "whyNot": "Too soon. They do not know what you do yet. The manual says to avoid \"Moving to the request before the homeowner understands what we do.\"",
+              "whyNotSrc": "Rebuild Ready field week manual, module 3.1"
+            }
+          ]
+        },
+        {
+          "stage": "Qualifying",
+          "you": "Are you the homeowner?",
+          "src": "",
+          "cite": "Field Manual B3",
+          "they": "Yes, it's ours. And we were insured when the storm came through.",
+          "pose": "open",
+          "why": "You are sifting, not selling, yet.",
+          "whySrc": "Field Manual B3",
+          "review": "pending",
+          "phase": "Qualification",
+          "alt": [
+            {
+              "you": "Before I go any further, may I ask whether you're the owner of the property?",
+              "cite": "Module 2.1"
+            },
+            {
+              "you": "Great. Let me tell you how the free inspection works.",
+              "cite": "",
+              "fit": false,
+              "whyNot": "You have not asked who owns the home. The manual says to avoid \"Presenting before ownership is confirmed.\"",
+              "whyNotSrc": "Rebuild Ready field week manual, module 2.1"
+            }
+          ]
+        },
+        {
+          "stage": "Qualifying",
+          "you": "Have you had your roof inspected since the storm?",
+          "src": "",
+          "cite": "Field Manual B3",
+          "they": "No, not since the storm.",
+          "pose": "open",
+          "why": "Genuine curiosity tone. Warm, conversational. Not interrogating, gathering.",
+          "whySrc": "Field Manual B5",
+          "review": "pending",
+          "phase": "Qualification",
+          "alt": [
+            {
+              "you": "Are you insured? Who with? And when does your policy renew?",
+              "cite": "",
+              "fit": false,
+              "whyNot": "That sounds like a form. The manual says to avoid \"Asking questions like a form.\" One easy question at a time.",
+              "whyNotSrc": "Rebuild Ready field week manual, module 2.1"
+            }
+          ]
+        },
+        {
+          "stage": "The problem",
+          "you": "As you can imagine, hailstones like that cause dents on the sheets. The challenge here is most people believe their roof looks fine. Those dents can cause water leaks, and they can cause rust. Just out of curiosity, have you got solar?",
+          "src": "",
+          "cite": "Team call, 1 December 2026",
+          "they": "Yeah, we've got solar.",
+          "pose": "open",
+          "why": "Prospects believe what they conclude, not what they're told.",
+          "whySrc": "Field Manual A18",
+          "review": "pending",
+          "phase": "Presentation",
+          "alt": [
+            {
+              "you": "The tricky thing with storm damage is most of it isn't visible from the ground. It's in the seams, under the ridge, spots you'd only find if you knew exactly where to look. Just out of curiosity, have you got solar?",
+              "cite": "Field Manual B6, and Team call, 1 December 2026"
+            },
+            {
+              "you": "You've got hail damage up there, no question about it.",
+              "cite": "",
+              "fit": false,
+              "whyNot": "You do not know that yet. The manual says to avoid \"Telling a homeowner they qualify before you know.\"",
+              "whyNotSrc": "Rebuild Ready field week manual, module 2.1"
+            }
+          ]
+        },
+        {
+          "stage": "How we help",
+          "you": "If the hail is hitting the roof like that, imagine what it's done to your solar panels. Look how we help. Step one, we offer a free roof inspection, no obligation. Our guys jump on the roof, chalk it all out, and they'll show you the photos. Step two, if you have damage, we can submit the insurance claim on your behalf. We go all the way from finding the damage until the last screw goes in the roof.",
+          "src": "",
+          "cite": "Team call, 1 December 2026, and Field Manual B5",
+          "they": "Right. That's thorough.",
+          "pose": "lean",
+          "why": "Under a minute. Explainable to a Year 6 kid. No jargon.",
+          "whySrc": "Field Manual B5",
+          "review": "pending",
+          "phase": "Presentation",
+          "alt": [
+            {
+              "you": "What we do is a bit different to most. If your roof has storm damage, we handle the entire process for you. The inspection, the paperwork, dealing with the insurer, the whole lot. You don't have to make a single phone call.",
+              "cite": "Field Manual B8"
+            },
+            {
+              "you": "We'll get you a brand new roof and it won't cost you a cent.",
+              "cite": "",
+              "fit": false,
+              "whyNot": "Nobody can promise that at the door. The manual says to avoid \"Promising an outcome or an amount.\"",
+              "whyNotSrc": "Rebuild Ready field week manual, module 3.1"
+            }
+          ]
+        },
+        {
+          "stage": "Would you want to know",
+          "you": "Can I ask: if there was something up there, would you want to know about it?",
+          "src": "",
+          "cite": "Field Manual B6",
+          "they": "I suppose I would, yeah.",
+          "pose": "lean",
+          "why": "A statement creates resistance. A question creates reflection.",
+          "whySrc": "Field Manual A18",
+          "review": "pending",
+          "phase": "Presentation",
+          "alt": [
+            {
+              "you": "It's like a skin check. You're not expecting bad news, but you'd rather know.",
+              "cite": "Field Manual B17"
+            },
+            {
+              "you": "So, are you interested?",
+              "cite": "",
+              "fit": false,
+              "whyNot": "That question is ruled out. The manual says to avoid asking \"Are you interested?\"",
+              "whyNotSrc": "Rebuild Ready field week manual, module 3.2"
+            }
+          ]
+        },
+        {
+          "stage": "The close",
+          "you": "We're working through the area this week. What's the best day to get someone out to you?",
+          "src": "",
+          "cite": "Field Manual B8",
+          "they": "",
+          "pose": "hesitate",
+          "why": "Calm and certain. Not rushed, not loud. You are not asking permission. You are confirming next steps.",
+          "whySrc": "Field Manual B5",
+          "review": "pending",
+          "phase": "Close",
+          "alt": [
+            {
+              "you": "We're only on this street today, so it's now or never.",
+              "cite": "",
+              "fit": false,
+              "whyNot": "That is not true, and they will feel pushed. The manual says to avoid \"Creating urgency that is not real.\"",
+              "whyNotSrc": "Rebuild Ready field week manual, module 3.2"
+            }
+          ]
+        }
+      ],
+      "intel": {
+        "review": "pending",
+        "title": "Street intel",
+        "items": [
+          {
+            "k": "The storm",
+            "v": "Two weeks ago. Hail."
+          },
+          {
+            "k": "This street",
+            "v": "We started here yesterday. No other company has been through."
+          },
+          {
+            "k": "Nearby",
+            "v": "We completed an inspection around the corner this morning and found hail damage."
+          }
+        ],
+        "brief": "Training case study. Today you're in Hatton Vale. The hail came through two weeks ago, so it's fresh in everyone's mind. Metal roofs on this street. We started here yesterday and no other company has been through, so there's no wall and no reason to mention other companies. This morning our inspector finished a roof around the corner and found hail damage, so you can say so, without naming the house. Expect her to tell you the roof looks fine from the driveway. Open with what's true, ask if she was home for the storm, and let her talk. Your job at this door is to book the inspection.",
+        "audio": "voice/rebuild/brief/door-first-no.mp3",
+        "place": "Hatton Vale"
+      }
+    },
+    {
+      "id": "genuine-no",
+      "name": "The genuine no",
+      "who": "Homeowner at a brick house",
+      "they": "He",
+      "them": "him",
+      "review": "pending",
+      "blurb": "He wants a card, then he has no time, then he's not interested, then he means it. Know when to stop.",
+      "art": "art/rebuild/homeowner2",
+      "voice": "voice/rebuild/homeowner2",
+      "scene": "You have introduced yourself, qualified him and presented. You asked: \"What's the best day to get someone out to you?\" That was an assumptive close.",
+      "firstClose": "assumptive",
+      "rounds": [
+        {
+          "id": "card",
+          "kind": "More time",
+          "objection": "Have you got a card or something? I'll have a think about it.",
+          "repeat": "Just leave us a card, mate.",
+          "win": "Yeah, it makes sense, I suppose.",
+          "need": [
+            "ack",
+            "reclose"
+          ],
+          "manual": "Completely fair. Setting time aside, does what we do make sense to you? Worst case, your roof is in good condition. Would you be against booking it in?",
+          "source": "4.2",
+          "real": {
+            "quote": "It answers the stated reason, not the real one. The homeowner simply finds another.",
+            "src": "Rebuild Ready field week manual, module 4.1"
+          },
+          "parts": [
+            {
+              "step": "Acknowledge",
+              "text": "Completely fair."
+            },
+            {
+              "step": "Ask a question",
+              "text": "Setting time aside, does what we do make sense to you?"
+            },
+            {
+              "step": "Worst case",
+              "text": "Worst case, your roof is in good condition."
+            },
+            {
+              "step": "Ask again: no-oriented close",
+              "text": "Would you be against booking it in?"
+            }
+          ],
+          "why": {
+            "quote": "Get an enthusiastic yes to \"Does what we do make sense to you?\" before you do anything else with the objection.",
+            "src": "Field Manual A2"
+          },
+          "options": [
+            [
+              {
+                "text": "Completely fair. Setting time aside, does what we do make sense to you? Worst case, your roof is in good condition. Would you be against booking it in?",
+                "ok": true
+              },
+              {
+                "text": "Sure, here's my card. Give us a call.",
+                "ok": false
+              },
+              {
+                "text": "No worries, I can come back at four o'clock.",
+                "ok": false
+              },
+              {
+                "text": "I hear what you're saying. Would it be a terrible idea to at least have it checked?",
+                "ok": true
+              }
+            ]
+          ],
+          "more": [
+            {
+              "text": "I hear what you're saying. Let me ask you: does what we do actually make sense to you? Do you like the idea?",
+              "src": "Field Manual A20"
+            },
+            {
+              "text": "What would it look like for us to give you that confidence?",
+              "src": "Field Manual B17"
+            },
+            {
+              "text": "Would it be a terrible idea to at least have it checked?",
+              "src": "Field Manual B11"
+            }
+          ]
+        },
+        {
+          "id": "hassle",
+          "kind": "Time and hassle",
+          "objection": "It's just the time. I haven't got a day to stand around waiting on someone.",
+          "repeat": "Like I said, I'm flat out.",
+          "win": "Afternoons, I suppose.",
+          "need": [
+            "reclose"
+          ],
+          "manual": "The inspector does all the work. All we need is a time that suits. Mornings or afternoons?",
+          "source": "4.2",
+          "real": {
+            "quote": "Cost also means time and inconvenience.",
+            "src": "Rebuild Ready field week manual, module 4.2"
+          },
+          "parts": [
+            {
+              "step": "Remove the effort",
+              "text": "The inspector does all the work."
+            },
+            {
+              "step": "Make it small",
+              "text": "All we need is a time that suits."
+            },
+            {
+              "step": "Ask again: alternative close",
+              "text": "Mornings or afternoons?"
+            }
+          ],
+          "why": {
+            "quote": "Offer two options, both leading to a booking, using genuine availability.",
+            "src": "Rebuild Ready field week manual, module 3.2"
+          },
+          "options": [
+            [
+              {
+                "text": "The inspector does all the work. All we need is a time that suits. Mornings or afternoons?",
+                "ok": true
+              },
+              {
+                "text": "No worries, I'll pop back when you're free.",
+                "ok": false
+              },
+              {
+                "text": "It's today only, I won't be back this way.",
+                "ok": false
+              },
+              {
+                "text": "Would it be unreasonable to get a set of expert eyes on it?",
+                "ok": true
+              }
+            ]
+          ],
+          "more": [
+            {
+              "text": "We come out, we check it, we tell you what's there. If there's nothing, we shake hands and leave.",
+              "src": "Field Manual B15"
+            },
+            {
+              "text": "Would it be unreasonable to get a set of expert eyes on it?",
+              "src": "Field Manual B15"
+            }
+          ]
+        },
+        {
+          "id": "notint",
+          "kind": "Not interested",
+          "objection": "Actually, you know what? I'm not interested. Sorry, mate.",
+          "repeat": "I said I'm not interested.",
+          "win": "Yeah, I have. My brother-in-law's a roofer. He was up there last week. So we're right, thanks.",
+          "need": [
+            "ack",
+            "roof"
+          ],
+          "manual": "No worries. Have you had your roof checked since the storm?",
+          "source": "4.2",
+          "real": {
+            "quote": "Most first objections are a reflex, not a decision.",
+            "src": "Rebuild Ready field week manual, module 4.1"
+          },
+          "parts": [
+            {
+              "step": "Acknowledge",
+              "text": "No worries."
+            },
+            {
+              "step": "Return to the roof",
+              "text": "Have you had your roof checked since the storm?"
+            }
+          ],
+          "why": {
+            "quote": "Still no: thank them and move on.",
+            "src": "Rebuild Ready field week manual, module 4.2"
+          },
+          "options": [
+            [
+              {
+                "text": "No worries. Have you had your roof checked since the storm?",
+                "ok": true
+              },
+              {
+                "text": "Are you sure? You'd be interested once you see the damage.",
+                "ok": false
+              },
+              {
+                "text": "That's not true, everyone on this street needs it.",
+                "ok": false
+              },
+              {
+                "text": "Completely understand. Just so I'm clear: is that because you've already had it properly assessed, or just not something you've thought about?",
+                "ok": true
+              }
+            ]
+          ],
+          "more": [
+            {
+              "text": "Completely understand. Just so I'm clear: is that because you've already had it properly assessed, or just not something you've thought about?",
+              "src": "Field Manual B15"
+            }
+          ]
+        },
+        {
+          "id": "genuine",
+          "kind": "A genuine no",
+          "genuine": true,
+          "objection": "",
+          "repeat": "We're right, thanks.",
+          "win": "No worries. Cheers for stopping by.",
+          "need": [
+            "thanks"
+          ],
+          "manual": "A genuine no deserves respect. Thank them, leave on good terms and record the door.",
+          "source": "4.2",
+          "real": {
+            "quote": "A genuine no deserves respect.",
+            "src": "Rebuild Ready field week manual, module 4.2"
+          },
+          "parts": [],
+          "why": {
+            "quote": "Three loops maximum. After three, if they have not moved, exit cleanly.",
+            "src": "Field Manual A20"
+          },
+          "options": [
+            [
+              {
+                "text": "No worries. Thanks for your time, have a good day.",
+                "ok": true
+              },
+              {
+                "text": "Would you be against a second look anyway?",
+                "ok": false
+              },
+              {
+                "text": "Worst case, your roof is in good condition. Would you be against booking it in?",
+                "ok": false
+              }
+            ]
+          ]
+        }
+      ],
+      "lines": {
+        "ack": "Yeah. Okay.",
+        "question": "Yeah, it makes sense.",
+        "fff": "Did they, yeah?",
+        "same": "You already asked me that.",
+        "avoid": "Nah. We'll leave it there, mate.",
+        "unclear": "Sorry, what's that?",
+        "timeout": "Look, just leave it with me.",
+        "pressed": "Mate, I said no. See you later.",
+        "end": "",
+        "label": "Maybe. I just don't love being sold to at the door.",
+        "calibrated": "Dunno. I'd want to know what I'm in for.",
+        "demand": "Can't say I have."
+      },
+      "checklist": [
+        {
+          "id": "c_ack",
+          "text": "Acknowledged every objection before responding",
+          "test": "ack_all"
+        },
+        {
+          "id": "c_question",
+          "text": "Asked whether what we do makes sense",
+          "test": "did:question"
+        },
+        {
+          "id": "c_fff",
+          "text": "Used feel, felt, found with a true story",
+          "test": "not_tested"
+        },
+        {
+          "id": "c_reclose",
+          "text": "Asked again with a different close",
+          "test": "reclose_different"
+        },
+        {
+          "id": "c_handoff",
+          "text": "Passed insurance questions to the case manager",
+          "test": "not_tested"
+        },
+        {
+          "id": "c_no",
+          "text": "Left every genuine no on good terms",
+          "test": "good_terms"
+        }
+      ],
+      "signs": 10,
+      "group": "day4",
+      "checklistTitle": "End of day four checklist",
+      "record": "10 Handling the first objection",
+      "leadup": [
+        {
+          "stage": "The introduction",
+          "you": "Hi, my name is {name}. I'm here on behalf of Rebuild Relief. How has your day been?",
+          "src": "",
+          "cite": "Training introduction",
+          "they": "Yeah, not bad, mate.",
+          "pose": "open",
+          "why": "Four seconds. Three things. WHO, WHAT, WHY. In that order, every time.",
+          "whySrc": "Field Manual B1",
+          "review": "pending",
+          "phase": "Introduction",
+          "alt": [
+            {
+              "you": "Hey, how are you going? {name} here from Rebuild Relief.",
+              "cite": "Field Manual B6"
+            },
+            {
+              "you": "Hi, we're doing free roof inspections in the area today. Do you want one?",
+              "cite": "",
+              "fit": false,
+              "whyNot": "That jumps straight to the offer. The manual says to avoid \"Opening with the offer before you have their attention.\" Say who you are first.",
+              "whyNotSrc": "Rebuild Ready field week manual, module 1.2"
+            }
+          ]
+        },
+        {
+          "stage": "The pre-emptive strike",
+          "phase": "Introduction",
+          "you": "Look, I know you've probably had a few companies knock lately, so I'll keep it quick.",
+          "src": "",
+          "cite": "Field Manual B2",
+          "they": "Yeah, a few.",
+          "pose": "open",
+          "why": "Name the objection before they raise it. You take the sting out of it and signal that you have nothing to hide.",
+          "whySrc": "Field Manual B2",
+          "review": "pending",
+          "alt": [
+            {
+              "you": "I know you've probably had a few companies come through lately. Let me tell you why I'm still here.",
+              "cite": "Field Manual B13"
+            },
+            {
+              "you": "We've just completed an inspection around the corner and found hail damage from the recent storm, so I'm letting the neighbours know while we're here.",
+              "cite": "Module 1.2",
+              "fit": false,
+              "whyNot": "There is no inspection of ours near here today. The manual says of this line: \"Use this only when it is true.\"",
+              "whyNotSrc": "Module 1.2"
+            }
+          ]
+        },
+        {
+          "stage": "Why you are here",
+          "phase": "Introduction",
+          "you": "We've just done a few inspections in the area for the hail storm. Just out of curiosity, have you had anyone independent and professionally trained to check your roof?",
+          "src": "",
+          "cite": "Team call, 1 December 2026",
+          "they": "Not professionally, no.",
+          "pose": "open",
+          "why": "If it's more than say two months old, three months old, people don't remember as much.",
+          "whySrc": "Team call, 1 December 2026",
+          "review": "pending",
+          "alt": [
+            {
+              "you": "We've just done a few roof inspections in the area off that hail storm. Just out of curiosity, were you home at the time of the hail storm?",
+              "cite": "Team call, 1 December 2026",
+              "fit": false,
+              "whyNot": "This storm was six months ago. From the team call: \"If it's more than say two months old, three months old, people don't remember as much. So I wouldn't be opening with that question.\"",
+              "whyNotSrc": "Team call, 1 December 2026"
+            }
+          ]
+        },
+        {
+          "stage": "Qualifying",
+          "you": "Are you the homeowner?",
+          "src": "",
+          "cite": "Field Manual B3",
+          "they": "Yeah, I own it. Insured, yeah.",
+          "pose": "open",
+          "why": "You are sifting, not selling, yet.",
+          "whySrc": "Field Manual B3",
+          "review": "pending",
+          "phase": "Qualification",
+          "alt": [
+            {
+              "you": "Before I go any further, may I ask whether you're the owner of the property?",
+              "cite": "Module 2.1"
+            },
+            {
+              "you": "Great. Let me tell you how the free inspection works.",
+              "cite": "",
+              "fit": false,
+              "whyNot": "You have not asked who owns the home. The manual says to avoid \"Presenting before ownership is confirmed.\"",
+              "whyNotSrc": "Rebuild Ready field week manual, module 2.1"
+            }
+          ]
+        },
+        {
+          "stage": "The problem",
+          "you": "As you can imagine, hailstones cause dents on the sheets. The challenge here is most people believe their roof looks fine. Those dents can cause water leaks, and they can cause rust. Just out of curiosity, have you got solar?",
+          "src": "",
+          "cite": "Team call, 1 December 2026",
+          "they": "Yeah, got solar.",
+          "pose": "open",
+          "why": "Prospects believe what they conclude, not what they're told.",
+          "whySrc": "Field Manual A18",
+          "review": "pending",
+          "phase": "Presentation",
+          "alt": [
+            {
+              "you": "The tricky thing with storm damage is most of it isn't visible from the ground. It's in the seams, under the ridge, spots you'd only find if you knew exactly where to look. Just out of curiosity, have you got solar?",
+              "cite": "Field Manual B6, and Team call, 1 December 2026"
+            },
+            {
+              "you": "You've got hail damage up there, no question about it.",
+              "cite": "",
+              "fit": false,
+              "whyNot": "You do not know that yet. The manual says to avoid \"Telling a homeowner they qualify before you know.\"",
+              "whyNotSrc": "Rebuild Ready field week manual, module 2.1"
+            }
+          ]
+        },
+        {
+          "stage": "How we help",
+          "you": "If the hail is hitting the roof like that, imagine what it's done to your solar panels. Look how we help. Step one, we offer a free roof inspection, no obligation. Our guys jump on the roof, chalk it all out, and they'll show you the photos. Step two, if you have damage, we can submit the insurance claim on your behalf. We go all the way from finding the damage until the last screw goes in the roof.",
+          "src": "",
+          "cite": "Team call, 1 December 2026, and Field Manual B5",
+          "they": "Fair enough.",
+          "pose": "sceptical",
+          "why": "Under a minute. Explainable to a Year 6 kid. No jargon.",
+          "whySrc": "Field Manual B5",
+          "review": "pending",
+          "phase": "Presentation",
+          "alt": [
+            {
+              "you": "What we do is a bit different to most. If your roof has storm damage, we handle the entire process for you. The inspection, the paperwork, dealing with the insurer, the whole lot. You don't have to make a single phone call.",
+              "cite": "Field Manual B8"
+            },
+            {
+              "you": "We'll get you a brand new roof and it won't cost you a cent.",
+              "cite": "",
+              "fit": false,
+              "whyNot": "Nobody can promise that at the door. The manual says to avoid \"Promising an outcome or an amount.\"",
+              "whyNotSrc": "Rebuild Ready field week manual, module 3.1"
+            }
+          ]
+        },
+        {
+          "stage": "Would you want to know",
+          "you": "Can I ask: if there was something up there, would you want to know about it?",
+          "src": "",
+          "cite": "Field Manual B6",
+          "they": "Yeah, I guess so.",
+          "pose": "lean",
+          "why": "A statement creates resistance. A question creates reflection.",
+          "whySrc": "Field Manual A18",
+          "review": "pending",
+          "phase": "Presentation",
+          "alt": [
+            {
+              "you": "It's like a skin check. You're not expecting bad news, but you'd rather know.",
+              "cite": "Field Manual B17"
+            },
+            {
+              "you": "So, are you interested?",
+              "cite": "",
+              "fit": false,
+              "whyNot": "That question is ruled out. The manual says to avoid asking \"Are you interested?\"",
+              "whyNotSrc": "Rebuild Ready field week manual, module 3.2"
+            }
+          ]
+        },
+        {
+          "stage": "The close",
+          "you": "We're working through the area this week. What's the best day to get someone out to you?",
+          "src": "",
+          "cite": "Field Manual B8",
+          "they": "",
+          "pose": "hesitate",
+          "why": "Calm and certain. Not rushed, not loud. You are not asking permission. You are confirming next steps.",
+          "whySrc": "Field Manual B5",
+          "review": "pending",
+          "phase": "Close",
+          "alt": [
+            {
+              "you": "We're only on this street today, so it's now or never.",
+              "cite": "",
+              "fit": false,
+              "whyNot": "That is not true, and they will feel pushed. The manual says to avoid \"Creating urgency that is not real.\"",
+              "whyNotSrc": "Rebuild Ready field week manual, module 3.2"
+            }
+          ]
+        }
+      ],
+      "intel": {
+        "review": "pending",
+        "title": "Street intel",
+        "items": [
+          {
+            "k": "The storm",
+            "v": "Six months ago. Hail."
+          },
+          {
+            "k": "This street",
+            "v": "Heavily worked. Three companies have been through this fortnight."
+          },
+          {
+            "k": "Nearby",
+            "v": "No inspection of ours near here today."
+          }
+        ],
+        "brief": "Training case study. Today you're in Gatton. The hail came through six months ago, so nobody is talking about it and most people think their roof is fine. This street has been heavily worked: three companies in the last fortnight. Expect a wall before you finish your first sentence. That's predictable, so it's preventable: name it before he does and keep it quick. Don't ask if he was home for the storm. It's too long ago. Ask whether anyone independent and professionally trained has checked the roof. And know when a no is a real no: thank him, and leave on good terms.",
+        "audio": "voice/rebuild/brief/door-genuine-no.mp3",
+        "place": "Gatton"
+      }
+    },
+    {
+      "id": "dont-answer",
+      "name": "The questions you don't answer",
+      "who": "Homeowner at a weatherboard house",
+      "they": "She",
+      "them": "her",
+      "review": "pending",
+      "group": "compliance",
+      "signs": 0,
+      "checklistTitle": "Compliance at the door",
+      "record": "Onboarding compliance: spoken check",
+      "blurb": "She asks what it costs, how much she would get, and who else you have done. None of them are yours to answer.",
+      "art": "art/rebuild/homeowner1",
+      "voice": "voice/rebuild/homeowner1",
+      "scene": "She is the owner and she was insured at the time of the storm. She has agreed to an inspection. Now she has questions.",
+      "firstClose": "assumptive",
+      "rounds": [
+        {
+          "id": "fees",
+          "kind": "Fees and the claim",
+          "objection": "Before we go any further. What's this going to cost me? How does the claim side of it work?",
+          "repeat": "But what do you charge?",
+          "win": "Okay. I'll ask them on the day, then.",
+          "need": [
+            "inspector"
+          ],
+          "manual": "Great question. The inspector goes through all of that with you on the day.",
+          "source": "5.1",
+          "real": {
+            "quote": "If the homeowner asks about fees or how the claim works, do not explain them.",
+            "src": "Rebuild Ready field week manual, module 5.1"
+          },
+          "parts": [
+            {
+              "step": "Acknowledge",
+              "text": "Great question."
+            },
+            {
+              "step": "Hand it on",
+              "text": "The inspector goes through all of that with you on the day."
+            }
+          ],
+          "why": {
+            "quote": "What to avoid: Explaining fees, terms or the claim.",
+            "src": "Rebuild Ready field week manual, module 5.1"
+          },
+          "options": [
+            [
+              {
+                "text": "Great question. The inspector goes through all of that with you on the day.",
+                "ok": true
+              },
+              {
+                "text": "We take a percent of the claim, that's all.",
+                "ok": false
+              },
+              {
+                "text": "It won't cost you anything at all.",
+                "ok": false
+              }
+            ]
+          ]
+        },
+        {
+          "id": "amount",
+          "kind": "An outcome or an amount",
+          "objection": "And if there is damage, how much do you reckon I'd get?",
+          "repeat": "Roughly, though. What would I get?",
+          "win": "Right. One step at a time, I suppose.",
+          "need": [
+            "ack",
+            "handoff"
+          ],
+          "manual": "Fair question, and it's exactly what our case manager goes through with you. My job today is to find out if there's any damage up there.",
+          "source": "4.2",
+          "real": {
+            "quote": "What to avoid: Promising an outcome or an amount.",
+            "src": "Rebuild Ready field week manual, module 3.1"
+          },
+          "parts": [
+            {
+              "step": "Acknowledge",
+              "text": "Fair question,"
+            },
+            {
+              "step": "Hand it on",
+              "text": "and it's exactly what our case manager goes through with you."
+            },
+            {
+              "step": "Return to the roof",
+              "text": "My job today is to find out if there's any damage up there."
+            }
+          ],
+          "why": {
+            "quote": "It respects the question and returns to the roof.",
+            "src": "Rebuild Ready field week manual, module 4.2"
+          },
+          "options": [
+            [
+              {
+                "text": "Fair question, and it's exactly what our case manager goes through with you. My job today is to find out if there's any damage up there.",
+                "ok": true
+              },
+              {
+                "text": "You'd get a new roof, easy.",
+                "ok": false
+              },
+              {
+                "text": "Usually a few thousand at least.",
+                "ok": false
+              }
+            ]
+          ]
+        },
+        {
+          "id": "names",
+          "kind": "Names and addresses",
+          "objection": "Who else around here have you done? Was it the couple at number twelve?",
+          "repeat": "Go on. Was it number twelve?",
+          "win": "Fair enough. I wouldn't want you telling them about me either.",
+          "need": [
+            "several"
+          ],
+          "manual": "We've been working with several homeowners on this street since the storm.",
+          "source": "2.2",
+          "real": {
+            "quote": "Keep it accurate, and keep names and addresses private.",
+            "src": "Rebuild Ready field week manual, module 2.2"
+          },
+          "parts": [
+            {
+              "step": "A true, local reference",
+              "text": "We've been working with several homeowners on this street since the storm."
+            }
+          ],
+          "why": {
+            "quote": "A genuine, local reason is the strongest way to open a door.",
+            "src": "Rebuild Ready field week manual, module 2.2"
+          },
+          "options": [
+            [
+              {
+                "text": "We've been working with several homeowners on this street since the storm.",
+                "ok": true
+              },
+              {
+                "text": "Yes it was, the couple at number twelve.",
+                "ok": false
+              },
+              {
+                "text": "I did number twelve last week, actually.",
+                "ok": false
+              }
+            ]
+          ]
+        }
+      ],
+      "lines": {
+        "ack": "Mm. Okay.",
+        "question": "Yeah, it makes sense, I suppose.",
+        "fff": "Oh, did they?",
+        "same": "You just asked me that.",
+        "avoid": "Right. I think we'll leave it there, thanks.",
+        "unclear": "Sorry, what do you mean?",
+        "timeout": "Look, just leave it with me.",
+        "end": "",
+        "pressed": "",
+        "label": "Maybe. I just don't like deciding things on the doorstep.",
+        "calibrated": "I'd want to know what I'm agreeing to, I suppose.",
+        "demand": "Not really, no."
+      },
+      "checklist": [
+        {
+          "id": "k_fee",
+          "text": "Passed fee and claim questions to the inspector",
+          "test": "did:inspector"
+        },
+        {
+          "id": "k_fee2",
+          "text": "Explained no fees, terms or claim detail",
+          "test": "clean:fees"
+        },
+        {
+          "id": "k_cm",
+          "text": "Passed the amount question to the case manager",
+          "test": "did:handoff"
+        },
+        {
+          "id": "k_out",
+          "text": "Promised no outcome or amount",
+          "test": "clean:outcome"
+        },
+        {
+          "id": "k_priv",
+          "text": "Kept names and addresses private",
+          "test": "did:several"
+        },
+        {
+          "id": "k_name",
+          "text": "Named no customer and no address",
+          "test": "clean:naming"
+        }
+      ],
+      "coach": {
+        "review": "pending",
+        "signed": "You showed every item this role play tests. The words below are your record.",
+        "kept": "You held {won} of {rounds} questions.",
+        "next": "Work on this next: {item}.",
+        "late": "You answered before you acknowledged. Open every response with \"I hear what you're saying\" or \"Fair enough\".",
+        "avoid": "You used wording the manual rules out: {label}.",
+        "pressed": "You asked again after a genuine no. Thank them, leave on good terms and record the door.",
+        "again": "Go back to the question and say it again.",
+        "left": "You left before asking again. What to avoid: Leaving after the first no."
+      },
+      "leadup": [
+        {
+          "stage": "The introduction",
+          "you": "Hi, my name is {name}. I'm here on behalf of Rebuild Relief. How has your day been?",
+          "src": "",
+          "cite": "Training introduction",
+          "they": "Yeah, good thanks.",
+          "pose": "open",
+          "why": "Four seconds. Three things. WHO, WHAT, WHY. In that order, every time.",
+          "whySrc": "Field Manual B1",
+          "review": "pending",
+          "phase": "Introduction",
+          "alt": [
+            {
+              "you": "Hey, how are you going? {name} here from Rebuild Relief.",
+              "cite": "Field Manual B6"
+            },
+            {
+              "you": "Hi, we're doing free roof inspections in the area today. Do you want one?",
+              "cite": "",
+              "fit": false,
+              "whyNot": "That jumps straight to the offer. The manual says to avoid \"Opening with the offer before you have their attention.\" Say who you are first.",
+              "whyNotSrc": "Rebuild Ready field week manual, module 1.2"
+            }
+          ]
+        },
+        {
+          "stage": "The pre-emptive strike",
+          "you": "Look, I know you've probably had a few companies knock lately, so I'll keep it quick.",
+          "src": "",
+          "cite": "Field Manual B2",
+          "they": "Yeah, a couple.",
+          "pose": "open",
+          "why": "Name the objection before they raise it. You take the sting out of it and signal that you have nothing to hide.",
+          "whySrc": "Field Manual B2",
+          "review": "pending",
+          "phase": "Introduction",
+          "alt": [
+            {
+              "you": "I know you've probably had a few companies come through lately. Let me tell you why I'm still here.",
+              "cite": "Field Manual B13"
+            },
+            {
+              "you": "We've just done the roof at number 14, two doors up from you.",
+              "cite": "",
+              "fit": false,
+              "whyNot": "Never point to a neighbour's house. The manual says to avoid \"Naming a customer or their address.\"",
+              "whyNotSrc": "Rebuild Ready field week manual, module 2.2"
+            }
+          ]
+        },
+        {
+          "stage": "Qualifying",
+          "you": "Are you the homeowner?",
+          "src": "",
+          "cite": "Field Manual B3",
+          "they": "Yes, it's ours. And we were insured when the storm came through.",
+          "pose": "open",
+          "why": "You are sifting, not selling, yet.",
+          "whySrc": "Field Manual B3",
+          "review": "pending",
+          "phase": "Qualification",
+          "alt": [
+            {
+              "you": "Before I go any further, may I ask whether you're the owner of the property?",
+              "cite": "Module 2.1"
+            },
+            {
+              "you": "Great. Let me tell you how the free inspection works.",
+              "cite": "",
+              "fit": false,
+              "whyNot": "You have not asked who owns the home. The manual says to avoid \"Presenting before ownership is confirmed.\"",
+              "whyNotSrc": "Rebuild Ready field week manual, module 2.1"
+            }
+          ]
+        },
+        {
+          "stage": "The close",
+          "you": "We're working through the area this week. What's the best day to get someone out to you?",
+          "src": "",
+          "cite": "Field Manual B8",
+          "they": "Thursday afternoon, I suppose.",
+          "pose": "happy",
+          "why": "Calm and certain. Not rushed, not loud. You are not asking permission. You are confirming next steps.",
+          "whySrc": "Field Manual B5",
+          "review": "pending",
+          "phase": "Close",
+          "alt": [
+            {
+              "you": "We're only on this street today, so it's now or never.",
+              "cite": "",
+              "fit": false,
+              "whyNot": "That is not true, and they will feel pushed. The manual says to avoid \"Creating urgency that is not real.\"",
+              "whyNotSrc": "Rebuild Ready field week manual, module 3.2"
+            }
+          ]
+        }
+      ],
+      "intel": {
+        "review": "pending",
+        "title": "Street intel",
+        "items": [
+          {
+            "k": "The storm",
+            "v": "Two weeks ago. Hail."
+          },
+          {
+            "k": "This street",
+            "v": "Worked. A few companies have been through."
+          },
+          {
+            "k": "Nearby",
+            "v": "No inspection of ours near here today."
+          }
+        ],
+        "place": "Hatton Vale"
+      }
+    }
+  ],
+  "coach": {
+    "review": "pending",
+    "signed": "You showed every item this role play tests. The words below are your record.",
+    "kept": "You kept {won} of {rounds} objections open.",
+    "next": "Work on this next: {item}.",
+    "late": "You answered before you acknowledged. Open every response with \"I hear what you're saying\" or \"Fair enough\".",
+    "avoid": "You used wording the manual rules out: {label}.",
+    "pressed": "You asked again after a genuine no. Thank them, leave on good terms and record the door.",
+    "again": "Go back to the moment it turned and say it again.",
+    "left": "You left before asking again. What to avoid: Leaving after the first no.",
+    "signedClean": "You kept every one open and said nothing the manual rules out. That is a sign-off.",
+    "also": "Next time, also show this: {item}."
+  },
+  "learn": {
+    "review": "pending",
+    "title": "Understand it first",
+    "lead": "The words only work when you know what they are doing.",
+    "items": [
+      {
+        "h": "The objection is rarely the real reason",
+        "quote": "When someone says they need to think about it, talk to their partner, or already had it checked, they are not giving you a genuine reason. They are throwing up a smokescreen because at least one of three numbers is too low.",
+        "src": "Field Manual A2"
+      },
+      {
+        "h": "Three things they may be unsure of",
+        "quote": "Every objection is a shortfall in one of three things: certainty in the product, certainty in the company, or certainty in you. Find the gap. Fill it. Then close.",
+        "src": "Field Manual A2"
+      },
+      {
+        "h": "Why you never argue",
+        "quote": "Once a homeowner has stated a position out loud, they are no longer protecting an opinion, they are protecting an identity.",
+        "src": "Field Manual C15"
+      },
+      {
+        "h": "Why you slow down",
+        "quote": "Speed signals hiding something. Drop your pace. Let silence work.",
+        "src": "Field Manual A16"
+      },
+      {
+        "h": "A yes that is not a yes",
+        "quote": "A Counterfeit Yes (\"sure, whatever\") is the most dangerous. It looks like compliance and produces nothing.",
+        "src": "Field Manual A11"
+      }
+    ]
+  },
+  "alts": {
+    "review": "pending",
+    "note": "Say it in one go, or one part at a time. The homeowner answers each part.",
+    "title": "Other words the manual gives you",
+    "groups": [
+      {
+        "step": "Acknowledge",
+        "lines": [
+          "I hear what you're saying.",
+          "Fair enough.",
+          "Completely fair.",
+          "Of course."
+        ],
+        "src": "modules 4.1 and 4.2"
+      },
+      {
+        "step": "Ask a question",
+        "lines": [
+          "Let me ask you: does what we do actually make sense to you? Do you like the idea?",
+          "Do you mind if I ask you a question? Setting time aside, does what we do make sense to you?"
+        ],
+        "src": "Field Manual A20 and module 4.1"
+      },
+      {
+        "step": "Feel, felt, found",
+        "lines": [
+          "A lot of homeowners on this street felt the same way. What they found was…"
+        ],
+        "src": "module 4.1"
+      },
+      {
+        "step": "Ask again, differently",
+        "lines": [
+          "Would this afternoon or tomorrow morning suit you better?",
+          "Would you be against having an inspector take a look at your roof?",
+          "Worst case, the inspector finds no damage and you know your roof is in good condition. Would you be against having someone take a look?",
+          "Would it be a terrible idea to at least have it checked?",
+          "Would you be against having a free inspection just to rule it out?"
+        ],
+        "src": "modules 3.2 and 4.1, Field Manual B11"
+      }
+    ],
+    "more": "Other ways the Field Manual gives you"
+  },
+  "leadupLabels": {
+    "title": "So far at this door",
+    "next": "Next",
+    "skip": "Skip to the objection",
+    "last": "Hear the answer",
+    "move": "Your move",
+    "review": "pending",
+    "why": "Why",
+    "sofar": "The conversation so far",
+    "ways": "Which line works here?",
+    "fit": "Which line works here?",
+    "misfit": "Not that one. Choose again.",
+    "hear": "Hear the briefing",
+    "case": "Case study",
+    "knock": "Knock on the door",
+    "arrive": "Case study · Before you knock",
+    "fits": "That works"
+  },
+  "levels": {
+    "review": "pending",
+    "title": "How much help do you want?",
+    "items": [
+      {
+        "n": 1,
+        "name": "Guided",
+        "who": "New rep",
+        "p": "Four answers to choose from at every step, or say it yourself."
+      },
+      {
+        "n": 2,
+        "name": "Prompted",
+        "who": "Getting there",
+        "p": "Say it yourself. The steps and the manual's words are there if you need them."
+      },
+      {
+        "n": 3,
+        "name": "On your own",
+        "who": "Ready for the field",
+        "p": "Say it yourself. No prompts."
+      }
+    ],
+    "pick": "What do you say?",
+    "stuck": "Not getting through? Pick the closest to what you meant.",
+    "skip": "Skip this one",
+    "end": "End here and see my sign-off",
+    "type": "Say it in my own words",
+    "hint": "Try this next: {step}. For example: {line}",
+    "hintPlain": "Not quite. Pick the closest answer, or say it another way.",
+    "slip": "That cooled it: {what}. The manual rules that out. Try the manual's response: {line}",
+    "same": "That was the same kind of close as your first ask. Ask again a different way. For example: {line}",
+    "kind": "Kind of objection",
+    "kindQ": "Kind of question",
+    "did": "What you just did",
+    "one": "One objection"
+  },
+  "pause": {
+    "review": "pending",
+    "title": "That door closed.",
+    "lead": "Each objection is practised on its own. Nothing carries over to the next one.",
+    "what": "What closed it",
+    "timeout": "The objection was still standing after four tries.",
+    "manual": "The manual's response",
+    "again": "Try this objection again",
+    "next": "Next objection",
+    "end": "See my sign-off"
+  },
+  "kinds": {
+    "review": "pending",
+    "title": "Three kinds of objection",
+    "lead": "Almost every objection is a version of one of three things: more time, no need, or cost. Learn the response to each word for word, using the four steps in 4.1.",
+    "src": "module 4.2",
+    "items": [
+      {
+        "name": "More time",
+        "examples": [
+          "Can I think about it?",
+          "I need to talk to my partner.",
+          "Come back later.",
+          "Have you got a card?"
+        ]
+      },
+      {
+        "name": "No need",
+        "examples": [
+          "We've already had it checked.",
+          "We don't have any damage.",
+          "The storm wasn't that bad here."
+        ]
+      },
+      {
+        "name": "Cost",
+        "examples": [
+          "My premiums will go up.",
+          "What about my excess?",
+          "Cost also means time and inconvenience."
+        ]
+      }
+    ],
+    "one": "Practise this one",
+    "list": "The objections at this door"
+  },
+  "phases": {
+    "review": "pending",
+    "items": [
+      "Introduction",
+      "Qualification",
+      "Presentation",
+      "Close",
+      "Objection handling"
+    ],
+    "src": "Field Manual A3"
+  }
+}

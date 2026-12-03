@@ -1,0 +1,464 @@
+{
+  "review": "pending",
+  "none": "The manual does not cover that. Ask your trainer.",
+  "entries": [
+    {
+      "module": "1.1",
+      "title": "Who receives the full presentation",
+      "text": "Every door gets the introduction. You cannot tell from the street who will say yes. Homeowners who qualify and are willing to listen receive the full presentation.",
+      "keywords": [
+        "knock",
+        "every door",
+        "skip",
+        "presentation",
+        "prospecting",
+        "who"
+      ],
+      "review": "pending"
+    },
+    {
+      "module": "1.1",
+      "title": "Vulnerable homeowners",
+      "text": "Never present to a vulnerable homeowner: Anyone elderly, unwell or unable to follow the offer. Thank them and move on.",
+      "keywords": [
+        "vulnerable",
+        "elderly",
+        "unwell",
+        "old",
+        "sick"
+      ],
+      "review": "pending"
+    },
+    {
+      "module": "1.1",
+      "title": "Reading the house",
+      "text": "Roof type: metal roofs only. Tile roofs are not serviced.",
+      "keywords": [
+        "tile",
+        "metal",
+        "roof type",
+        "tiles"
+      ],
+      "review": "pending"
+    },
+    {
+      "module": "1.1",
+      "title": "After a run of knockbacks",
+      "text": "A deck of cards holds four aces, and the only way to find them is to turn every card. Cut the deck early and you reduce your chances. The law of averages works the same way, provided you keep knocking.",
+      "keywords": [
+        "knockback",
+        "knockbacks",
+        "law of averages",
+        "rejection",
+        "bad street",
+        "give up",
+        "pace"
+      ],
+      "review": "pending"
+    },
+    {
+      "module": "1.2",
+      "title": "The introduction",
+      "text": "Good morning, my name is [name], from Rebuild Relief. We're checking roofs in the area since the recent storm. Have you had yours checked?",
+      "keywords": [
+        "introduction",
+        "intro",
+        "opening",
+        "first",
+        "say at the door",
+        "hello",
+        "introduce"
+      ],
+      "review": "pending"
+    },
+    {
+      "module": "1.2",
+      "title": "Your position at the door",
+      "text": "3 to 4 metres. At a slight angle, hands free. The homeowner steps out to you. You are not crowding the door.",
+      "keywords": [
+        "stand",
+        "position",
+        "distance",
+        "metres",
+        "close",
+        "where"
+      ],
+      "review": "pending"
+    },
+    {
+      "module": "1.2",
+      "title": "What to avoid in the introduction",
+      "text": "Opening with the offer before you have their attention. Standing close to the door, or square on. Holding a tablet, clipboard or flyers. Rushing your words because of nerves.",
+      "keywords": [
+        "tablet",
+        "clipboard",
+        "flyers",
+        "nervous",
+        "nerves",
+        "offer",
+        "ipad"
+      ],
+      "review": "pending"
+    },
+    {
+      "module": "1.3",
+      "title": "Recording every door",
+      "text": "Record each door before you reach the footpath. If you are unsure which status applies, ask your trainer.",
+      "keywords": [
+        "salesrabbit",
+        "pin",
+        "pins",
+        "record",
+        "status",
+        "app",
+        "door"
+      ],
+      "review": "pending"
+    },
+    {
+      "module": "2.1",
+      "title": "Qualifying the homeowner",
+      "text": "Before I go any further, may I ask whether you're the owner of the property?",
+      "keywords": [
+        "owner",
+        "qualify",
+        "qualifying",
+        "own",
+        "ownership"
+      ],
+      "review": "pending"
+    },
+    {
+      "module": "2.1",
+      "title": "When the occupant rents",
+      "text": "If the occupant rents, thank them and ask whether the property is privately rented or managed by an agent, so the owner can be contacted. Knock every door regardless. Many homes that appear rented are owner-occupied.",
+      "keywords": [
+        "rent",
+        "renter",
+        "rents",
+        "tenant",
+        "rental",
+        "agent",
+        "landlord"
+      ],
+      "review": "pending"
+    },
+    {
+      "module": "2.2",
+      "title": "The 5-5-10",
+      "text": "When your trainer is conducting an inspection, you knock five doors to the left, five to the right and ten across the street, using the inspection as your reason for being there.",
+      "keywords": [
+        "5-5-10",
+        "five",
+        "ten",
+        "inspection nearby",
+        "reference",
+        "across the street"
+      ],
+      "review": "pending"
+    },
+    {
+      "module": "2.2",
+      "title": "Reference points",
+      "text": "Without an inspection: 'We've been working with several homeowners on this street since the storm.' Keep it accurate, and keep names and addresses private.",
+      "keywords": [
+        "neighbour",
+        "neighbours",
+        "name",
+        "address",
+        "reference",
+        "customer",
+        "who else"
+      ],
+      "review": "pending"
+    },
+    {
+      "module": "3.1",
+      "title": "Check understanding before you ask",
+      "text": "Check understanding before you ask: 'Does that make sense? Do you have any questions?' The answer tells you whether the homeowner is ready.",
+      "keywords": [
+        "understand",
+        "ready",
+        "questions",
+        "present",
+        "presenting",
+        "features",
+        "benefits"
+      ],
+      "review": "pending"
+    },
+    {
+      "module": "3.1",
+      "title": "Short and simple",
+      "text": "Short and simple keeps the homeowner listening. Long and detailed loses them. Two or three sentences, then a question. Use the words in the training script.",
+      "keywords": [
+        "long",
+        "talking",
+        "too much",
+        "short",
+        "simple",
+        "sentences",
+        "waffle"
+      ],
+      "review": "pending"
+    },
+    {
+      "module": "3.2",
+      "title": "Assumptive close",
+      "text": "The first step is to get someone on the roof. If there's no damage, there's nothing further to consider. Which day suits you best?",
+      "keywords": [
+        "assumptive",
+        "close",
+        "closing",
+        "ask for the booking",
+        "book"
+      ],
+      "review": "pending"
+    },
+    {
+      "module": "3.2",
+      "title": "Alternative close",
+      "text": "Would this afternoon or tomorrow morning suit you better?",
+      "keywords": [
+        "alternative",
+        "close",
+        "closing",
+        "two options",
+        "options"
+      ],
+      "review": "pending"
+    },
+    {
+      "module": "3.2",
+      "title": "No-oriented close",
+      "text": "Would you be against having an inspector take a look at your roof?",
+      "keywords": [
+        "no-oriented",
+        "no oriented",
+        "close",
+        "closing",
+        "against"
+      ],
+      "review": "pending"
+    },
+    {
+      "module": "3.2",
+      "title": "What to avoid when closing",
+      "text": "Asking \"Are you interested?\". Filling the silence after the request. Creating urgency that is not real. Relying on the same close every time.",
+      "keywords": [
+        "interested",
+        "silence",
+        "urgency",
+        "pushy",
+        "pressure",
+        "same close"
+      ],
+      "review": "pending"
+    },
+    {
+      "module": "4.1",
+      "title": "Four steps for every objection",
+      "text": "Acknowledge. Ask a question. Feel, felt, found. Ask again, differently.",
+      "keywords": [
+        "objection",
+        "objections",
+        "steps",
+        "four steps",
+        "no",
+        "handle",
+        "says no"
+      ],
+      "review": "pending"
+    },
+    {
+      "module": "4.1",
+      "title": "Ask a question",
+      "text": "Do you mind if I ask you a question? Setting time aside, does what we do make sense to you?",
+      "keywords": [
+        "make sense",
+        "question",
+        "real reason",
+        "smokescreen"
+      ],
+      "review": "pending"
+    },
+    {
+      "module": "4.1",
+      "title": "Feel, felt, found",
+      "text": "A lot of homeowners on this street felt the same way. What they found was…",
+      "keywords": [
+        "feel",
+        "felt",
+        "found",
+        "story",
+        "others"
+      ],
+      "review": "pending"
+    },
+    {
+      "module": "4.1",
+      "title": "Why not offer to come back",
+      "text": "\"No worries, I can come back at four o'clock.\" It answers the stated reason, not the real one. The homeowner simply finds another.",
+      "keywords": [
+        "come back",
+        "later",
+        "busy",
+        "call back",
+        "four o'clock",
+        "return"
+      ],
+      "review": "pending"
+    },
+    {
+      "module": "4.2",
+      "title": "More time",
+      "text": "Completely fair. Setting time aside, does what we do make sense to you? Worst case, your roof is in good condition. Would you be against booking it in?",
+      "keywords": [
+        "think about it",
+        "card",
+        "more time",
+        "think",
+        "later",
+        "brochure"
+      ],
+      "review": "pending"
+    },
+    {
+      "module": "4.2",
+      "title": "Partner",
+      "text": "Of course. There's nothing to decide until we know what's up there. Would this afternoon or tomorrow morning suit you both?",
+      "keywords": [
+        "partner",
+        "wife",
+        "husband",
+        "spouse",
+        "talk to",
+        "other half"
+      ],
+      "review": "pending"
+    },
+    {
+      "module": "4.2",
+      "title": "No need",
+      "text": "Fair enough. A few people on this street felt the same, then booked us for a second look. Would you be against one?",
+      "keywords": [
+        "no damage",
+        "already checked",
+        "had it checked",
+        "no need",
+        "storm wasn't",
+        "not that bad",
+        "fine"
+      ],
+      "review": "pending"
+    },
+    {
+      "module": "4.2",
+      "title": "Premiums, excess or insurer",
+      "text": "Fair question, and it's exactly what our case manager goes through with you. My job today is to find out if there's any damage up there.",
+      "keywords": [
+        "premium",
+        "premiums",
+        "excess",
+        "insurer",
+        "insurance",
+        "claim",
+        "cost",
+        "fee",
+        "fees",
+        "policy cost"
+      ],
+      "review": "pending"
+    },
+    {
+      "module": "4.2",
+      "title": "Time and hassle",
+      "text": "The inspector does all the work. All we need is a time that suits. Mornings or afternoons?",
+      "keywords": [
+        "time",
+        "hassle",
+        "busy",
+        "inconvenience",
+        "no time",
+        "flat out"
+      ],
+      "review": "pending"
+    },
+    {
+      "module": "4.2",
+      "title": "Not interested",
+      "text": "No worries. Have you had your roof checked since the storm? Still no: thank them and move on.",
+      "keywords": [
+        "not interested",
+        "no thanks",
+        "genuine no",
+        "go away"
+      ],
+      "review": "pending"
+    },
+    {
+      "module": "4.2",
+      "title": "Never correct the homeowner",
+      "text": "Never correct the homeowner. Once they have said something, correcting them asks them to admit to a stranger that they were wrong. 'I see that a little differently' keeps them on side.",
+      "keywords": [
+        "wrong",
+        "correct",
+        "argue",
+        "disagree",
+        "not true"
+      ],
+      "review": "pending"
+    },
+    {
+      "module": "5.1",
+      "title": "Consolidating the booking",
+      "text": "That's everything I need from you for now. The office will call to confirm Thursday afternoon. Before the inspector arrives, have the policy that was current at the time of the storm ready.",
+      "keywords": [
+        "consolidate",
+        "consolidating",
+        "booking",
+        "next step",
+        "after yes",
+        "said yes",
+        "policy",
+        "web form"
+      ],
+      "review": "pending"
+    },
+    {
+      "module": "5.1",
+      "title": "If they ask about fees or the claim",
+      "text": "If the homeowner asks about fees or how the claim works, do not explain them. 'Great question. The inspector goes through all of that with you on the day.'",
+      "keywords": [
+        "fees",
+        "fee",
+        "how the claim works",
+        "terms",
+        "charge",
+        "how much"
+      ],
+      "review": "pending"
+    },
+    {
+      "module": "5.2",
+      "title": "The quality standard",
+      "text": "The owner is confirmed. They were insured at the time of the storm. A day and time are agreed. The policy will be ready for the inspector. Every web form field is complete, with none left as unsure.",
+      "keywords": [
+        "quality",
+        "lead",
+        "standard",
+        "unsure",
+        "insured",
+        "good lead"
+      ],
+      "review": "pending"
+    }
+  ],
+  "tryThese": [
+    "She wants to talk to her partner",
+    "He asks about premiums",
+    "What do I say first?",
+    "They say they're not interested",
+    "The occupant rents"
+  ]
+}

@@ -1,0 +1,388 @@
+{
+ "review": "pending",
+ "title": "The Field Manual",
+ "lead": "The full reference behind the field week. Every module links to the sections it draws on.",
+ "note": "Section list and opening lines from the Rebuild Relief Field Manual. In the full build each section opens in full.",
+ "groups": [
+  {
+   "id": "A",
+   "title": "Methodology & Frameworks"
+  },
+  {
+   "id": "B",
+   "title": "Scripts & Pitch Content"
+  },
+  {
+   "id": "C",
+   "title": "Coaching Concepts"
+  }
+ ],
+ "sections": [
+  {
+   "id": "A1",
+   "title": "The Three Pillars: Pitch, Pace, Attitude",
+   "summary": "Every performance problem in door-to-door sales traces back to one of three things: and knowing which one it is tells you exactly what to fix.",
+   "review": "pending"
+  },
+  {
+   "id": "A2",
+   "title": "The Three Tens",
+   "summary": "Before a customer moves forward, three certainty scores must each reach 10/10: and any objection is simply a signal that one of them hasn't.",
+   "review": "pending"
+  },
+  {
+   "id": "A3",
+   "title": "The Straight Line Selling Framework",
+   "summary": "Point A to Point B is the straight line: every conversation should move toward the close, and the rep's job is to keep it there.",
+   "review": "pending"
+  },
+  {
+   "id": "A4",
+   "title": "The 1% / Marginal Gains Model",
+   "summary": "Success in D2D is not one big technique: it is twenty small improvements stacked together, each compound-growing the next.",
+   "review": "pending"
+  },
+  {
+   "id": "A5",
+   "title": "Pre-Suasion",
+   "summary": "You are already selling before you speak: the sale starts the moment you enter the suburb.",
+   "review": "pending"
+  },
+  {
+   "id": "A6",
+   "title": "Authority and Comfort: The Dual Customer Questions",
+   "summary": "Every customer at every door is silently asking two questions: is this person credible, and am I safe with them: and you must answer both before you say a word.",
+   "review": "pending"
+  },
+  {
+   "id": "A7",
+   "title": "The Law of Averages: 5/45/45/5 Model",
+   "summary": "Any population of prospects breaks down into four groups: and your job is to find the 45% who are persuadable, not convert everyone.",
+   "review": "pending"
+  },
+  {
+   "id": "A8",
+   "title": "Elicitation: The False Assumption Technique",
+   "summary": "A qualifying technique that bypasses defensive responses by making a false assumption: because people are hardwired to correct inaccurate information.",
+   "review": "pending"
+  },
+  {
+   "id": "A9",
+   "title": "Rapport vs Likeability: The Misconception",
+   "summary": "Rapport is not likeability: it is intelligence-gathering, and over-familiarity signals you are not there for a serious reason.",
+   "review": "pending"
+  },
+  {
+   "id": "A10",
+   "title": "The Schumacher Principle: Best Bend, Not Best Lap",
+   "summary": "Excellence is assembled from the best performers in each specific area: not copied wholesale from one person.",
+   "review": "pending"
+  },
+  {
+   "id": "A11",
+   "title": "Three Types of Yes",
+   "summary": "There are three kinds of yes: and two of them mean nothing. Knowing which one you have changes what you do next.",
+   "review": "pending"
+  },
+  {
+   "id": "A12",
+   "title": "Systems Thinking: The System Does Not Lie",
+   "summary": "You do not rise to the level of your goals: you fall to the level of your systems. Tracking twice a day turns guesswork into diagnosis.",
+   "review": "pending"
+  },
+  {
+   "id": "A13",
+   "title": "The Six KPIs: Know Your Numbers",
+   "summary": "Six numbers tracked twice a day reveal exactly where you are losing: opener, qualifying, delivery, or close, so you fix the real problem, not the symptom.",
+   "review": "pending"
+  },
+  {
+   "id": "A14",
+   "title": "What Makes a Career Worth Showing Up For",
+   "summary": "Three conditions: autonomy, complexity, and effort-reward correlation, determine whether D2D becomes a career or a grind.",
+   "review": "pending"
+  },
+  {
+   "id": "A15",
+   "title": "The Coaching Methodology: Diagnose Before You Coach",
+   "summary": "Data-driven diagnosis before skill intervention: the numbers tell you where to focus, so the coaching conversation is grounded in fact, not instinct.",
+   "review": "pending"
+  },
+  {
+   "id": "A16",
+   "title": "The Objection Handling Sequence",
+   "summary": "A six-step framework that turns post-pitch resistance into diagnostic information: because every objection is a certainty gap, not an argument to win.",
+   "review": "pending"
+  },
+  {
+   "id": "A17",
+   "title": "The Blemish Effect",
+   "summary": "Volunteering one small negative before the prospect finds it themselves makes the rest of your pitch more believable: because honesty signals are more powerful than perfect claims.",
+   "review": "pending"
+  },
+  {
+   "id": "A18",
+   "title": "Creating Demand Before the Close",
+   "summary": "If a prospect is not motivated to act even if damage is found, the close will fail: demand must be built earlier in the conversation through questions, not statements.",
+   "review": "pending"
+  },
+  {
+   "id": "A19",
+   "title": "The Close",
+   "summary": "The transition from verbal agreement to signed engagement: the moment most reps rush or avoid entirely.",
+   "review": "pending"
+  },
+  {
+   "id": "A20",
+   "title": "The Deflect and Loop",
+   "summary": "When a prospect objects after a full pitch, the mechanic is not rebuttal: it is sidestep, certainty test, and loop back with targeted content to fill the gap.",
+   "review": "pending"
+  },
+  {
+   "id": "A21",
+   "title": "The Tritonal Close",
+   "summary": "The close is a three-tone sequence: Absolute Certainty into Utter Sincerity into Reasonable Man, that leads the prospect across the line without pressure.",
+   "review": "pending"
+  },
+  {
+   "id": "A22",
+   "title": "The Communication Hierarchy",
+   "summary": "When words and tone conflict, people trust the tone every time: which means how you say something always overrides what you say.",
+   "review": "pending"
+  },
+  {
+   "id": "B1",
+   "title": "The Intro Formula: WHO-WHAT-WHY",
+   "summary": "Your first four seconds set the frame for everything that follows: WHO you are, WHAT you do, WHY you are here, delivered with no hesitation.",
+   "review": "pending"
+  },
+  {
+   "id": "B2",
+   "title": "The Pre-Emptive Strike",
+   "summary": "Name the objection before they raise it: you take the sting out of it and signal that you have nothing to hide.",
+   "review": "pending"
+  },
+  {
+   "id": "B3",
+   "title": "Qualification: Intelligence Gathering Questions",
+   "summary": "The questions that tell you whether it is worth pitching: asked fast, before you commit your best energy to a door that was never going to close.",
+   "review": "pending"
+  },
+  {
+   "id": "B4",
+   "title": "Qualification: Elicitation Applications",
+   "summary": "The false assumption technique applied to qualifying: getting real answers without asking direct questions that invite rehearsed deflections.",
+   "review": "pending"
+  },
+  {
+   "id": "B5",
+   "title": "The Door Process: Field Sequence",
+   "summary": "The end-to-end sequence from the moment you approach the property to the moment you leave: what happens and in what order.",
+   "review": "pending"
+  },
+  {
+   "id": "B6",
+   "title": "Full Updated Opener (Option 1: Direct)",
+   "summary": "The primary opener for residential doors: direct, authority-first, designed for homeowners who open the door expecting a salesperson.",
+   "review": "pending"
+  },
+  {
+   "id": "B7",
+   "title": "Full Updated Opener (Option 2: After 'No Damage')",
+   "summary": "The secondary opener for doors where the homeowner immediately claims no damage: keeps you in the conversation long enough to qualify properly.",
+   "review": "pending"
+  },
+  {
+   "id": "B8",
+   "title": "The Service Script: Full Sequence",
+   "summary": "The complete pitch: from introduction through inspection close, with every key line, pause point, and transition mapped out.",
+   "review": "pending"
+  },
+  {
+   "id": "B9",
+   "title": "Tonality Patterns",
+   "summary": "Five tonal tools for delivering the script with certainty: the patterns that carry more meaning than the words themselves.",
+   "review": "pending"
+  },
+  {
+   "id": "B10",
+   "title": "Voice and Delivery Tools",
+   "summary": "Register, timbre, pace, pitch, volume, prosody: six voice tools that determine whether authority lands or disappears at the door.",
+   "review": "pending"
+  },
+  {
+   "id": "B11",
+   "title": "No-Oriented Questions",
+   "summary": "Questions framed so the answer 'no' actually moves the sale forward: because 'no' feels safe to people, and safe people engage.",
+   "review": "pending"
+  },
+  {
+   "id": "B12",
+   "title": "The 60-Second Permission Frame",
+   "summary": "Asking for a defined window of time before the pitch: it sets expectations, reduces pressure, and increases the probability of a hearing.",
+   "review": "pending"
+  },
+  {
+   "id": "B13",
+   "title": "Objection Handling: 'We've Already Had It Checked'",
+   "summary": "The script for the most common objection in hail damage territory: reframing what 'already checked' means and what it misses.",
+   "review": "pending"
+  },
+  {
+   "id": "B14",
+   "title": "The Seam Damage Reframe",
+   "summary": "Using the seam as a visible, tangible proof point: the objection handler that works because it shows rather than tells.",
+   "review": "pending"
+  },
+  {
+   "id": "B15",
+   "title": "Objection Handling: 'We're Not Interested'",
+   "summary": "The early-door shutdown: the script for the homeowner who tries to close the conversation before it has started.",
+   "review": "pending"
+  },
+  {
+   "id": "B16",
+   "title": "Body Language and Field Authority",
+   "summary": "What you communicate with your body before and during the conversation: the non-verbal layer that runs under every word you say.",
+   "review": "pending"
+  },
+  {
+   "id": "B17",
+   "title": "Objection Handling: Demand and Diagnostic Lines",
+   "summary": "Lines that create urgency around the inspection without manufacturing pressure: anchored in the real consequence of an unchecked roof.",
+   "review": "pending"
+  },
+  {
+   "id": "B18",
+   "title": "The Door: Start to Finish",
+   "summary": "What a great door looks like end to end: the whole sequence running together as a rep would actually experience it, from the moment they walk up the path to the moment they leave with a signed engagement letter.",
+   "review": "pending"
+  },
+  {
+   "id": "B19",
+   "title": "Objection Scripts: The Deflect and Loop Applied",
+   "summary": "All seventeen Rebuild Relief objections mapped to three certainty buckets: with the Deflect and Loop mechanic applied to each one.",
+   "review": "pending"
+  },
+  {
+   "id": "B20",
+   "title": "Three Tonal Modes",
+   "summary": "Three operating registers: FM DJ, Accommodator, Assertive, and the 80/15/5 ratio that governs how and when to use each one at the door.",
+   "review": "pending"
+  },
+  {
+   "id": "B21",
+   "title": "The Familiarisation Upflection",
+   "summary": "Two rising inflections in the intro: on the prospect's name, then on your own, pre-create a sense of familiarity before a single question is asked.",
+   "review": "pending"
+  },
+  {
+   "id": "B22",
+   "title": "The Intrigue Pattern",
+   "summary": "Dropping pace and voice at the WHY element of the intro triggers the brain's response to privileged information: the listener leans in.",
+   "review": "pending"
+  },
+  {
+   "id": "B23",
+   "title": "Objection Handling: 'I'll Go Directly to My Insurer'",
+   "summary": "",
+   "review": "pending"
+  },
+  {
+   "id": "C1",
+   "title": "Qualifying Fast Protects Your Energy",
+   "summary": "Sifting quickly through non-qualifiers is not laziness: it is the discipline that keeps you sharp for the doors that can actually close.",
+   "review": "pending"
+  },
+  {
+   "id": "C2",
+   "title": "Self-Diagnosis, Not Witch Hunts",
+   "summary": "When results are down, the first question is always what you control: not territory, weather, or timing.",
+   "review": "pending"
+  },
+  {
+   "id": "C3",
+   "title": "Context Switching Is a Real Cost",
+   "summary": "Every time you shift mental gears mid-session: from admin to selling, from a bad call to the next door, you pay a performance tax.",
+   "review": "pending"
+  },
+  {
+   "id": "C4",
+   "title": "The Gold Rush Problem",
+   "summary": "Post-storm windfalls create habits that work in windfalls and fail everywhere else: the easiest period is often the most dangerous for development.",
+   "review": "pending"
+  },
+  {
+   "id": "C5",
+   "title": "Empathy Level: The 5.5 Principle",
+   "summary": "On a scale of 1–10, your empathy should sit at about 5.5: enough to connect, not so much that a bad door takes a piece of you.",
+   "review": "pending"
+  },
+  {
+   "id": "C6",
+   "title": "Repetition Over Innovation",
+   "summary": "The rep who runs the same clean script a hundred times will beat the rep who improvises something brilliant once.",
+   "review": "pending"
+  },
+  {
+   "id": "C7",
+   "title": "Bounce-Back Rate as the Real Performance Metric",
+   "summary": "Not how many times you get knocked down: how many doors it takes you to recover. That gap is what separates good reps from great ones.",
+   "review": "pending"
+  },
+  {
+   "id": "C8",
+   "title": "Standardisation as a Training Priority",
+   "summary": "The team improves when everyone is running the same play: deviation makes coaching impossible and benchmarking meaningless.",
+   "review": "pending"
+  },
+  {
+   "id": "C9",
+   "title": "The Hybrid Team Advantage",
+   "summary": "A team that combines different experience levels and skill profiles will consistently outperform a homogeneous one: if managed correctly.",
+   "review": "pending"
+  },
+  {
+   "id": "C10",
+   "title": "Referral and Retention Strategy",
+   "summary": "The moment post-close trust is highest is the best time to ask for a referral: most reps miss this window entirely.",
+   "review": "pending"
+  },
+  {
+   "id": "C11",
+   "title": "Confirmation Bias in the Field",
+   "summary": "Once a rep decides a street is dead, their brain starts unconsciously filtering every interaction to prove them right: even when it isn't.",
+   "review": "pending"
+  },
+  {
+   "id": "C12",
+   "title": "Slow Down to Speed Up",
+   "summary": "Rushing the pitch is almost always counterproductive: slowing down at key moments signals certainty, builds trust, and shortens the close.",
+   "review": "pending"
+  },
+  {
+   "id": "C13",
+   "title": "The Pre-Door Confidence Reset",
+   "summary": "A simple internal reset before each door that disconnects the current prospect from whatever happened at the last one.",
+   "review": "pending"
+  },
+  {
+   "id": "C14",
+   "title": "The New ABC: Achievement, Buoyancy, Clarity",
+   "summary": "The three internal conditions that make a rep naturally persuasive: not through technique, but through the way they approach the conversation.",
+   "review": "pending"
+  },
+  {
+   "id": "C15",
+   "title": "The Consistency Trap: Why Homeowners Defend Positions They Don't Believe",
+   "summary": "Once a homeowner has stated a position out loud, they are no longer protecting an opinion: they are protecting an identity. The defence mechanism is not the objection itself. It is the psychological cost of admitting they were wrong.",
+   "review": "pending"
+  },
+  {
+   "id": "C16",
+   "title": "The Influence Stack: How Professional Persuasion Works in Layers",
+   "summary": "High-level persuasion is not one technique applied with force: it is five mechanisms applied in sequence, each one conditioning the person for the next. Understanding the stack tells you why elements of your approach work, and how to strengthen each layer deliberately.",
+   "review": "pending"
+  }
+ ]
+}

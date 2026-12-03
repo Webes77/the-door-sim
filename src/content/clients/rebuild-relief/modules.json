@@ -1,0 +1,108 @@
+{
+  "review": "pending",
+  "mock": "A mock module in this concept. The full build opens it.",
+  "art": {
+    "1": "art/rebuild/hero.jpg",
+    "2": "art/rebuild/day2.jpg",
+    "3": "art/rebuild/day3.jpg",
+    "4": "art/rebuild/homeowner1/sceptical.jpg",
+    "5": "art/rebuild/day5.jpg"
+  },
+  "modules": [
+    {
+      "id": "1.1",
+      "title": "Prospecting",
+      "day": 1,
+      "play": "",
+      "fm": [
+        "A7",
+        "C1"
+      ]
+    },
+    {
+      "id": "1.2",
+      "title": "The Introduction",
+      "day": 1,
+      "play": "",
+      "fm": [
+        "B1",
+        "B16"
+      ]
+    },
+    {
+      "id": "1.3",
+      "title": "Recording Every Door",
+      "day": 1,
+      "play": "",
+      "fm": []
+    },
+    {
+      "id": "2.1",
+      "title": "Qualifying the Homeowner",
+      "day": 2,
+      "play": "",
+      "fm": [
+        "B3"
+      ]
+    },
+    {
+      "id": "2.2",
+      "title": "The 5-5-10 and Reference Points",
+      "day": 2,
+      "play": "",
+      "fm": []
+    },
+    {
+      "id": "3.1",
+      "title": "Presenting Features and Benefits",
+      "day": 3,
+      "play": "",
+      "fm": []
+    },
+    {
+      "id": "3.2",
+      "title": "Closing for the Inspection",
+      "day": 3,
+      "play": "",
+      "fm": [
+        "A19"
+      ]
+    },
+    {
+      "id": "4.1",
+      "title": "Handling the First Objection",
+      "day": 4,
+      "play": "first-no",
+      "fm": [
+        "A2",
+        "A20"
+      ]
+    },
+    {
+      "id": "4.2",
+      "title": "Common Objections",
+      "day": 4,
+      "play": "genuine-no",
+      "fm": [
+        "B13",
+        "B19"
+      ]
+    },
+    {
+      "id": "5.1",
+      "title": "Consolidating the Booking",
+      "day": 5,
+      "play": "",
+      "fm": []
+    },
+    {
+      "id": "5.2",
+      "title": "Securing a Quality Lead",
+      "day": 5,
+      "play": "",
+      "fm": [
+        "B3"
+      ]
+    }
+  ]
+}

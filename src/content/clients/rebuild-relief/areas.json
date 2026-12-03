@@ -1,0 +1,641 @@
+{
+  "review": "pending",
+  "title": "Read the street",
+  "kicker": "Advanced training · Area prep",
+  "lead": "Area prep is learning to read a street before you knock. You hear a short briefing about a made-up area, then pick the opening line that suits it.",
+  "how": "Some openers fit this area and some do not. Tap a line to see why.",
+  "pick": "Which openers fit this area?",
+  "fits": "Fits",
+  "not": "Does not fit",
+  "next": "Next area",
+  "again": "Start again",
+  "done": "Area prep done",
+  "score": "{n} of {t} picks were right first time.",
+  "intel": "Street intel",
+  "nav": "Area prep",
+  "card": {
+    "title": "Area prep: read the street",
+    "p": "Seven made-up areas, read out, from a storm two weeks old to a street worked for six months. Pick the opener that suits each one.",
+    "cta": "Open area prep"
+  },
+  "note": "These are examples for practice, not real intel. The lines come from the manual and the team's own calls.",
+  "cases": [
+    {
+      "id": "new-fresh",
+      "name": "New storm, fresh street",
+      "intel": [
+        {
+          "k": "The storm",
+          "v": "Two weeks ago. Hail."
+        },
+        {
+          "k": "This street",
+          "v": "Nobody has knocked here yet."
+        },
+        {
+          "k": "Nearby",
+          "v": "No inspection of ours near here today."
+        }
+      ],
+      "options": [
+        {
+          "text": "Hey, how are you going? {name} here from Rebuild Relief. Look, I know you've probably had a few companies knock lately, so I'll keep it quick. I'm guessing when you had it checked after the storm they said everything looked fine?",
+          "cite": "Field Manual B6",
+          "fit": false,
+          "why": "Nobody has knocked here, so there is no objection to name. The manual's strike is for worked streets: \"In areas that have been heavily worked, some homeowners have assembled their response before you arrive.\"",
+          "whySrc": "Field Manual B7"
+        },
+        {
+          "text": "Hey, my name's {name}. I'm from Rebuild Relief. We've just done a few roof inspections off that hail storm that came through about two weeks ago. Just out of curiosity, were you home at the time of the hail storm?",
+          "cite": "Team call, 1 December 2026",
+          "fit": true,
+          "why": "\"Were you home at the time of the hail storm\" works \"because it's fresh, because it's recent.\"",
+          "whySrc": "Team call, 1 December 2026"
+        },
+        {
+          "text": "Good morning, {name} from Rebuild Relief. We've just completed an inspection around the corner and found hail damage from the recent storm, so I'm letting the neighbours know while we're here. Have you had your roof checked?",
+          "cite": "Module 1.2",
+          "fit": false,
+          "why": "\"Use this only when it is true.\" There is no inspection of ours nearby today.",
+          "whySrc": "Module 1.2"
+        },
+        {
+          "text": "Hey, my name's {name}. I'm from Rebuild Relief. Just done a few inspections in the area for the hail storm. Just out of curiosity, have you had anyone independent and professionally trained to check your roof?",
+          "cite": "Team call, 1 December 2026",
+          "fit": false,
+          "why": "This storm is fresh. The independent-check question is the one for older storms: \"If it's fresh, I'm just saying were you home at the time of the hail storm.\"",
+          "whySrc": "Team call, 1 December 2026"
+        }
+      ],
+      "place": "Laidley",
+      "brief": "Training case study. Today you're in Laidley. The hail came through two weeks ago, so it's fresh in everyone's mind and people will talk about it. Metal roofs on most of these streets. Nobody has knocked here yet, so there's no wall to get past and no reason to mention other companies. We have no inspection nearby today, so don't say we do. Expect people to tell you the roof looks fine from the ground. Open by asking if they were home when the storm hit, and let them talk. Your job in this case study is to pick the opener that fits the street.",
+      "audio": "voice/rebuild/brief/new-fresh.mp3",
+      "art": "art/rebuild/areas/new-fresh.jpg"
+    },
+    {
+      "id": "new-near",
+      "name": "New storm, a job around the corner",
+      "intel": [
+        {
+          "k": "The storm",
+          "v": "Two weeks ago. Hail."
+        },
+        {
+          "k": "This street",
+          "v": "One other company started here yesterday."
+        },
+        {
+          "k": "Nearby",
+          "v": "We completed an inspection around the corner this morning and found hail damage."
+        }
+      ],
+      "options": [
+        {
+          "text": "Good morning, {name} from Rebuild Relief. We've just completed an inspection around the corner and found hail damage from the recent storm, so I'm letting the neighbours know while we're here. Have you had your roof checked?",
+          "cite": "Module 1.2",
+          "fit": true,
+          "why": "\"Use this only when it is true.\" Here it is true.",
+          "whySrc": "Module 1.2"
+        },
+        {
+          "text": "Hi, I'm from Rebuild Relief. We're doing free roof inspections in the area, and if we find any damage we can...",
+          "cite": "Module 1.2, the weak example",
+          "fit": false,
+          "why": "\"It opens with the offer and asks nothing. The conversation is over before it starts.\"",
+          "whySrc": "Module 1.2"
+        },
+        {
+          "text": "Hey, my name's {name}. I'm from Rebuild Relief. We've just done a few roof inspections off that hail storm that came through about two weeks ago. Just out of curiosity, were you home at the time of the hail storm?",
+          "cite": "Team call, 1 December 2026",
+          "fit": true,
+          "why": "\"Were you home at the time of the hail storm\" works \"because it's fresh, because it's recent.\"",
+          "whySrc": "Team call, 1 December 2026"
+        },
+        {
+          "text": "Hi, my name's {name}, Rebuild Relief. The reason I am in the area today is we're helping the last few homeowners in this area who haven't been assessed yet.",
+          "cite": "Field Manual B1",
+          "fit": false,
+          "why": "\"Only use this when it is factually true. If the crew is not genuinely wrapping up the area, do not use this line.\"",
+          "whySrc": "Field Manual B1"
+        }
+      ],
+      "place": "Plainland",
+      "brief": "Training case study. Today you're in Plainland. The storm was two weeks ago, so it's fresh. One other company started here yesterday, so you won't be the first knock at every door, but it hasn't been worked hard. This morning our inspector finished a roof around the corner and found hail damage. That's true, so use it: the neighbours will want to know. Expect questions about what was found. Don't name the house or the owner. Open with what's true, or ask if they were home for the storm. Your job in this case study is to pick the opener that fits the street.",
+      "audio": "voice/rebuild/brief/new-near.mp3",
+      "art": "art/rebuild/areas/new-near.jpg"
+    },
+    {
+      "id": "old-worked",
+      "name": "Six months on, heavily worked",
+      "intel": [
+        {
+          "k": "The storm",
+          "v": "Six months ago. Hail."
+        },
+        {
+          "k": "This street",
+          "v": "Heavily worked. Three companies have been through this fortnight."
+        },
+        {
+          "k": "Nearby",
+          "v": "No inspection of ours near here today."
+        }
+      ],
+      "options": [
+        {
+          "text": "Hey, my name's {name}. I'm from Rebuild Relief. We've just done a few roof inspections off that hail storm that came through about two weeks ago. Just out of curiosity, were you home at the time of the hail storm?",
+          "cite": "Team call, 1 December 2026",
+          "fit": false,
+          "why": "\"If it's more than say two months old, three months old, people don't remember as much. So I wouldn't be opening with that question.\"",
+          "whySrc": "Team call, 1 December 2026"
+        },
+        {
+          "text": "Hey, how are you going? {name} here from Rebuild Relief. Look, I know you've probably had a few companies knock lately, so I'll keep it quick. I'm guessing when you had it checked after the storm they said everything looked fine?",
+          "cite": "Field Manual B6",
+          "fit": true,
+          "why": "In areas that have been heavily worked, some homeowners have assembled their response before you arrive.",
+          "whySrc": "Field Manual B7"
+        },
+        {
+          "text": "Good morning, {name} from Rebuild Relief. We've just completed an inspection around the corner and found hail damage from the recent storm, so I'm letting the neighbours know while we're here. Have you had your roof checked?",
+          "cite": "Module 1.2",
+          "fit": false,
+          "why": "\"Use this only when it is true.\" There is no inspection of ours nearby today.",
+          "whySrc": "Module 1.2"
+        },
+        {
+          "text": "Hey, my name's {name}. I'm from Rebuild Relief. Just done a few inspections in the area for the hail storm. Just out of curiosity, have you had anyone independent and professionally trained to check your roof?",
+          "cite": "Team call, 1 December 2026",
+          "fit": true,
+          "why": "\"If it's not fresh, I'm asking, have you had anyone professionally trained and independent to check your roof.\"",
+          "whySrc": "Team call, 1 December 2026"
+        }
+      ],
+      "place": "Gatton",
+      "brief": "Training case study. Today you're in Gatton. The hail came through six months ago, so nobody is talking about it any more and most people think their roof is fine. Metal roofs right through these streets. It has been heavily worked: three companies have been down this street in the last fortnight. Expect a wall before you finish your first sentence, and expect to hear, we've already had it checked. That's predictable, so it's preventable. Name it before they do, keep it quick, and ask whether anyone independent and professionally trained has been up there. Your job in this case study is to pick the opener that fits the street.",
+      "audio": "voice/rebuild/brief/old-worked.mp3",
+      "art": "art/rebuild/areas/old-worked.jpg"
+    },
+    {
+      "id": "old-checked",
+      "name": "Six months on, and they have had it checked",
+      "intel": [
+        {
+          "k": "The storm",
+          "v": "Six months ago. Hail."
+        },
+        {
+          "k": "This street",
+          "v": "Heavily worked. Three companies have been through this fortnight."
+        },
+        {
+          "k": "Nearby",
+          "v": "No inspection of ours near here today."
+        },
+        {
+          "k": "Their first words",
+          "v": "\"We've already had it checked. No damage.\""
+        }
+      ],
+      "options": [
+        {
+          "text": "Completely get that, and I'm not here to tell you there's definitely something there. When they came out, I'm assuming it was a pretty thorough check, got up on the roof with a checklist and everything?",
+          "cite": "Field Manual B7",
+          "fit": true,
+          "why": "\"Use this when the prospect has already told you they have had it checked and nothing was found. You are not arguing with them. You are opening a second door.\"",
+          "whySrc": "Field Manual B7"
+        },
+        {
+          "text": "Hey, my name's {name}. I'm from Rebuild Relief. Just done a few inspections in the area for the hail storm. Just out of curiosity, have you had anyone independent and professionally trained to check your roof?",
+          "cite": "Team call, 1 December 2026",
+          "fit": false,
+          "why": "They have just told you they had it checked. \"Once someone says 'no damage' out loud, they have committed to a position. The fix is elicitation, not rebuttal.\"",
+          "whySrc": "Field Manual B13"
+        },
+        {
+          "text": "I know you've probably had a few companies come through lately. Let me tell you why I'm still here.",
+          "cite": "Field Manual B13",
+          "fit": true,
+          "why": "The manual's pre-emptive strike for this objection, before the elicitation.",
+          "whySrc": "Field Manual B13"
+        },
+        {
+          "text": "Hey, my name's {name}. I'm from Rebuild Relief. We've just done a few roof inspections off that hail storm that came through about two weeks ago. Just out of curiosity, were you home at the time of the hail storm?",
+          "cite": "Team call, 1 December 2026",
+          "fit": false,
+          "why": "\"If it's more than say two months old, three months old, people don't remember as much. So I wouldn't be opening with that question.\"",
+          "whySrc": "Team call, 1 December 2026"
+        }
+      ],
+      "place": "Gatton",
+      "brief": "Training case study. You're still in Gatton, six months after the storm, on a street that's been worked hard. The homeowner opens the door and says straight away: we've already had it checked, no damage. They've said it out loud now, so they'll defend it. Don't argue and don't correct them. Most checks out here were a quick look, not someone on the roof with a checklist. Your job is to open a second door: agree with them first, then ask how thorough the check was.",
+      "audio": "voice/rebuild/brief/old-checked.mp3",
+      "art": "art/rebuild/areas/old-checked.jpg"
+    },
+    {
+      "id": "old-quiet",
+      "name": "Old storm, quiet street",
+      "intel": [
+        {
+          "k": "The storm",
+          "v": "Seven months ago. Hail."
+        },
+        {
+          "k": "This street",
+          "v": "Out of the way. Nobody has worked it."
+        },
+        {
+          "k": "Nearby",
+          "v": "No inspection of ours near here today."
+        }
+      ],
+      "options": [
+        {
+          "text": "Hi, my name's {name}, Rebuild Relief. The reason I am in the area today is we're helping the last few homeowners in this area who haven't been assessed yet.",
+          "cite": "Field Manual B1",
+          "fit": false,
+          "why": "\"Only use this when it is factually true. If the crew is not genuinely wrapping up the area, do not use this line.\"",
+          "whySrc": "Field Manual B1"
+        },
+        {
+          "text": "Hey, how are you going? {name} here from Rebuild Relief. Look, I know you've probably had a few companies knock lately, so I'll keep it quick. I'm guessing when you had it checked after the storm they said everything looked fine?",
+          "cite": "Field Manual B6",
+          "fit": false,
+          "why": "Nobody has knocked here, so there is no objection to name. The manual's strike is for worked streets: \"In areas that have been heavily worked, some homeowners have assembled their response before you arrive.\"",
+          "whySrc": "Field Manual B7"
+        },
+        {
+          "text": "Hey, my name's {name}. I'm from Rebuild Relief. Just done a few inspections in the area for the hail storm. Just out of curiosity, have you had anyone independent and professionally trained to check your roof?",
+          "cite": "Team call, 1 December 2026",
+          "fit": true,
+          "why": "\"If it's not fresh, I'm asking, have you had anyone professionally trained and independent to check your roof.\"",
+          "whySrc": "Team call, 1 December 2026"
+        },
+        {
+          "text": "Hey, my name's {name}. I'm from Rebuild Relief. We've just done a few roof inspections off that hail storm that came through about two weeks ago. Just out of curiosity, were you home at the time of the hail storm?",
+          "cite": "Team call, 1 December 2026",
+          "fit": false,
+          "why": "\"If it's more than say two months old, three months old, people don't remember as much. So I wouldn't be opening with that question.\"",
+          "whySrc": "Team call, 1 December 2026"
+        }
+      ],
+      "place": "Helidon",
+      "brief": "Training case study. Today you're in Helidon. The storm was seven months ago, so people have stopped thinking about it. It's out of the way and nobody has worked it, so they haven't heard the pitch and there's no wall. Don't talk about other companies, because there haven't been any. Expect to hear, it was ages ago, we're fine. Don't ask if they were home for the storm. They won't remember it well. Ask whether anyone independent and professionally trained has checked the roof. Your job in this case study is to pick the opener that fits the street.",
+      "audio": "voice/rebuild/brief/old-quiet.mp3",
+      "art": "art/rebuild/areas/old-quiet.jpg"
+    },
+    {
+      "id": "wrapping",
+      "name": "Wrapping up the area",
+      "intel": [
+        {
+          "k": "The storm",
+          "v": "Four months ago. Hail."
+        },
+        {
+          "k": "This street",
+          "v": "Most of the street has been assessed."
+        },
+        {
+          "k": "Nearby",
+          "v": "The crew is finishing this area this week. A roof was finished up the street yesterday."
+        }
+      ],
+      "options": [
+        {
+          "text": "Hi, my name's {name}, Rebuild Relief. The reason I am in the area today is we've just finished a roof up the street and we're checking surrounding properties.",
+          "cite": "Field Manual B1",
+          "fit": true,
+          "why": "One of the manual's two WHY lines. A roof was finished up the street yesterday, so it is true.",
+          "whySrc": "Field Manual B1"
+        },
+        {
+          "text": "Hey, my name's {name}. I'm from Rebuild Relief. We've just done a few roof inspections off that hail storm that came through about two weeks ago. Just out of curiosity, were you home at the time of the hail storm?",
+          "cite": "Team call, 1 December 2026",
+          "fit": false,
+          "why": "\"If it's more than say two months old, three months old, people don't remember as much. So I wouldn't be opening with that question.\"",
+          "whySrc": "Team call, 1 December 2026"
+        },
+        {
+          "text": "Hi, my name's {name}, Rebuild Relief. The reason I am in the area today is we're helping the last few homeowners in this area who haven't been assessed yet.",
+          "cite": "Field Manual B1",
+          "fit": true,
+          "why": "\"Only use this when it is factually true.\" The crew is finishing this area this week, so it is.",
+          "whySrc": "Field Manual B1"
+        },
+        {
+          "text": "Hi, I'm from Rebuild Relief. We're doing free roof inspections in the area, and if we find any damage we can...",
+          "cite": "Module 1.2, the weak example",
+          "fit": false,
+          "why": "\"It opens with the offer and asks nothing. The conversation is over before it starts.\"",
+          "whySrc": "Module 1.2"
+        }
+      ],
+      "place": "Withcott",
+      "brief": "Training case study. Today you're in Withcott. The storm was four months ago and most of this street has already been assessed. Our crew finishes this area this week, and yesterday a roof was finished just up the street. Both of those are true, so you can say them. Expect people who've watched the work going on and wondered about their own roof. Tell them why you're here: you're checking the last few homes before the crew moves on. Your job in this case study is to pick the opener that fits the street.",
+      "audio": "voice/rebuild/brief/wrapping.mp3",
+      "art": "art/rebuild/areas/wrapping.jpg"
+    },
+    {
+      "id": "social",
+      "name": "Fresh storm, crowded, and a post going round",
+      "place": "An hour inland",
+      "brief": "Training case study. Today you're an hour inland. The storm is a week old and the hail was big, so every company knows about it. You'll be the fourth or fifth through, and there's a post on the local community page warning about door knockers. Expect to have it shown to you. Don't panic, and don't message the team about it. Name it at the door with a light touch, keep going, and count how many doors actually raise it. After a couple of hours, give your team leader the count. Your job in this case study is to pick the opener that fits the street.",
+      "audio": "voice/rebuild/brief/social.mp3",
+      "intel": [
+        {
+          "k": "The storm",
+          "v": "One week ago. Hail."
+        },
+        {
+          "k": "This street",
+          "v": "You are the fourth or fifth company through. A post on the local community page warns about door knockers."
+        },
+        {
+          "k": "Nearby",
+          "v": "No inspection of ours near here today."
+        }
+      ],
+      "options": [
+        {
+          "text": "Hey, how you doing? Listen, I understand there's a social media post going around. Trust me, I haven't put a Rebuild top on today to come around and scam people.",
+          "cite": "Trainer, 1 December 2026",
+          "fit": true,
+          "why": "\"What's predictable is preventable.\" Name it before they do, with a light touch: \"You make fun of it, you work through it.\"",
+          "whySrc": "Trainer, 1 December 2026"
+        },
+        {
+          "text": "Hi, I'm from Rebuild Relief. We're doing free roof inspections in the area, and if we find any damage we can...",
+          "cite": "Module 1.2, the weak example",
+          "fit": false,
+          "why": "\"It opens with the offer and asks nothing. The conversation is over before it starts.\"",
+          "whySrc": "Module 1.2"
+        },
+        {
+          "text": "Hey, how are you going? {name} here from Rebuild Relief. Look, I know you've probably had a few companies knock lately, so I'll keep it quick. I'm guessing when you had it checked after the storm they said everything looked fine?",
+          "cite": "Field Manual B6",
+          "fit": true,
+          "why": "In areas that have been heavily worked, some homeowners have assembled their response before you arrive.",
+          "whySrc": "Field Manual B7"
+        },
+        {
+          "text": "Good morning, {name} from Rebuild Relief. We've just completed an inspection around the corner and found hail damage from the recent storm, so I'm letting the neighbours know while we're here. Have you had your roof checked?",
+          "cite": "Module 1.2",
+          "fit": false,
+          "why": "\"Use this only when it is true.\" There is no inspection of ours nearby today.",
+          "whySrc": "Module 1.2"
+        }
+      ],
+      "art": "art/rebuild/areas/social.jpg"
+    }
+  ],
+  "hear": "Hear the briefing",
+  "stop": "Stop",
+  "case": "Case study",
+  "calls": {
+    "title": "Stay or move?",
+    "lead": "One bad door is not intel. Count it before you call it.",
+    "pick": "What do you do?",
+    "items": [
+      {
+        "id": "three",
+        "name": "Three in a row",
+        "brief": "Three homeowners in a row tell you another company was here last week.",
+        "options": [
+          {
+            "text": "Leave the area now.",
+            "cite": "",
+            "fit": false,
+            "why": "\"I always say quantify it.\" Three doors is not a pattern yet.",
+            "whySrc": "Trainer, 1 December 2026"
+          },
+          {
+            "text": "Keep knocking for a couple of hours and count how many doors raise it.",
+            "cite": "",
+            "fit": true,
+            "why": "\"I want you to go around for a couple of hours and let me know. Once I've got a couple of hours of data, then I go, okay.\"",
+            "whySrc": "Trainer, 1 December 2026"
+          },
+          {
+            "text": "Message the rest of the team so they know.",
+            "cite": "",
+            "fit": false,
+            "why": "\"One of the agents sees a social media post, tells everybody else out in the field, and all of a sudden everyone is freaking out about it.\"",
+            "whySrc": "Trainer, 1 December 2026"
+          }
+        ]
+      },
+      {
+        "id": "post",
+        "name": "The community post",
+        "brief": "A homeowner shows you a post on the local community page warning about door knockers.",
+        "options": [
+          {
+            "text": "Message the rest of the team so they know.",
+            "cite": "",
+            "fit": false,
+            "why": "\"There's always one very loud person about it who freaks everyone else out.\" Do not pass the panic on.",
+            "whySrc": "Trainer, 1 December 2026"
+          },
+          {
+            "text": "Leave the area now.",
+            "cite": "",
+            "fit": false,
+            "why": "\"Typically it dies down. It's not an issue.\" One post shown at one door is not a reason to go.",
+            "whySrc": "Trainer, 1 December 2026"
+          },
+          {
+            "text": "Keep knocking for a couple of hours and count how many doors raise it.",
+            "cite": "",
+            "fit": true,
+            "why": "\"I always say quantify it.\" Name the post at the door, keep going, and count how many doors raise it.",
+            "whySrc": "Trainer, 1 December 2026"
+          }
+        ]
+      },
+      {
+        "id": "counted",
+        "name": "Two hours, counted",
+        "brief": "You have counted for two hours. Most doors have raised the post, and it is getting in the way of every conversation.",
+        "options": [
+          {
+            "text": "Tell your team leader the count, and move until it dies down.",
+            "cite": "",
+            "fit": true,
+            "why": "\"If you're getting it consistently\", move: \"I would probably recommend that you move them until it dies down slightly.\"",
+            "whySrc": "Trainer, 1 December 2026"
+          },
+          {
+            "text": "Stay and push through every door.",
+            "cite": "",
+            "fit": false,
+            "why": "You have the data now. When it is consistent, the call is to move until it dies down.",
+            "whySrc": "Trainer, 1 December 2026"
+          },
+          {
+            "text": "Say nothing and leave quietly.",
+            "cite": "",
+            "fit": false,
+            "why": "The count is the intel. \"Once I've got a couple of hours of data, then I go, okay.\" Your team leader needs it.",
+            "whySrc": "Trainer, 1 December 2026"
+          }
+        ]
+      }
+    ]
+  },
+  "today": {
+    "kicker": "Training",
+    "headline": "Case study:",
+    "door": "genuine-no",
+    "art": "art/rebuild/areas/old-worked.jpg",
+    "label": "Case study briefing",
+    "steps": [
+      "Listen to the case study",
+      "Read the street intel",
+      "Practise the door",
+      "Get signed off"
+    ],
+    "cta": "Practise this door",
+    "more": "All seven case studies",
+    "note": "This is a practice scenario, not today's territory. Each case study gives you an area, its street intel and a door to practise."
+  },
+  "tiles": {
+    "title": "Everything in the hub",
+    "items": [
+      {
+        "to": "plays",
+        "t": "Role plays",
+        "p": "Talk to a homeowner at the door. They object back."
+      },
+      {
+        "to": "prep",
+        "t": "Area prep",
+        "p": "A spoken briefing for each area, then pick the opener that fits."
+      },
+      {
+        "to": "board",
+        "t": "Leaderboard",
+        "p": "Engagements signed, commission and records."
+      },
+      {
+        "to": "rules",
+        "t": "Compliance",
+        "p": "Ten rules, a declaration and a spoken check."
+      },
+      {
+        "to": "modules",
+        "t": "Modules",
+        "p": "The field week, day by day."
+      },
+      {
+        "to": "manual",
+        "t": "Field Manual",
+        "p": "Every section, linked from the training."
+      }
+    ]
+  },
+  "choose": "Seven case studies. Each one opens with a spoken briefing.",
+  "listen": "Listen first",
+  "stepsTitle": "How it works",
+  "steps": [
+    "Pick an area",
+    "Listen to the briefing",
+    "Read the street intel",
+    "Tap the openers that fit"
+  ],
+  "home": {
+    "kicker": "Rebuild Relief Training Hub",
+    "title": "What do you want to practise?",
+    "lead": "Tap one to start.",
+    "chips": {
+      "level": "Your level",
+      "pass": "Field pass"
+    },
+    "areas": [
+      {
+        "to": "plays",
+        "t": "Role plays",
+        "what": "Practise at the door",
+        "p": "Talk to a pretend homeowner. They push back, like a real one. Try it as many times as you like.",
+        "art": "art/rebuild/homeowner1/open.jpg",
+        "pos": "50% 12%"
+      },
+      {
+        "to": "prep",
+        "t": "Area prep",
+        "what": "Know the street before you knock",
+        "p": "Every street is different. Listen to a short briefing, then choose how you would start the chat.",
+        "art": "art/rebuild/areas/old-worked.jpg",
+        "pos": "50% 50%"
+      },
+      {
+        "to": "rules",
+        "t": "The rules",
+        "what": "What you must never say",
+        "p": "Ten rules. Read them, sign them, then show you know them out loud.",
+        "art": "art/rebuild/line.jpg",
+        "pos": "50% 40%"
+      },
+      {
+        "to": "modules",
+        "t": "Your first week",
+        "what": "What you learn each day",
+        "p": "Day by day, with a tick on everything you have passed.",
+        "art": "art/rebuild/areas/new-near.jpg",
+        "pos": "50% 40%"
+      },
+      {
+        "to": "manual",
+        "t": "Field Manual",
+        "what": "Look it up",
+        "p": "Stuck on what to say? Find the words for any situation.",
+        "art": "art/rebuild/roof.jpg",
+        "pos": "50% 40%"
+      },
+      {
+        "to": "board",
+        "t": "Leaderboard",
+        "what": "See where you sit",
+        "p": "Who is signing the most, and how far you are from the top.",
+        "art": "art/rebuild/areas/wrapping.jpg",
+        "pos": "50% 30%"
+      }
+    ],
+    "phone": {
+      "hi": "Hi",
+      "day": "Day {d} of your first week",
+      "next": "Next up",
+      "nextNote": "You talk. A pretend homeowner pushes back.",
+      "start": "Start role play",
+      "all": "See all role plays",
+      "pass": "Field pass",
+      "passCount": "{n} of {t}",
+      "rings": {
+        "declared": "Rules signed",
+        "drill": "Rules check",
+        "plays": "Doors",
+        "prep": "Area prep"
+      },
+      "more": "More training",
+      "tabs": {
+        "home": "Home",
+        "plays": "Role plays",
+        "prep": "Area prep",
+        "board": "Leaderboard",
+        "manual": "Manual"
+      }
+    }
+  },
+  "plays": {
+    "nav": "Role plays",
+    "kicker": "Training · Role plays",
+    "title": "Practise a door",
+    "lead": "A role play is practice. You talk to a pretend homeowner at their door and they push back, like a real one would. Nobody is watching. Try it as many times as you like.",
+    "steps": [
+      "Pick a door",
+      "Listen to the briefing",
+      "Have the conversation",
+      "See how you went"
+    ]
+  }
+}

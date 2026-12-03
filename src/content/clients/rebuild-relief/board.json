@@ -1,0 +1,214 @@
+{
+  "review": "pending",
+  "nav": "Leaderboard",
+  "kicker": "The board",
+  "title": "Leaderboard",
+  "lead": "Engagements signed and commission earned. Updated as the numbers come in.",
+  "sample": "Sample figures for this mockup, not real results. Reps are Rep A to Rep E, and your own row is a sample of a rep already in the field. Commission rules and real numbers come from Rebuild.",
+  "you": "You",
+  "week": {
+    "rows": [
+      {
+        "rep": "Rep C",
+        "rank": "Run",
+        "eng": 11,
+        "insp": 14,
+        "leads": 19,
+        "comm": 14300,
+        "streak": 6
+      },
+      {
+        "rep": "Rep A",
+        "rank": "Walk",
+        "eng": 9,
+        "insp": 12,
+        "leads": 17,
+        "comm": 11700,
+        "streak": 2
+      },
+      {
+        "rep": "Rep E",
+        "rank": "Walk",
+        "eng": 8,
+        "insp": 11,
+        "leads": 15,
+        "comm": 10400,
+        "streak": 4
+      },
+      {
+        "rep": "Rep B",
+        "rank": "Crawl",
+        "eng": 4,
+        "insp": 7,
+        "leads": 11,
+        "comm": 5200,
+        "streak": 0
+      },
+      {
+        "rep": "Rep D",
+        "rank": "Crawl",
+        "eng": 2,
+        "insp": 4,
+        "leads": 8,
+        "comm": 2600,
+        "streak": 1
+      }
+    ]
+  },
+  "ranks": {
+    "title": "Three levels",
+    "src": "Travis, on the call of 1 December 2026: \"learn to crawl, learn to walk and then to run\".",
+    "items": [
+      {
+        "name": "Crawl",
+        "p": "Signed off a role play with the answers shown (Level 1, Guided)."
+      },
+      {
+        "name": "Walk",
+        "p": "Signed off every role play saying it yourself, with prompts there if you need them (Level 2, Prompted)."
+      },
+      {
+        "name": "Run",
+        "p": "Cleared the field pass: every role play on your own, compliance, and area prep."
+      }
+    ],
+    "none": "Not started",
+    "now": "Your level"
+  },
+  "pass": {
+    "title": "Field pass",
+    "lead": "Tick all four and you are ready to go out and knock.",
+    "cleared": "Ready for the field",
+    "not": "Not ready for the field yet",
+    "open": "Open the field pass",
+    "items": {
+      "declared": "Sign the rules",
+      "drill": "Pass the rules check out loud",
+      "plays": "Pass every door on your own (Level 3)",
+      "prep": "Finish area prep"
+    },
+    "count": "{n} of {t} done"
+  },
+  "champion": {
+    "label": "Champion of the month",
+    "rep": "Rep C",
+    "when": "November 2026",
+    "line": "18 engagements signed. The month to beat."
+  },
+  "records": {
+    "title": "Records",
+    "note": "Every record has a name on it. Take one.",
+    "items": [
+      {
+        "t": "Most engagements in a month",
+        "rep": "Rep C",
+        "v": "18",
+        "n": 18,
+        "mine": "eng"
+      },
+      {
+        "t": "Biggest commission month",
+        "rep": "Rep C",
+        "v": "$23,400",
+        "n": 23400,
+        "mine": "comm"
+      },
+      {
+        "t": "Most leads in a day",
+        "rep": "Rep A",
+        "v": "4",
+        "n": 4,
+        "mine": ""
+      },
+      {
+        "t": "Longest run of days with an engagement",
+        "rep": "Rep E",
+        "v": "9 days",
+        "n": 9,
+        "mine": "streak"
+      }
+    ]
+  },
+  "month": "December 2026",
+  "target": {
+    "month": 20,
+    "label": "engagements this month",
+    "year": "$150K",
+    "yearNote": "The benchmark: one lead, one inspection and one engagement a day puts you on track for $150K a year.",
+    "src": "Team call, 1 December 2026"
+  },
+  "me": {
+    "eng": 7,
+    "insp": 10,
+    "leads": 13,
+    "comm": 9100,
+    "streak": 3,
+    "daysLeft": 7,
+    "today": [
+      {
+        "k": "Lead",
+        "n": 1,
+        "of": 1
+      },
+      {
+        "k": "Inspection",
+        "n": 1,
+        "of": 1
+      },
+      {
+        "k": "Engagement",
+        "n": 0,
+        "of": 1
+      }
+    ]
+  },
+  "labels": {
+    "signed": "Engagements signed",
+    "comm": "Commission",
+    "commMonth": "Commission this month",
+    "pace": "On pace for",
+    "year": "a year",
+    "of": "of",
+    "today": "Today: one, one, one",
+    "todayNote": "One lead, one inspection, one engagement.",
+    "behind": "{n} more to pass {rep}",
+    "lead": "You lead the board by {n}",
+    "left": "{n} selling days left this month",
+    "streak": "days in a row with an engagement",
+    "ladder": "The ladder",
+    "ladderNote": "Ranked by engagements signed this month.",
+    "leads": "Leads",
+    "insp": "Inspections",
+    "training": "Training",
+    "toTarget": "to the monthly target",
+    "record": "Record",
+    "away": "{n} away",
+    "held": "You hold this"
+  },
+  "dash": {
+    "stats": [
+      {
+        "k": "Engagements signed",
+        "sub": "This month",
+        "trend": "2 up on last week",
+        "from": "eng"
+      },
+      {
+        "k": "Commission",
+        "sub": "This month",
+        "trend": "$2,600 up on last week",
+        "from": "comm"
+      }
+    ],
+    "note": "Sample figures.",
+    "cta": "See the leaderboard"
+  },
+  "owner": {
+    "title": "Already in the field this month",
+    "note": "A separate group from this intake. Engagements signed against a target of {t} each. Sample figures.",
+    "team": "Team total",
+    "signed": "signed",
+    "comm": "commission",
+    "cta": "Open the leaderboard"
+  }
+}
