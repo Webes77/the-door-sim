@@ -90,7 +90,7 @@ describe("Rebuild Relief day four role play", () => {
     for (const r of b.week.rows) { expect(r.rep).toMatch(/^Rep [A-E]$/); expect(r.eng).toBeGreaterThanOrEqual(0); expect(r.comm).toBeGreaterThanOrEqual(0); }
     for (const c of b.records.items) expect(c.rep).toMatch(/^Rep [A-E]$/);
     expect(b.champion.rep).toMatch(/^Rep [A-E]$/);
-    expect(b.target.src).toMatch(/Rhys/); // the yearly figure is Rhys's own, cited
+    expect(b.target.src).toMatch(/Team call/); // the yearly figure is cited to the team call
     expect(b.ranks.items.map((r) => r.name)).toEqual(["Crawl", "Walk", "Run"]);
     for (const k of pack.areas.calls.items) expect(k.options.filter((o) => o.fit), k.id).toHaveLength(1);
     expect(JSON.stringify([b, pack.areas.calls])).not.toContain("\u2014");

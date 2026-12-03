@@ -18,7 +18,7 @@
     "p": "Seven made-up areas, read out, from a storm two weeks old to a street worked for six months. Pick the opener that suits each one.",
     "cta": "Open area prep"
   },
-  "note": "These are examples for practice, not real intel. The lines are the manual's, Rhys's and James's own.",
+  "note": "These are examples for practice, not real intel. The lines come from the manual and the team's own calls.",
   "cases": [
     {
       "id": "new-fresh",
@@ -47,10 +47,10 @@
         },
         {
           "text": "Hey, my name's {name}. I'm from Rebuild Relief. We've just done a few roof inspections off that hail storm that came through about two weeks ago. Just out of curiosity, were you home at the time of the hail storm?",
-          "cite": "Rhys, team call, 1 December 2026",
+          "cite": "Team call, 1 December 2026",
           "fit": true,
           "why": "\"Were you home at the time of the hail storm\" works \"because it's fresh, because it's recent.\"",
-          "whySrc": "Rhys, team call, 1 December 2026"
+          "whySrc": "Team call, 1 December 2026"
         },
         {
           "text": "Good morning, {name} from Rebuild Relief. We've just completed an inspection around the corner and found hail damage from the recent storm, so I'm letting the neighbours know while we're here. Have you had your roof checked?",
@@ -61,10 +61,10 @@
         },
         {
           "text": "Hey, my name's {name}. I'm from Rebuild Relief. Just done a few inspections in the area for the hail storm. Just out of curiosity, have you had anyone independent and professionally trained to check your roof?",
-          "cite": "Rhys, team call, 1 December 2026",
+          "cite": "Team call, 1 December 2026",
           "fit": false,
           "why": "This storm is fresh. The independent-check question is the one for older storms: \"If it's fresh, I'm just saying were you home at the time of the hail storm.\"",
-          "whySrc": "Rhys, team call, 1 December 2026"
+          "whySrc": "Team call, 1 December 2026"
         }
       ],
       "place": "Laidley",
@@ -106,10 +106,10 @@
         },
         {
           "text": "Hey, my name's {name}. I'm from Rebuild Relief. We've just done a few roof inspections off that hail storm that came through about two weeks ago. Just out of curiosity, were you home at the time of the hail storm?",
-          "cite": "Rhys, team call, 1 December 2026",
+          "cite": "Team call, 1 December 2026",
           "fit": true,
           "why": "\"Were you home at the time of the hail storm\" works \"because it's fresh, because it's recent.\"",
-          "whySrc": "Rhys, team call, 1 December 2026"
+          "whySrc": "Team call, 1 December 2026"
         },
         {
           "text": "Hi, my name's {name}, Rebuild Relief. The reason I am in the area today is we're helping the last few homeowners in this area who haven't been assessed yet.",
@@ -144,10 +144,10 @@
       "options": [
         {
           "text": "Hey, my name's {name}. I'm from Rebuild Relief. We've just done a few roof inspections off that hail storm that came through about two weeks ago. Just out of curiosity, were you home at the time of the hail storm?",
-          "cite": "Rhys, team call, 1 December 2026",
+          "cite": "Team call, 1 December 2026",
           "fit": false,
           "why": "\"If it's more than say two months old, three months old, people don't remember as much. So I wouldn't be opening with that question.\"",
-          "whySrc": "Rhys, team call, 1 December 2026"
+          "whySrc": "Team call, 1 December 2026"
         },
         {
           "text": "Hey, how are you going? {name} here from Rebuild Relief. Look, I know you've probably had a few companies knock lately, so I'll keep it quick. I'm guessing when you had it checked after the storm they said everything looked fine?",
@@ -165,10 +165,10 @@
         },
         {
           "text": "Hey, my name's {name}. I'm from Rebuild Relief. Just done a few inspections in the area for the hail storm. Just out of curiosity, have you had anyone independent and professionally trained to check your roof?",
-          "cite": "Rhys, team call, 1 December 2026",
+          "cite": "Team call, 1 December 2026",
           "fit": true,
           "why": "\"If it's not fresh, I'm asking, have you had anyone professionally trained and independent to check your roof.\"",
-          "whySrc": "Rhys, team call, 1 December 2026"
+          "whySrc": "Team call, 1 December 2026"
         }
       ],
       "place": "Gatton",
@@ -207,7 +207,7 @@
         },
         {
           "text": "Hey, my name's {name}. I'm from Rebuild Relief. Just done a few inspections in the area for the hail storm. Just out of curiosity, have you had anyone independent and professionally trained to check your roof?",
-          "cite": "Rhys, team call, 1 December 2026",
+          "cite": "Team call, 1 December 2026",
           "fit": false,
           "why": "They have just told you they had it checked. \"Once someone says 'no damage' out loud, they have committed to a position. The fix is elicitation, not rebuttal.\"",
           "whySrc": "Field Manual B13"
@@ -221,10 +221,10 @@
         },
         {
           "text": "Hey, my name's {name}. I'm from Rebuild Relief. We've just done a few roof inspections off that hail storm that came through about two weeks ago. Just out of curiosity, were you home at the time of the hail storm?",
-          "cite": "Rhys, team call, 1 December 2026",
+          "cite": "Team call, 1 December 2026",
           "fit": false,
           "why": "\"If it's more than say two months old, three months old, people don't remember as much. So I wouldn't be opening with that question.\"",
-          "whySrc": "Rhys, team call, 1 December 2026"
+          "whySrc": "Team call, 1 December 2026"
         }
       ],
       "place": "Gatton",
@@ -266,17 +266,17 @@
         },
         {
           "text": "Hey, my name's {name}. I'm from Rebuild Relief. Just done a few inspections in the area for the hail storm. Just out of curiosity, have you had anyone independent and professionally trained to check your roof?",
-          "cite": "Rhys, team call, 1 December 2026",
+          "cite": "Team call, 1 December 2026",
           "fit": true,
           "why": "\"If it's not fresh, I'm asking, have you had anyone professionally trained and independent to check your roof.\"",
-          "whySrc": "Rhys, team call, 1 December 2026"
+          "whySrc": "Team call, 1 December 2026"
         },
         {
           "text": "Hey, my name's {name}. I'm from Rebuild Relief. We've just done a few roof inspections off that hail storm that came through about two weeks ago. Just out of curiosity, were you home at the time of the hail storm?",
-          "cite": "Rhys, team call, 1 December 2026",
+          "cite": "Team call, 1 December 2026",
           "fit": false,
           "why": "\"If it's more than say two months old, three months old, people don't remember as much. So I wouldn't be opening with that question.\"",
-          "whySrc": "Rhys, team call, 1 December 2026"
+          "whySrc": "Team call, 1 December 2026"
         }
       ],
       "place": "Helidon",
@@ -311,10 +311,10 @@
         },
         {
           "text": "Hey, my name's {name}. I'm from Rebuild Relief. We've just done a few roof inspections off that hail storm that came through about two weeks ago. Just out of curiosity, were you home at the time of the hail storm?",
-          "cite": "Rhys, team call, 1 December 2026",
+          "cite": "Team call, 1 December 2026",
           "fit": false,
           "why": "\"If it's more than say two months old, three months old, people don't remember as much. So I wouldn't be opening with that question.\"",
-          "whySrc": "Rhys, team call, 1 December 2026"
+          "whySrc": "Team call, 1 December 2026"
         },
         {
           "text": "Hi, my name's {name}, Rebuild Relief. The reason I am in the area today is we're helping the last few homeowners in this area who haven't been assessed yet.",

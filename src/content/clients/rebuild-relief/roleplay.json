@@ -817,7 +817,7 @@
           "alt": [
             {
               "you": "Now the reason I'm in your area today is we've just done a few roof inspections off that hail storm.",
-              "cite": "Training introduction, and Rhys, team call, 1 December 2026"
+              "cite": "Training introduction, and Team call, 1 December 2026"
             },
             {
               "you": "Look, I know you've probably had a few companies knock lately, so I'll keep it quick.",
@@ -833,19 +833,19 @@
           "phase": "Introduction",
           "you": "Just out of curiosity, were you home at the time of the hail storm?",
           "src": "",
-          "cite": "Rhys, team call, 1 December 2026",
+          "cite": "Team call, 1 December 2026",
           "they": "We were, yeah. It was loud.",
           "pose": "open",
           "why": "If it's fresh, I'm just saying were you home at the time of the hail storm. If it's not fresh, I'm asking, have you had anyone professionally trained and independent to check your roof.",
-          "whySrc": "Rhys, team call, 1 December 2026",
+          "whySrc": "Team call, 1 December 2026",
           "review": "pending",
           "alt": [
             {
               "you": "Just out of curiosity, have you had anyone independent and professionally trained to check your roof?",
-              "cite": "Rhys, team call, 1 December 2026",
+              "cite": "Team call, 1 December 2026",
               "fit": false,
-              "whyNot": "This storm was two weeks ago. Rhys keeps this question for older storms: \"If it's not fresh, I'm asking, have you had anyone professionally trained and independent to check your roof.\"",
-              "whyNotSrc": "Rhys, team call, 1 December 2026"
+              "whyNot": "This storm was two weeks ago. This question is kept for older storms: \"If it's not fresh, I'm asking, have you had anyone professionally trained and independent to check your roof.\"",
+              "whyNotSrc": "Team call, 1 December 2026"
             }
           ]
         },
@@ -853,7 +853,7 @@
           "stage": "Rapport",
           "you": "Did you see the hailstones? I've heard they were this big.",
           "src": "",
-          "cite": "Rhys, team call, 1 December 2026",
+          "cite": "Team call, 1 December 2026",
           "they": "Oh, we had some big ones.",
           "pose": "lean",
           "why": "Real reciprocity in a D2D context is acting like a professional and asking good questions.",
@@ -895,7 +895,7 @@
           "stage": "The problem",
           "you": "As you can imagine, hailstones like that cause dents on the sheets. The challenge here is most people believe their roof looks fine. Those dents can cause water leaks, and they can cause rust. Just out of curiosity, have you got solar?",
           "src": "",
-          "cite": "Rhys, team call, 1 December 2026",
+          "cite": "Team call, 1 December 2026",
           "they": "Yeah, we've got solar.",
           "pose": "open",
           "why": "Prospects believe what they conclude, not what they're told.",
@@ -905,7 +905,7 @@
           "alt": [
             {
               "you": "The tricky thing with storm damage is most of it isn't visible from the ground. It's in the seams, under the ridge, spots you'd only find if you knew exactly where to look. Just out of curiosity, have you got solar?",
-              "cite": "Field Manual B6, and Rhys, team call, 1 December 2026"
+              "cite": "Field Manual B6, and Team call, 1 December 2026"
             }
           ]
         },
@@ -913,7 +913,7 @@
           "stage": "How we help",
           "you": "If the hail is hitting the roof like that, imagine what it's done to your solar panels. Look how we help. Step one, we offer a free roof inspection, no obligation. Our guys jump on the roof, chalk it all out, and they'll show you the photos. Step two, if you have damage, we can submit the insurance claim on your behalf. We go all the way from finding the damage until the last screw goes in the roof.",
           "src": "",
-          "cite": "Rhys, team call, 1 December 2026, and Field Manual B5",
+          "cite": "Team call, 1 December 2026, and Field Manual B5",
           "they": "Right. That's thorough.",
           "pose": "lean",
           "why": "Under a minute. Explainable to a Year 6 kid. No jargon.",
@@ -1325,19 +1325,19 @@
           "phase": "Introduction",
           "you": "We've just done a few inspections in the area for the hail storm. Just out of curiosity, have you had anyone independent and professionally trained to check your roof?",
           "src": "",
-          "cite": "Rhys, team call, 1 December 2026",
+          "cite": "Team call, 1 December 2026",
           "they": "Not professionally, no.",
           "pose": "open",
           "why": "If it's more than say two months old, three months old, people don't remember as much.",
-          "whySrc": "Rhys, team call, 1 December 2026",
+          "whySrc": "Team call, 1 December 2026",
           "review": "pending",
           "alt": [
             {
               "you": "We've just done a few roof inspections in the area off that hail storm. Just out of curiosity, were you home at the time of the hail storm?",
-              "cite": "Rhys, team call, 1 December 2026",
+              "cite": "Team call, 1 December 2026",
               "fit": false,
-              "whyNot": "This storm was six months ago. Rhys: \"If it's more than say two months old, three months old, people don't remember as much. So I wouldn't be opening with that question.\"",
-              "whyNotSrc": "Rhys, team call, 1 December 2026"
+              "whyNot": "This storm was six months ago. From the team call: \"If it's more than say two months old, three months old, people don't remember as much. So I wouldn't be opening with that question.\"",
+              "whyNotSrc": "Team call, 1 December 2026"
             }
           ]
         },
@@ -1363,7 +1363,7 @@
           "stage": "The problem",
           "you": "As you can imagine, hailstones cause dents on the sheets. The challenge here is most people believe their roof looks fine. Those dents can cause water leaks, and they can cause rust. Just out of curiosity, have you got solar?",
           "src": "",
-          "cite": "Rhys, team call, 1 December 2026",
+          "cite": "Team call, 1 December 2026",
           "they": "Yeah, got solar.",
           "pose": "open",
           "why": "Prospects believe what they conclude, not what they're told.",
@@ -1373,7 +1373,7 @@
           "alt": [
             {
               "you": "The tricky thing with storm damage is most of it isn't visible from the ground. It's in the seams, under the ridge, spots you'd only find if you knew exactly where to look. Just out of curiosity, have you got solar?",
-              "cite": "Field Manual B6, and Rhys, team call, 1 December 2026"
+              "cite": "Field Manual B6, and Team call, 1 December 2026"
             }
           ]
         },
@@ -1381,7 +1381,7 @@
           "stage": "How we help",
           "you": "If the hail is hitting the roof like that, imagine what it's done to your solar panels. Look how we help. Step one, we offer a free roof inspection, no obligation. Our guys jump on the roof, chalk it all out, and they'll show you the photos. Step two, if you have damage, we can submit the insurance claim on your behalf. We go all the way from finding the damage until the last screw goes in the roof.",
           "src": "",
-          "cite": "Rhys, team call, 1 December 2026, and Field Manual B5",
+          "cite": "Team call, 1 December 2026, and Field Manual B5",
           "they": "Fair enough.",
           "pose": "sceptical",
           "why": "Under a minute. Explainable to a Year 6 kid. No jargon.",

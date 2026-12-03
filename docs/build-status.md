@@ -314,6 +314,11 @@ Updated at the end of every session.
     - Kept as they were, on James's say: the sales rings stay second on the owner dashboard; gold stays on the leaderboard's chase chip and records; Field Manual sections and "Open module" stay closed.
     - 83 tests and six headless runs pass.
 
+49. 3 December 2026, James said the homeowner was no longer speaking on his phone, only typing, and that Rhys's name does not need to be on the citations. Done on `claude/rebuild-day-one` and redeployed:
+    - Voice: every homeowner line still has a recording and the app still asked for it. The likely cause is the iPhone's ring/silent switch, which mutes Web Audio but not a media element (the briefings use a media element and kept playing). Recorded lines now play through a media element started from the first tap, with Web Audio as the fallback. This is in the shared `src/ui/sound.ts`, so it applies to every pack. Checked in a headless browser that the lines play through the element; not checked on an iPhone.
+    - Citations that read "Rhys, team call, 1 December 2026" now read "Team call, 1 December 2026", and the three sentences that named him are reworded. No wording from the call itself changed.
+    - 83 tests and six headless runs pass.
+
 ## Known issues
 
 Rebuild Relief concept:
