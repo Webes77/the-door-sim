@@ -319,6 +319,8 @@ Updated at the end of every session.
     - Citations that read "Rhys, team call, 1 December 2026" now read "Team call, 1 December 2026", and the three sentences that named him are reworded. No wording from the call itself changed.
     - 83 tests and six headless runs pass.
 
+50. 3 December 2026, James confirmed the homeowner's voice works on his phone again, and asked for his own name to come off the citations too. "James Wheable, trainer, 1 December 2026" now reads "Trainer, 1 December 2026". Redeployed from `claude/rebuild-day-one`. 83 tests pass.
+
 ## Known issues
 
 Rebuild Relief concept:

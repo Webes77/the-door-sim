@@ -359,10 +359,10 @@
       "options": [
         {
           "text": "Hey, how you doing? Listen, I understand there's a social media post going around. Trust me, I haven't put a Rebuild top on today to come around and scam people.",
-          "cite": "James Wheable, trainer, 1 December 2026",
+          "cite": "Trainer, 1 December 2026",
           "fit": true,
           "why": "\"What's predictable is preventable.\" Name it before they do, with a light touch: \"You make fun of it, you work through it.\"",
-          "whySrc": "James Wheable, trainer, 1 December 2026"
+          "whySrc": "Trainer, 1 December 2026"
         },
         {
           "text": "Hi, I'm from Rebuild Relief. We're doing free roof inspections in the area, and if we find any damage we can...",
@@ -407,21 +407,21 @@
             "cite": "",
             "fit": false,
             "why": "\"I always say quantify it.\" Three doors is not a pattern yet.",
-            "whySrc": "James Wheable, trainer, 1 December 2026"
+            "whySrc": "Trainer, 1 December 2026"
           },
           {
             "text": "Keep knocking for a couple of hours and count how many doors raise it.",
             "cite": "",
             "fit": true,
             "why": "\"I want you to go around for a couple of hours and let me know. Once I've got a couple of hours of data, then I go, okay.\"",
-            "whySrc": "James Wheable, trainer, 1 December 2026"
+            "whySrc": "Trainer, 1 December 2026"
           },
           {
             "text": "Message the rest of the team so they know.",
             "cite": "",
             "fit": false,
             "why": "\"One of the agents sees a social media post, tells everybody else out in the field, and all of a sudden everyone is freaking out about it.\"",
-            "whySrc": "James Wheable, trainer, 1 December 2026"
+            "whySrc": "Trainer, 1 December 2026"
           }
         ]
       },
@@ -435,21 +435,21 @@
             "cite": "",
             "fit": false,
             "why": "\"There's always one very loud person about it who freaks everyone else out.\" Do not pass the panic on.",
-            "whySrc": "James Wheable, trainer, 1 December 2026"
+            "whySrc": "Trainer, 1 December 2026"
           },
           {
             "text": "Leave the area now.",
             "cite": "",
             "fit": false,
             "why": "\"Typically it dies down. It's not an issue.\" One post shown at one door is not a reason to go.",
-            "whySrc": "James Wheable, trainer, 1 December 2026"
+            "whySrc": "Trainer, 1 December 2026"
           },
           {
             "text": "Keep knocking for a couple of hours and count how many doors raise it.",
             "cite": "",
             "fit": true,
             "why": "\"I always say quantify it.\" Name the post at the door, keep going, and count how many doors raise it.",
-            "whySrc": "James Wheable, trainer, 1 December 2026"
+            "whySrc": "Trainer, 1 December 2026"
           }
         ]
       },
@@ -463,21 +463,21 @@
             "cite": "",
             "fit": true,
             "why": "\"If you're getting it consistently\", move: \"I would probably recommend that you move them until it dies down slightly.\"",
-            "whySrc": "James Wheable, trainer, 1 December 2026"
+            "whySrc": "Trainer, 1 December 2026"
           },
           {
             "text": "Stay and push through every door.",
             "cite": "",
             "fit": false,
             "why": "You have the data now. When it is consistent, the call is to move until it dies down.",
-            "whySrc": "James Wheable, trainer, 1 December 2026"
+            "whySrc": "Trainer, 1 December 2026"
           },
           {
             "text": "Say nothing and leave quietly.",
             "cite": "",
             "fit": false,
             "why": "The count is the intel. \"Once I've got a couple of hours of data, then I go, okay.\" Your team leader needs it.",
-            "whySrc": "James Wheable, trainer, 1 December 2026"
+            "whySrc": "Trainer, 1 December 2026"
           }
         ]
       }
