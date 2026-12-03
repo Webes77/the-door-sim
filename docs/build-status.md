@@ -321,6 +321,11 @@ Updated at the end of every session.
 
 50. 3 December 2026, James confirmed the homeowner's voice works on his phone again, and asked for his own name to come off the citations too. "James Wheable, trainer, 1 December 2026" now reads "Trainer, 1 December 2026". Redeployed from `claude/rebuild-day-one`. 83 tests pass.
 
+51. 3 December 2026, James said labels such as "Field Manual B2", "Module 1.2" and "Training introduction" under the lines mean nothing to a rep, and that every step needs lines that work and lines that do not, so a wrong pick stops the rep and makes them choose again. The purpose is learning that leads to more sales. Done on `claude/rebuild-day-one` and redeployed:
+    - Source labels are off the practice screens: the lead-up choices, the "Why" line, the wrong-pick note and the area prep openers. They stay in the pack, and on the sign-off and the reading pages. This is James's decision and it narrows the "cite the section id" rule to the record, not the practice screens.
+    - Every lead-up step in all three role plays now has at least one line that does not work (18 added, 22 in all). A wrong pick is struck out with "Not that one. Choose again." and a plain reason in the manual's own "what to avoid" words. The wrong lines are examples written for this mockup, marked `review: pending` with the rest of the lead-up.
+    - 83 tests and six headless runs pass.
+
 ## Known issues
 
 Rebuild Relief concept:

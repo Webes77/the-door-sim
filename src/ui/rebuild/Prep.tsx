@@ -61,8 +61,8 @@ export function Prep({ name, picked, setPicked, first, setFirst }: { name: strin
             const on = mine.includes(i);
             return (
               <div key={o.text} className={`rr-pick ${on ? (o.fit ? "fit" : "no") : ""}`}>
-                <button onClick={() => pick(i)} aria-pressed={on}><em>{"ABCD"[i]}</em><span>{clean(o.text.replace("{name}", name))}<i>{o.cite}</i></span></button>
-                {on && <p><span className={`rr-tag ${o.fit ? "good" : "miss"}`}>{o.fit ? a.fits : a.not}</span>{clean(o.why)} <i>{o.whySrc}</i></p>}
+                <button onClick={() => pick(i)} aria-pressed={on}><em>{"ABCD"[i]}</em><span>{clean(o.text.replace("{name}", name))}</span></button>
+                {on && <p><span className={`rr-tag ${o.fit ? "good" : "miss"}`}>{o.fit ? a.fits : a.not}</span>{clean(o.why)}</p>}
               </div>
             );
           })}
@@ -87,7 +87,7 @@ export function Prep({ name, picked, setPicked, first, setFirst }: { name: strin
                   return (
                     <div key={o.text} className={`rr-pick ${on ? (o.fit ? "fit" : "no") : ""}`}>
                       <button onClick={() => setCalls({ ...calls, [k.id]: [...(calls[k.id] ?? []), i] })} aria-pressed={on}>{o.text}</button>
-                      {on && <p><span className={`rr-tag ${o.fit ? "good" : "miss"}`}>{o.fit ? "Yes" : "No"}</span>{clean(o.why)} <i>{o.whySrc}</i></p>}
+                      {on && <p><span className={`rr-tag ${o.fit ? "good" : "miss"}`}>{o.fit ? "Yes" : "No"}</span>{clean(o.why)}</p>}
                     </div>
                   );
                 })}

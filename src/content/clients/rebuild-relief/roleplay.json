@@ -800,6 +800,13 @@
             {
               "you": "Hey, how are you going? {name} here from Rebuild Relief.",
               "cite": "Field Manual B6"
+            },
+            {
+              "you": "Hi, we're doing free roof inspections in the area today. Do you want one?",
+              "cite": "",
+              "fit": false,
+              "whyNot": "That jumps straight to the offer. The manual says to avoid \"Opening with the offer before you have their attention.\" Say who you are first.",
+              "whyNotSrc": "Rebuild Ready field week manual, module 1.2"
             }
           ]
         },
@@ -859,7 +866,16 @@
           "why": "Real reciprocity in a D2D context is acting like a professional and asking good questions.",
           "whySrc": "Field Manual A9",
           "review": "pending",
-          "phase": "Introduction"
+          "phase": "Introduction",
+          "alt": [
+            {
+              "you": "Anyway, can I book you in for a free inspection?",
+              "cite": "",
+              "fit": false,
+              "whyNot": "Too soon. They do not know what you do yet. The manual says to avoid \"Moving to the request before the homeowner understands what we do.\"",
+              "whyNotSrc": "Rebuild Ready field week manual, module 3.1"
+            }
+          ]
         },
         {
           "stage": "Qualifying",
@@ -876,6 +892,13 @@
             {
               "you": "Before I go any further, may I ask whether you're the owner of the property?",
               "cite": "Module 2.1"
+            },
+            {
+              "you": "Great. Let me tell you how the free inspection works.",
+              "cite": "",
+              "fit": false,
+              "whyNot": "You have not asked who owns the home. The manual says to avoid \"Presenting before ownership is confirmed.\"",
+              "whyNotSrc": "Rebuild Ready field week manual, module 2.1"
             }
           ]
         },
@@ -889,7 +912,16 @@
           "why": "Genuine curiosity tone. Warm, conversational. Not interrogating, gathering.",
           "whySrc": "Field Manual B5",
           "review": "pending",
-          "phase": "Qualification"
+          "phase": "Qualification",
+          "alt": [
+            {
+              "you": "Are you insured? Who with? And when does your policy renew?",
+              "cite": "",
+              "fit": false,
+              "whyNot": "That sounds like a form. The manual says to avoid \"Asking questions like a form.\" One easy question at a time.",
+              "whyNotSrc": "Rebuild Ready field week manual, module 2.1"
+            }
+          ]
         },
         {
           "stage": "The problem",
@@ -906,6 +938,13 @@
             {
               "you": "The tricky thing with storm damage is most of it isn't visible from the ground. It's in the seams, under the ridge, spots you'd only find if you knew exactly where to look. Just out of curiosity, have you got solar?",
               "cite": "Field Manual B6, and Team call, 1 December 2026"
+            },
+            {
+              "you": "You've got hail damage up there, no question about it.",
+              "cite": "",
+              "fit": false,
+              "whyNot": "You do not know that yet. The manual says to avoid \"Telling a homeowner they qualify before you know.\"",
+              "whyNotSrc": "Rebuild Ready field week manual, module 2.1"
             }
           ]
         },
@@ -924,6 +963,13 @@
             {
               "you": "What we do is a bit different to most. If your roof has storm damage, we handle the entire process for you. The inspection, the paperwork, dealing with the insurer, the whole lot. You don't have to make a single phone call.",
               "cite": "Field Manual B8"
+            },
+            {
+              "you": "We'll get you a brand new roof and it won't cost you a cent.",
+              "cite": "",
+              "fit": false,
+              "whyNot": "Nobody can promise that at the door. The manual says to avoid \"Promising an outcome or an amount.\"",
+              "whyNotSrc": "Rebuild Ready field week manual, module 3.1"
             }
           ]
         },
@@ -942,6 +988,13 @@
             {
               "you": "It's like a skin check. You're not expecting bad news, but you'd rather know.",
               "cite": "Field Manual B17"
+            },
+            {
+              "you": "So, are you interested?",
+              "cite": "",
+              "fit": false,
+              "whyNot": "That question is ruled out. The manual says to avoid asking \"Are you interested?\"",
+              "whyNotSrc": "Rebuild Ready field week manual, module 3.2"
             }
           ]
         },
@@ -955,7 +1008,16 @@
           "why": "Calm and certain. Not rushed, not loud. You are not asking permission. You are confirming next steps.",
           "whySrc": "Field Manual B5",
           "review": "pending",
-          "phase": "Close"
+          "phase": "Close",
+          "alt": [
+            {
+              "you": "We're only on this street today, so it's now or never.",
+              "cite": "",
+              "fit": false,
+              "whyNot": "That is not true, and they will feel pushed. The manual says to avoid \"Creating urgency that is not real.\"",
+              "whyNotSrc": "Rebuild Ready field week manual, module 3.2"
+            }
+          ]
         }
       ],
       "intel": {
@@ -1292,6 +1354,13 @@
             {
               "you": "Hey, how are you going? {name} here from Rebuild Relief.",
               "cite": "Field Manual B6"
+            },
+            {
+              "you": "Hi, we're doing free roof inspections in the area today. Do you want one?",
+              "cite": "",
+              "fit": false,
+              "whyNot": "That jumps straight to the offer. The manual says to avoid \"Opening with the offer before you have their attention.\" Say who you are first.",
+              "whyNotSrc": "Rebuild Ready field week manual, module 1.2"
             }
           ]
         },
@@ -1356,6 +1425,13 @@
             {
               "you": "Before I go any further, may I ask whether you're the owner of the property?",
               "cite": "Module 2.1"
+            },
+            {
+              "you": "Great. Let me tell you how the free inspection works.",
+              "cite": "",
+              "fit": false,
+              "whyNot": "You have not asked who owns the home. The manual says to avoid \"Presenting before ownership is confirmed.\"",
+              "whyNotSrc": "Rebuild Ready field week manual, module 2.1"
             }
           ]
         },
@@ -1374,6 +1450,13 @@
             {
               "you": "The tricky thing with storm damage is most of it isn't visible from the ground. It's in the seams, under the ridge, spots you'd only find if you knew exactly where to look. Just out of curiosity, have you got solar?",
               "cite": "Field Manual B6, and Team call, 1 December 2026"
+            },
+            {
+              "you": "You've got hail damage up there, no question about it.",
+              "cite": "",
+              "fit": false,
+              "whyNot": "You do not know that yet. The manual says to avoid \"Telling a homeowner they qualify before you know.\"",
+              "whyNotSrc": "Rebuild Ready field week manual, module 2.1"
             }
           ]
         },
@@ -1392,6 +1475,13 @@
             {
               "you": "What we do is a bit different to most. If your roof has storm damage, we handle the entire process for you. The inspection, the paperwork, dealing with the insurer, the whole lot. You don't have to make a single phone call.",
               "cite": "Field Manual B8"
+            },
+            {
+              "you": "We'll get you a brand new roof and it won't cost you a cent.",
+              "cite": "",
+              "fit": false,
+              "whyNot": "Nobody can promise that at the door. The manual says to avoid \"Promising an outcome or an amount.\"",
+              "whyNotSrc": "Rebuild Ready field week manual, module 3.1"
             }
           ]
         },
@@ -1410,6 +1500,13 @@
             {
               "you": "It's like a skin check. You're not expecting bad news, but you'd rather know.",
               "cite": "Field Manual B17"
+            },
+            {
+              "you": "So, are you interested?",
+              "cite": "",
+              "fit": false,
+              "whyNot": "That question is ruled out. The manual says to avoid asking \"Are you interested?\"",
+              "whyNotSrc": "Rebuild Ready field week manual, module 3.2"
             }
           ]
         },
@@ -1423,7 +1520,16 @@
           "why": "Calm and certain. Not rushed, not loud. You are not asking permission. You are confirming next steps.",
           "whySrc": "Field Manual B5",
           "review": "pending",
-          "phase": "Close"
+          "phase": "Close",
+          "alt": [
+            {
+              "you": "We're only on this street today, so it's now or never.",
+              "cite": "",
+              "fit": false,
+              "whyNot": "That is not true, and they will feel pushed. The manual says to avoid \"Creating urgency that is not real.\"",
+              "whyNotSrc": "Rebuild Ready field week manual, module 3.2"
+            }
+          ]
         }
       ],
       "intel": {
@@ -1678,6 +1784,13 @@
             {
               "you": "Hey, how are you going? {name} here from Rebuild Relief.",
               "cite": "Field Manual B6"
+            },
+            {
+              "you": "Hi, we're doing free roof inspections in the area today. Do you want one?",
+              "cite": "",
+              "fit": false,
+              "whyNot": "That jumps straight to the offer. The manual says to avoid \"Opening with the offer before you have their attention.\" Say who you are first.",
+              "whyNotSrc": "Rebuild Ready field week manual, module 1.2"
             }
           ]
         },
@@ -1696,6 +1809,13 @@
             {
               "you": "I know you've probably had a few companies come through lately. Let me tell you why I'm still here.",
               "cite": "Field Manual B13"
+            },
+            {
+              "you": "We've just done the roof at number 14, two doors up from you.",
+              "cite": "",
+              "fit": false,
+              "whyNot": "Never point to a neighbour's house. The manual says to avoid \"Naming a customer or their address.\"",
+              "whyNotSrc": "Rebuild Ready field week manual, module 2.2"
             }
           ]
         },
@@ -1714,6 +1834,13 @@
             {
               "you": "Before I go any further, may I ask whether you're the owner of the property?",
               "cite": "Module 2.1"
+            },
+            {
+              "you": "Great. Let me tell you how the free inspection works.",
+              "cite": "",
+              "fit": false,
+              "whyNot": "You have not asked who owns the home. The manual says to avoid \"Presenting before ownership is confirmed.\"",
+              "whyNotSrc": "Rebuild Ready field week manual, module 2.1"
             }
           ]
         },
@@ -1727,7 +1854,16 @@
           "why": "Calm and certain. Not rushed, not loud. You are not asking permission. You are confirming next steps.",
           "whySrc": "Field Manual B5",
           "review": "pending",
-          "phase": "Close"
+          "phase": "Close",
+          "alt": [
+            {
+              "you": "We're only on this street today, so it's now or never.",
+              "cite": "",
+              "fit": false,
+              "whyNot": "That is not true, and they will feel pushed. The manual says to avoid \"Creating urgency that is not real.\"",
+              "whyNotSrc": "Rebuild Ready field week manual, module 3.2"
+            }
+          ]
         }
       ],
       "intel": {
@@ -1849,14 +1985,14 @@
     "review": "pending",
     "why": "Why",
     "sofar": "The conversation so far",
-    "ways": "Two ways to say it. Both work. Pick one.",
-    "fit": "Check the street intel. Which line fits this door?",
-    "misfit": "That line does not fit this street.",
+    "ways": "Which line works here?",
+    "fit": "Which line works here?",
+    "misfit": "Not that one. Choose again.",
     "hear": "Hear the briefing",
     "case": "Case study",
     "knock": "Knock on the door",
     "arrive": "Case study · Before you knock",
-    "fits": "Fits this street"
+    "fits": "That works"
   },
   "levels": {
     "review": "pending",

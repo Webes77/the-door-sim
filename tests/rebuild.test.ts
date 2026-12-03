@@ -66,8 +66,8 @@ describe("Rebuild Relief day four role play", () => {
       }
     }
     const misfits = (id: string) => pack.scenarios.find((x) => x.id === id)!.leadup.flatMap((b) => ((b as { alt?: { fit?: boolean }[] }).alt ?? []).filter((v) => v.fit === false)).length;
-    expect(misfits("first-no")).toBe(2);
-    expect(misfits("genuine-no")).toBe(2);
+    // Every step offers at least one line that does not work, so the rep has to choose.
+    for (const sc of pack.scenarios) expect(misfits(sc.id), sc.id).toBe(sc.leadup.length);
   });
   it("gives every practice area openers that fit and openers that do not, each with a cited reason", () => {
     expect(pack.areas.cases).toHaveLength(7);
